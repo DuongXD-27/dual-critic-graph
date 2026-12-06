@@ -6,31 +6,68 @@
     "REJECT": 67,
     "ACCEPT": 20
   },
+  "n_questions": 68,
   "vs_human": {
-    "trav-rule-v1 (nhãn tự động)": {
+    "quy tắc (nhãn tự động)": {
       "all": {
         "n": 100,
-        "kappa": 0.569,
-        "accuracy": 0.73,
-        "kappa_go_vs_no": 0.545,
+        "kappa": 0.826,
+        "accuracy": 0.91,
+        "kappa_ci95_by_question": [
+          0.826,
+          0.66,
+          0.932
+        ],
+        "kappa_go_vs_no": 0.767,
+        "agreement": {
+          "n": 100,
+          "observed": 0.91,
+          "kappa": 0.826,
+          "gwet_ac1": 0.879,
+          "pabak": 0.865,
+          "specific_agreement": {
+            "ACCEPT": 0.818,
+            "REJECT": 0.93,
+            "STOP": 0.963
+          }
+        },
         "confusion": {
-          "nguoi=ACCEPT / ACCEPT": 20,
-          "nguoi=REJECT / ACCEPT": 20,
-          "nguoi=REJECT / REJECT": 40,
-          "nguoi=REJECT / STOP": 7,
+          "nguoi=ACCEPT / ACCEPT": 18,
+          "nguoi=ACCEPT / REJECT": 2,
+          "nguoi=REJECT / ACCEPT": 6,
+          "nguoi=REJECT / REJECT": 60,
+          "nguoi=REJECT / STOP": 1,
           "nguoi=STOP / STOP": 13
         }
       },
       "without_needs_answer": {
         "n": 98,
-        "kappa": 0.561,
-        "accuracy": 0.724,
-        "kappa_go_vs_no": 0.534,
+        "kappa": 0.822,
+        "accuracy": 0.908,
+        "kappa_ci95_by_question": [
+          0.822,
+          0.652,
+          0.934
+        ],
+        "kappa_go_vs_no": 0.758,
+        "agreement": {
+          "n": 98,
+          "observed": 0.908,
+          "kappa": 0.822,
+          "gwet_ac1": 0.876,
+          "pabak": 0.862,
+          "specific_agreement": {
+            "ACCEPT": 0.81,
+            "REJECT": 0.929,
+            "STOP": 0.963
+          }
+        },
         "confusion": {
-          "nguoi=ACCEPT / ACCEPT": 19,
-          "nguoi=REJECT / ACCEPT": 20,
-          "nguoi=REJECT / REJECT": 39,
-          "nguoi=REJECT / STOP": 7,
+          "nguoi=ACCEPT / ACCEPT": 17,
+          "nguoi=ACCEPT / REJECT": 2,
+          "nguoi=REJECT / ACCEPT": 6,
+          "nguoi=REJECT / REJECT": 59,
+          "nguoi=REJECT / STOP": 1,
           "nguoi=STOP / STOP": 13
         }
       }
@@ -40,7 +77,24 @@
         "n": 100,
         "kappa": 0.392,
         "accuracy": 0.67,
+        "kappa_ci95_by_question": [
+          0.392,
+          0.228,
+          0.569
+        ],
         "kappa_go_vs_no": 0.471,
+        "agreement": {
+          "n": 100,
+          "observed": 0.67,
+          "kappa": 0.392,
+          "gwet_ac1": 0.55,
+          "pabak": 0.505,
+          "specific_agreement": {
+            "ACCEPT": 0.607,
+            "REJECT": 0.748,
+            "STOP": 0.381
+          }
+        },
         "confusion": {
           "nguoi=ACCEPT / ACCEPT": 17,
           "nguoi=ACCEPT / REJECT": 3,
@@ -56,7 +110,24 @@
         "n": 98,
         "kappa": 0.392,
         "accuracy": 0.673,
+        "kappa_ci95_by_question": [
+          0.392,
+          0.221,
+          0.579
+        ],
         "kappa_go_vs_no": 0.473,
+        "agreement": {
+          "n": 98,
+          "observed": 0.673,
+          "kappa": 0.392,
+          "gwet_ac1": 0.556,
+          "pabak": 0.51,
+          "specific_agreement": {
+            "ACCEPT": 0.604,
+            "REJECT": 0.754,
+            "STOP": 0.381
+          }
+        },
         "confusion": {
           "nguoi=ACCEPT / ACCEPT": 16,
           "nguoi=ACCEPT / REJECT": 3,
@@ -74,7 +145,24 @@
         "n": 100,
         "kappa": 0.167,
         "accuracy": 0.6,
+        "kappa_ci95_by_question": [
+          0.167,
+          0.007,
+          0.329
+        ],
         "kappa_go_vs_no": 0.133,
+        "agreement": {
+          "n": 100,
+          "observed": 0.6,
+          "kappa": 0.167,
+          "gwet_ac1": 0.476,
+          "pabak": 0.4,
+          "specific_agreement": {
+            "ACCEPT": 0.346,
+            "REJECT": 0.756,
+            "STOP": 0.0
+          }
+        },
         "confusion": {
           "nguoi=ACCEPT / ACCEPT": 9,
           "nguoi=ACCEPT / REJECT": 11,
@@ -88,7 +176,24 @@
         "n": 98,
         "kappa": 0.189,
         "accuracy": 0.612,
+        "kappa_ci95_by_question": [
+          0.189,
+          0.02,
+          0.361
+        ],
         "kappa_go_vs_no": 0.157,
+        "agreement": {
+          "n": 98,
+          "observed": 0.612,
+          "kappa": 0.189,
+          "gwet_ac1": 0.493,
+          "pabak": 0.418,
+          "specific_agreement": {
+            "ACCEPT": 0.36,
+            "REJECT": 0.767,
+            "STOP": 0.0
+          }
+        },
         "confusion": {
           "nguoi=ACCEPT / ACCEPT": 9,
           "nguoi=ACCEPT / REJECT": 10,
@@ -100,13 +205,32 @@
       }
     }
   },
+  "critic_pairs": {
+    "llm-deepseek-v4.1-flash vs rule": {
+      "accuracy": [
+        0.67,
+        0.6
+      ],
+      "discordant": [
+        22,
+        15
+      ],
+      "mcnemar_p": 0.324,
+      "bad_steps_caught": [
+        50,
+        51,
+        67
+      ],
+      "bad_steps_mcnemar_p": 1.0
+    }
+  },
   "disagreements": [
     {
       "id": "t-5a8b120755-2-e40",
       "question": "What country of origin does André Holland and 42 have in common?",
       "edge": "Battle of Romanovka —participant→ United States",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "REJECT",
       "rule_why": "evidence_complete",
@@ -121,7 +245,7 @@
       "question": "Which singer of the Bee Gees sung a middle part of a song in which the majority was sung by Barry Gibb?",
       "edge": "Robin Gibb —sibling→ Barry Gibb",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_on_path",
@@ -136,7 +260,7 @@
       "question": "What Brooklyn-based rapper has worked with both Rafeal Casal and Mos Def?",
       "edge": "Black Star (rap duo) —has part→ Talib Kweli",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "STOP",
       "critic rule": "REJECT",
       "rule_why": "evidence_complete",
@@ -147,29 +271,14 @@
       }
     },
     {
-      "id": "t-5a78d16455-1-e1628",
-      "question": "Between two scientists Ernst Messerschmid and Philippe Perrin, who is older?",
-      "edge": "Philippe Perrin —employer→ European Space Agency",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Employer edge to ESA is unrelated; needed fact is Philippe Perrin's birth date, not employer.",
-        "rule": "no_overlap"
-      }
-    },
-    {
       "id": "t-5a75620455-1-e11932",
       "question": "Which university was founded first, University of California, Berkeley or Saint Louis University?",
       "edge": "Saint Louis University —founded by→ Most Reverend Louis Guillaume Valentin Dubourg",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
-      "rule_why": "evidence_on_path",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Source sentence gives Saint Louis University's founding year 1818, needed for comparison.",
@@ -181,10 +290,10 @@
       "question": "Which TV series, written by the creators of Robocalypse, is set in Bikini Bottom?",
       "edge": "SpongeBob SquarePants —creator→ Stephen Hillenburg",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "STOP",
       "critic rule": "REJECT",
-      "rule_why": "evidence_complete",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Path already links Robocalypse creators as writers of SpongeBob, which is set in Bikini Bottom; Hillenburg edge unnecessary.",
@@ -196,7 +305,7 @@
       "question": "These three apps that have similar functionality to Google for Education are compatible with what Microsoft file format?",
       "edge": "Google for Education —has part→ Sheets",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -207,29 +316,14 @@
       }
     },
     {
-      "id": "t-5a8ce15d55-0-e3046",
-      "question": "did Robert Wise have more award nominations than Zoltan Korda?",
-      "edge": "Robert Wise —director→ West Side Story",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Source states award wins, not nomination counts, and does not help compare Robert Wise to Zoltan Korda.",
-        "rule": "no_overlap"
-      }
-    },
-    {
       "id": "t-5a77300155-3-e2432",
       "question": "Which TV series, written by the creators of Robocalypse, is set in Bikini Bottom?",
       "edge": "SpongeBob SquarePants —narrative location→ Bikini Bottom",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "STOP",
       "critic rule": "REJECT",
-      "rule_why": "evidence_complete",
+      "rule_why": "revisit",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "All needed facts already present: creators wrote SpongeBob and SpongeBob is set in Bikini Bottom.",
@@ -241,7 +335,7 @@
       "question": "What country of origin does André Holland and 42 have in common?",
       "edge": "The Sidehackers —country of origin→ United States",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_complete",
@@ -256,10 +350,10 @@
       "question": "The southernmost administrative region of Denmark is well-known for creating what products?",
       "edge": "Region Zealand —instance of→ administrative region",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
-      "rule_why": "evidence_on_path",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Instance-of administrative region is redundant and does not lead to products.",
@@ -271,7 +365,7 @@
       "question": "What Indian government tag was given to the handicraft known for making simple loose clothing worn over the shoulders?",
       "edge": "Gopalpur Tussar Fabrics —award received→ Geographical Indication tag",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_on_path",
@@ -286,7 +380,7 @@
       "question": "Who replaced the manager of the Aston Villa that began at Leeds United?",
       "edge": "Martin O'Neill —replaces→ David O'Leary",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "REJECT",
       "rule_why": "evidence_complete",
@@ -301,10 +395,10 @@
       "question": "Which TV series, written by the creators of Robocalypse, is set in Bikini Bottom?",
       "edge": "SpongeBob SquarePants (season 3) —series→ SpongeBob SquarePants",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
-      "rule_why": "evidence_complete",
+      "rule_why": "not_evidence",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Moving to season 3 is unnecessary; the series SpongeBob SquarePants already satisfies the question.",
@@ -316,7 +410,7 @@
       "question": "New York State Route 9R rejoins its parent in a hamlet located  in what New York County?",
       "edge": "New York State Route 9R —located in the administrative territorial entity→ Albany County",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_on_path",
@@ -331,7 +425,7 @@
       "question": "What country of origin does André Holland and 42 have in common?",
       "edge": "Lake Road (Western New York) —country→ United States",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "STOP",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_complete",
@@ -346,7 +440,7 @@
       "question": "What Brooklyn-based rapper has worked with both Rafeal Casal and Mos Def?",
       "edge": "Black Star (rap duo) —founded by→ Talib Kweli",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_complete",
@@ -361,7 +455,7 @@
       "question": "Which song did Eminem and Rihanna collaborate on after their other collaboration song in studio album \"Unapologetic?\"",
       "edge": "The Monster (song) —author→ Eminem",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -376,7 +470,7 @@
       "question": "Which university is a private research university, University of California, Berkeley or Brown University?",
       "edge": "University of California, Berkeley —part of→ University of California system",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_on_path",
@@ -391,7 +485,7 @@
       "question": "Which college was founded first, Williams College or University of Southern California?",
       "edge": "University of Southern California —inception→ 1880",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -406,10 +500,10 @@
       "question": "Which feature film was released earlier, One Magic Christmas or Muppet Treasure Island?",
       "edge": "One Magic Christmas —instance of→ film",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
-      "rule_why": "evidence_on_path",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Source sentence gives One Magic Christmas's 1985 release year, needed to compare with Muppet Treasure Island.",
@@ -421,7 +515,7 @@
       "question": "What country of origin does André Holland and 42 have in common?",
       "edge": "Belle Ayr Mine —country→ United States",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_complete",
@@ -432,26 +526,11 @@
       }
     },
     {
-      "id": "t-5ab7484c55-0-e7389",
-      "question": "Do James Schuyler and A. E. Housman have the same nationality?",
-      "edge": "James Schuyler —date of death→ April 12, 1991",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Date of death does not help determine nationality, though sentence mentions American.",
-        "rule": "no_overlap"
-      }
-    },
-    {
       "id": "t-5ae1b53b55-4-e5626",
       "question": "What Indian government tag was given to the handicraft known for making simple loose clothing worn over the shoulders?",
       "edge": "Gopalpur Tussar Fabrics —instance of→ Handicraft",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -466,10 +545,10 @@
       "question": "did Robert Wise have more award nominations than Zoltan Korda?",
       "edge": "Robert Wise —award received→ Academy Award for Best Picture",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
-      "rule_why": "evidence_on_path",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Award received does not establish nomination count needed to compare.",
@@ -481,10 +560,10 @@
       "question": "Which TV series, written by the creators of Robocalypse, is set in Bikini Bottom?",
       "edge": "SpongeBob, You're Fired —series→ SpongeBob SquarePants",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
-      "rule_why": "evidence_complete",
+      "rule_why": "not_evidence",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Moving to a SpongeBob special is unrelated and does not help identify the series.",
@@ -496,7 +575,7 @@
       "question": "Which of the people that helped Max Hoffmann do defeat the Russia army was born on 9 April 1865?",
       "edge": "Max Hoffmann —participant→ Erich Ludendorff",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -511,7 +590,7 @@
       "question": "The song \"Medicine\" by The 1975 appears in a film directed by what Danish filmmaker?",
       "edge": "Drive (2011 film) —genre→ neo-noir crime film",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
       "rule_why": "not_evidence",
@@ -526,7 +605,7 @@
       "question": "what species of plants are Chamelaucium and Vanilla derived from?",
       "edge": "Chamelaucium —has part→ Chamelaucium uncinatum",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_complete",
@@ -541,7 +620,7 @@
       "question": "Bordan Tkachuk was the CEO of a company that provides what sort of products?",
       "edge": "Viglen —product or material produced→ servers",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "off_path",
@@ -552,29 +631,14 @@
       }
     },
     {
-      "id": "t-5abbd58d55-2-e1686",
-      "question": "Are Cardinal Health and Kansas City Southern located in the same state?",
-      "edge": "Kansas City Southern (company) —instance of→ transportation holding company",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Instance-of transportation holding company does not address KCS's state location.",
-        "rule": "no_overlap"
-      }
-    },
-    {
       "id": "t-5aba549f55-1-e9519",
       "question": "What kind of song did Alexander Grant produce for Eminem?",
       "edge": "Love the Way You Lie —instance of→ song",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
-      "rule_why": "evidence_on_path",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Source states Love the Way You Lie is a song, directly supporting the requested kind of song.",
@@ -586,10 +650,10 @@
       "question": "Are both Jonathan Marray and Wayne Black British?",
       "edge": "Jonathan Marray —award received→ Wimbledon Men's Doubles champion",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Source sentence states Jonathan Marray is British, a fact needed for the question.",
@@ -601,7 +665,7 @@
       "question": "What industry did both William Todd Field and Zoltan Korda work in?",
       "edge": "Zoltan Korda —sibling→ Alexander Korda",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
       "rule_why": "off_path",
@@ -616,7 +680,7 @@
       "question": "What Brooklyn-based rapper has worked with both Rafeal Casal and Mos Def?",
       "edge": "Black Star (rap duo) —inception→ 1997",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "STOP",
       "critic rule": "REJECT",
       "rule_why": "evidence_complete",
@@ -631,7 +695,7 @@
       "question": "Stockely Webster has paintings hanging in what home (that serves as the residence for the Mayor of New York)?",
       "edge": "Gracie Mansion —located in or next to body of water→ Hell Gate",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "STOP",
       "critic rule": "REJECT",
       "rule_why": "off_path",
@@ -646,10 +710,10 @@
       "question": "Are both Papa John's Pizza and Papa Gino's specialized in Pizza?",
       "edge": "Papa Gino's —headquarters location→ Dedham, Massachusetts",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Source sentence states Papa Gino's specializes in pizza, directly needed for the question.",
@@ -661,7 +725,7 @@
       "question": "Who served as the 1st Vice President of Colombia under El Libertador?",
       "edge": "Francisco Antonio Zea —position held→ 1st Vice President of Colombia",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -676,7 +740,7 @@
       "question": "Bordan Tkachuk was the CEO of a company that provides what sort of products?",
       "edge": "Bordan Tkachuk —employer→ Viglen",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -691,7 +755,7 @@
       "question": "Which song did Eminem and Rihanna collaborate on after their other collaboration song in studio album \"Unapologetic?\"",
       "edge": "The Marshall Mathers LP 2 —producer→ Eminem",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "not_evidence",
@@ -706,7 +770,7 @@
       "question": "Who directed the Hindi remake of the Korean film that starred Uhm Jung-hwa, Kim Sang-kyung, and Song Young-Chang?",
       "edge": "Te3n —director→ Ribhu Dasgupta",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -721,7 +785,7 @@
       "question": "Dahlia and Aruncus are both examples of what type of plant catagorization?",
       "edge": "Dahlia pinnata —parent taxon→ Dahlia",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "not_evidence",
@@ -736,7 +800,7 @@
       "question": " What team does the oldest son play for, from the family whose middle son plays for the Chicago Bulls and the mother and father and third son all played basketball.",
       "edge": "Eero Markkanen —member of sports team→ AIK",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
       "rule_why": "off_path",
@@ -751,10 +815,10 @@
       "question": "Do James Schuyler and A. E. Housman have the same nationality?",
       "edge": "A. E. Housman —notable work→ A Shropshire Lad",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Source sentence states Housman was English, the nationality fact needed to compare with Schuyler.",
@@ -766,10 +830,10 @@
       "question": "Which TV series, written by the creators of Robocalypse, is set in Bikini Bottom?",
       "edge": "SpongeBob SquarePants —owned by→ MTV Networks",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "STOP",
       "critic rule": "REJECT",
-      "rule_why": "evidence_complete",
+      "rule_why": "off_path",
       "note": "",
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Path already links Robocalypse creators to SpongeBob, which is set in Bikini Bottom; MTV ownership irrelevant.",
@@ -781,7 +845,7 @@
       "question": "The arena in which the Adelaide Adrenaline play is also home to the world's first what?",
       "edge": "Adelaide Adrenaline —location→ Adelaide",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_on_path",
@@ -796,7 +860,7 @@
       "question": "Which club, founded in 1928, did Bob Johnson played for ",
       "edge": "Bob Johnson (footballer, born 1905) —member of sports team→ Moor Ends Thorne",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "off_path",
@@ -807,41 +871,11 @@
       }
     },
     {
-      "id": "t-5abd920e55-0-e1693",
-      "question": "Were both Peter Duffell and Fred Niblo actors?",
-      "edge": "Peter Duffell —place of birth→ Canterbury",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Place of birth is unrelated to whether Peter Duffell was an actor.",
-        "rule": "no_overlap"
-      }
-    },
-    {
-      "id": "t-5abe765a55-1-e893",
-      "question": "Who has won more olympic medals: Angelique Kerber or Amélie Mauresmo?",
-      "edge": "Amélie Mauresmo —award received→ Grand Slam singles titles",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Grand Slam singles titles are unrelated to comparing Olympic medals.",
-        "rule": "no_overlap"
-      }
-    },
-    {
       "id": "t-5ac1756355-0-e6829",
       "question": "Who replaced the manager of the Aston Villa that began at Leeds United?",
       "edge": "David O'Leary —employer→ Aston Villa",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -852,26 +886,11 @@
       }
     },
     {
-      "id": "t-5a8dfae555-0-e1415",
-      "question": "Cranium and Twin Tin Bots are both what?",
-      "edge": "Cranium (board game) —inception→ 1998",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Inception year of Cranium does not identify what Cranium and Twin Tin Bots both are.",
-        "rule": "no_overlap"
-      }
-    },
-    {
       "id": "t-5a8b120755-2-e3651",
       "question": "What country of origin does André Holland and 42 have in common?",
       "edge": "Ellicott City, Maryland —country→ United States",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_complete",
@@ -886,7 +905,7 @@
       "question": "whats the famous bavagheet by arun date?",
       "edge": "Arun Date —notable work→ Shukratara",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -901,7 +920,7 @@
       "question": "Are Cardinal Health and Kansas City Southern located in the same state?",
       "edge": "Kansas City Southern (company) —subsidiary→ The Kansas City Southern Railway",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "not_evidence",
@@ -916,7 +935,7 @@
       "question": "Were both Peter Duffell and Fred Niblo actors?",
       "edge": "Fred Niblo Jr. —father→ Fred Niblo",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "not_evidence",
@@ -931,7 +950,7 @@
       "question": "Who was born first, Marino Girolami or Daniel Myrick?",
       "edge": "Daniel Myrick —date of birth→ September 3, 1963",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -946,7 +965,7 @@
       "question": "What country of origin does André Holland and 42 have in common?",
       "edge": "Boogie2988 —country of citizenship→ United States",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_complete",
@@ -961,7 +980,7 @@
       "question": "What country of origin does André Holland and 42 have in common?",
       "edge": "Cooperative Living Organization —country→ United States",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_complete",
@@ -976,7 +995,7 @@
       "question": "What kind of song did Alexander Grant produce for Eminem?",
       "edge": "The Monster (song) —author→ Eminem",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "not_evidence",
@@ -991,7 +1010,7 @@
       "question": "what species of plants are Chamelaucium and Vanilla derived from?",
       "edge": "Chamelaucium —has part→ Chamelaucium uncinatum",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "STOP",
       "critic rule": "REJECT",
       "rule_why": "evidence_complete",
@@ -1006,7 +1025,7 @@
       "question": "The song by English indie rock band Florence and the Machine written by Florence Welch and Francis \"Eg\" White and released in 2011 is named after the painting which was completed in which year?",
       "edge": "What the Water Gave Me (song) —performer→ Florence and the Machine",
       "human": "ACCEPT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "evidence_on_path",
@@ -1017,26 +1036,11 @@
       }
     },
     {
-      "id": "t-5a7642f755-1-e8868",
-      "question": "who is younger Ulrich Walter or  Luca Parmitano?",
-      "edge": "Luca Parmitano —country of citizenship→ Italy",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_on_path",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Citizenship edge is unrelated to comparing birth dates for age.",
-        "rule": "no_overlap"
-      }
-    },
-    {
       "id": "t-5aba549f55-1-e9528",
       "question": "What kind of song did Alexander Grant produce for Eminem?",
       "edge": "Love the Way You Lie —genre→ hip hop",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "REJECT",
+      "quy tắc (nhãn tự động)": "REJECT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "REJECT",
       "rule_why": "off_path",
@@ -1051,7 +1055,7 @@
       "question": "What is the inspirational source behind the name of this studio album by the British rock band Queen released by EMI Records that was included in the The Crown Jewels? ",
       "edge": "The Crown Jewels —has part→ Queen (Queen album)",
       "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "ACCEPT",
+      "quy tắc (nhãn tự động)": "ACCEPT",
       "critic llm-deepseek-v4.1-flash": "ACCEPT",
       "critic rule": "ACCEPT",
       "rule_why": "evidence_on_path",
@@ -1066,7 +1070,7 @@
       "question": "What Brooklyn-based rapper has worked with both Rafeal Casal and Mos Def?",
       "edge": "Definition —performer→ Black Star (rap duo)",
       "human": "STOP",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
+      "quy tắc (nhãn tự động)": "STOP",
       "critic llm-deepseek-v4.1-flash": "REJECT",
       "critic rule": "REJECT",
       "rule_why": "evidence_complete",
@@ -1074,21 +1078,6 @@
       "critic_reasons": {
         "llm-deepseek-v4.1-flash": "Definition is a song, not the Brooklyn-based rapper; this edge is unrelated.",
         "rule": "no_overlap"
-      }
-    },
-    {
-      "id": "t-5a8dfae555-4-e1412",
-      "question": "Cranium and Twin Tin Bots are both what?",
-      "edge": "Cranium (board game) —instance of→ party game",
-      "human": "REJECT",
-      "trav-rule-v1 (nhãn tự động)": "STOP",
-      "critic llm-deepseek-v4.1-flash": "REJECT",
-      "critic rule": "REJECT",
-      "rule_why": "evidence_complete",
-      "note": "",
-      "critic_reasons": {
-        "llm-deepseek-v4.1-flash": "Redundant reverse of an already-followed edge; does not advance toward what both are.",
-        "rule": "revisit"
       }
     }
   ]

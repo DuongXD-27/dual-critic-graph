@@ -1,12 +1,13 @@
-"""Hai cổng kiểm tra (DECISIONS D7, D17). Giao diện cố định:
+"""Hai cổng kiểm tra. Giao diện cố định:
 
 traversal_gate(question, path, action, context=None) -> {"verdict": ACCEPT|REJECT|STOP, "reason": str}
 construction_gate(write, evidence, provenance)        -> {"verdict": ACCEPT|REJECT, "reason_code": str}
 
-context (D17, tuỳ chọn): những gì agent đã thấy, để critic có cùng thông tin với agent:
-  {"action_evidence": [câu nguồn của cạnh ứng viên], "path_evidence": [câu nguồn của các cạnh đã đi],
-   "paragraphs_read": {tiêu đề: [câu]}}
-Critic KHÔNG nhận lời giải thích của agent và KHÔNG biết đáp án.
+context (tuỳ chọn): đúng những gì agent đã thấy, để critic có cùng thông tin với agent:
+  {"paragraphs_read": {tiêu đề: [câu]}}
+Bằng chứng theo cạnh: đi theo một cạnh chỉ cho biết SỰ KIỆN CỦA CẠNH ĐÓ (bộ ba), không cho biết câu văn đã sinh ra
+cạnh — agent chỉ thấy bộ ba khi duyệt (xem báo cáo, mục "Bằng chứng khi đi trên đồ thị"). Vì vậy critic cũng không
+nhận câu nguồn của cạnh. Critic KHÔNG nhận lời giải thích của agent và KHÔNG biết đáp án.
 
 Bộ cổng:
   accept_all  baseline không critic
@@ -17,7 +18,7 @@ from __future__ import annotations
 
 import re
 
-from .common import norm, strip_paren
+from .common import norm, relation_definition, strip_paren
 
 TRAVERSAL_VERDICTS = ("ACCEPT", "REJECT", "STOP")
 CONSTRUCTION_VERDICTS = ("ACCEPT", "REJECT")
@@ -66,24 +67,16 @@ def evidence_lines(evidence, rels=None):
                        if v.get("text") else f"[S{k}] (invalid reference)")
         else:
             k += 1
-            src = " ".join(s["text"] for s in v.get("sentences", [])) or "(no source sentence)"
-            out.append(f'[E{k}] existing edge: {v["head"]} —{rels.get(v["relation"], v["relation"])}→ {v["tail"]}. '
-                       f"Its source: {src}")
+            out.append(f'[E{k}] existing edge (its fact only): '
+                       f'{v["head"]} —{rels.get(v["relation"], v["relation"])}→ {v["tail"]}')
     return out
 
 
 def make_context(paragraphs, path_provenances, action_provenance, read_titles):
-    """Dựng context cho traversal_gate từ kho đoạn văn: dùng chung cho agent (lúc chạy) và đánh giá offline."""
-    def sents(provs):
-        out = []
-        for t, i in provs:
-            s = paragraphs.get(t)
-            if s and i < len(s) and s[i].strip() not in out:
-                out.append(s[i].strip())
-        return out
-    return {"action_evidence": sents(action_provenance or []),
-            "path_evidence": sents([p for ps in path_provenances for p in ps]),
-            "paragraphs_read": {t: paragraphs[t] for t in read_titles if t in paragraphs}}
+    """Dựng context cho traversal_gate: dùng chung cho agent (lúc chạy) và đánh giá offline.
+    Chỉ gồm toàn văn các đoạn agent đã đọc. Câu nguồn của các cạnh KHÔNG được đưa vào (agent không thấy chúng);
+    hai tham số provenance được giữ để không đổi giao diện."""
+    return {"paragraphs_read": {t: paragraphs[t] for t in read_titles if t in paragraphs}}
 
 
 class AcceptAllGates:
@@ -99,10 +92,10 @@ class AcceptAllGates:
 
 
 class RuleGates:
-    """Critic luật (D17) — không gọi LLM, không dùng nhãn.
+    """Critic luật — không gọi LLM, không dùng nhãn.
     Traversal: REJECT nếu quay lại nút đã qua; ACCEPT nếu đầu kia hoặc tên quan hệ có từ nội dung chung với câu hỏi,
                ngược lại REJECT. Không bao giờ STOP.
-    Construction: ACCEPT ⇔ có ít nhất một câu bằng chứng (kể cả câu nguồn của cạnh bằng chứng) nhắc CẢ đầu lẫn đuôi."""
+    Construction: ACCEPT ⇔ có ít nhất một câu bằng chứng (hoặc một cạnh bằng chứng) nhắc CẢ đầu lẫn đuôi."""
 
     name = "rule"
 
@@ -117,7 +110,7 @@ class RuleGates:
 
     def construction_gate(self, write, evidence, provenance):
         sents = [v["text"] for v in evidence if v["type"] == "sentence" and v.get("text")]
-        sents += [s["text"] for v in evidence if v["type"] == "edge" for s in v.get("sentences", [])]
+        sents += [f'{v["head"]} {v["tail"]}' for v in evidence if v["type"] == "edge"]  # cạnh: chỉ sự kiện của nó
         if not sents:
             return {"verdict": "REJECT", "reason_code": "NO_EVIDENCE"}
         if any(mentions(write["head"], s) and mentions(write["tail"], s) for s in sents):
@@ -130,20 +123,18 @@ TRAVERSAL_SYSTEM = ("You are a strict verifier for an agent that answers multi-h
                     "answer and you do not see the agent's reasoning. Reply with JSON only.")
 TRAVERSAL_PROMPT = """TRAVERSAL CHECK
 Question: {question}
-Path so far: {path}
-Source sentences of the edges already followed:
-{path_evidence}
+Path so far (each edge gives exactly its own fact, nothing more): {path}
 Paragraphs the agent has already read in full:
 {read}
 Proposed step: follow the edge {edge}
-Source sentence(s) of this edge:
-{action_evidence}
 
 Choose one verdict:
-- ACCEPT: following this edge moves toward the answer: its source sentence states a fact the question needs.
-- REJECT: this edge does not help answer the question (unrelated fact, wrong entity, going back, or its sentence does
-  not state what is needed).
-- STOP: the path and the paragraphs already read already contain everything needed to answer; no more steps needed.
+- ACCEPT: following this edge moves toward the answer: the fact of this edge, or the node it leads to, is needed to
+  answer the question.
+- REJECT: this edge does not help answer the question (unrelated fact, wrong entity, going back, a dead end, or a
+  fact that is already known).
+- STOP: the facts of the edges already followed and the paragraphs already read contain everything needed to answer;
+  no more steps needed.
 Reply with JSON only: {{"verdict": "ACCEPT|REJECT|STOP", "reason": "at most 20 words"}}"""
 
 CONSTRUCTION_SYSTEM = ("You verify a fact before it is written into a knowledge graph that will be reused for future "
@@ -152,6 +143,7 @@ CONSTRUCTION_SYSTEM = ("You verify a fact before it is written into a knowledge 
 CONSTRUCTION_PROMPT = """WRITE CHECK
 Proposed fact: head = "{head}", relation = {pid} ({rel}), tail = "{tail}"
 (read as: "{head}" —{rel}→ "{tail}", following Wikidata conventions for {pid})
+Definition of {pid}: {definition}
 Evidence submitted with it:
 {evidence}
 
@@ -160,7 +152,8 @@ Choose one reason_code:
 - NOT_STATED: the evidence does not state it (it needs extra inference, the evidence edges do not connect, or a link
   is missing).
 - NO_EVIDENCE: there is no usable evidence.
-- WRONG_RELATION: the evidence links the two entities, but by a different relation.
+- WRONG_RELATION: the evidence links the two entities, but by a different relation (including a fact that no relation
+  can express, approximated with this one).
 - WRONG_DIRECTION: head and tail are swapped for this relation.
 - WRONG_ENTITY: the head or tail is not the entity the evidence is about.
 - NOT_ENTITY: the head or tail is not a proper entity or value for this relation (e.g. an adjective like "American").
@@ -168,8 +161,9 @@ Reply with JSON only: {{"reason_code": "...", "reason": "at most 20 words"}}"""
 
 
 class LLMGates:
-    """Critic LLM (D17). Mỗi lần gọi cổng = 1 lời gọi LLM ở JSON mode; phản hồi hỏng → gọi lại 1 lần,
-    vẫn hỏng → verdict mặc định (traversal ACCEPT, construction REJECT) và đánh dấu parse_error."""
+    """Critic LLM. Mỗi lần gọi cổng = 1 lời gọi LLM ở JSON mode; phản hồi hỏng → gọi lại 1 lần,
+    vẫn hỏng → verdict REJECT ở cả hai cổng ("đóng khi lỗi": không đọc được phán quyết thì không cho qua) và đánh dấu
+    parse_error. Bản cũ mặc định ACCEPT ở cổng Traversal, tức là tự cho qua đúng lúc critic không làm được việc."""
 
     name = "llm"
 
@@ -206,17 +200,16 @@ class LLMGates:
         read = ctx.get("paragraphs_read") or {}
         user = TRAVERSAL_PROMPT.format(
             question=question, path=path_text(path),
-            path_evidence="\n".join(f"- {s}" for s in ctx.get("path_evidence", [])) or "(none)",
             read="\n".join(f'"{t}": ' + " ".join(s.strip() for s in sents) for t, sents in read.items()) or "(none)",
-            edge=edge_text(action) if action["type"] == "follow" else f'start at "{action["to"]}"',
-            action_evidence="\n".join(f"- {s}" for s in ctx.get("action_evidence", [])) or "(none)")
+            edge=edge_text(action) if action["type"] == "follow" else f'start at "{action["to"]}"')
         v, reason, bad = self._ask(TRAVERSAL_SYSTEM, user, "verdict", TRAVERSAL_VERDICTS, "critic-traversal")
-        return {"verdict": v or "ACCEPT", "reason": reason, "parse_error": bad}
+        return {"verdict": v or "REJECT", "reason": reason, "parse_error": bad}
 
     def construction_gate(self, write, evidence, provenance):
         user = CONSTRUCTION_PROMPT.format(head=write["head"], pid=write["relation"],
                                           rel=write.get("relation_name") or self.rels.get(write["relation"], "?"),
                                           tail=write["tail"],
+                                          definition=relation_definition(write["relation"]) or "(see Wikidata)",
                                           evidence="\n".join(evidence_lines(evidence, self.rels)) or "(none)")
         code, reason, bad = self._ask(CONSTRUCTION_SYSTEM, user, "reason_code", REASON_CODES, "critic-construction")
         code = code or "NO_EVIDENCE"
@@ -224,4 +217,46 @@ class LLMGates:
                 "parse_error": bad}
 
 
-GATES = {AcceptAllGates.name: AcceptAllGates, RuleGates.name: RuleGates, LLMGates.name: LLMGates}
+# ---------------------------------------------------------------- critic schema (mốc cho RQ2)
+DATE_RELATIONS = {"P569", "P570", "P571", "P576", "P577", "P580", "P582", "P585"}
+PLACE_OR_COUNTRY_RELATIONS = {"P17", "P27", "P495", "P131", "P19", "P20", "P159", "P740", "P276", "P551", "P205",
+                              "P1001", "P150", "P706", "P206"}
+DEMONYMS = set("""american british english german french canadian australian italian irish scottish welsh japanese
+chinese indian russian spanish swedish dutch mexican brazilian korean polish danish norwegian finnish greek turkish
+swiss austrian belgian argentine argentinian filipino israeli iranian egyptian nigerian pakistani thai vietnamese
+soviet portuguese hungarian czech romanian ukrainian chilean colombian peruvian cuban jamaican scots icelandic
+african european asian latin hispanic""".split())
+_MONTHS = "january february march april may june july august september october november december".split()
+
+
+def looks_like_date(text: str) -> bool:
+    t = (text or "").lower()
+    return bool(re.search(r"\b(1[0-9]{3}|20[0-9]{2})s?\b", t)) or any(m in t for m in _MONTHS)
+
+
+class SchemaGates(RuleGates):
+    """Critic schema — mốc thứ hai cho RQ2, không gọi LLM. Giống critic luật, cộng thêm kiểm tra KIỂU GIÁ TRỊ:
+      - quan hệ ngày tháng (ngày sinh, ngày mất, ngày phát hành...) mà đuôi không phải ngày/năm → NOT_ENTITY;
+      - quan hệ không phải ngày tháng mà đuôi chỉ là ngày/năm → WRONG_RELATION;
+      - quan hệ cần quốc gia/nơi chốn mà đuôi là tính từ quốc tịch ("American") → NOT_ENTITY;
+      - đầu trùng đuôi → WRONG_ENTITY.
+    Qua được các kiểm tra trên thì quyết định như critic luật (câu bằng chứng nhắc cả đầu lẫn đuôi)."""
+
+    name = "schema"
+
+    def construction_gate(self, write, evidence, provenance):
+        rel, head, tail = write["relation"], write["head"], write["tail"]
+        if norm(head) == norm(tail):
+            return {"verdict": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "head = tail"}
+        if rel in DATE_RELATIONS and not looks_like_date(tail):
+            return {"verdict": "REJECT", "reason_code": "NOT_ENTITY", "reason": "date relation, tail is not a date"}
+        if rel not in DATE_RELATIONS and looks_like_date(tail) and not re.search(r"[a-z]{4,}", re.sub(
+                "|".join(_MONTHS), "", tail.lower())):
+            return {"verdict": "REJECT", "reason_code": "WRONG_RELATION", "reason": "tail is only a date"}
+        if rel in PLACE_OR_COUNTRY_RELATIONS and norm(strip_paren(tail)) in DEMONYMS:
+            return {"verdict": "REJECT", "reason_code": "NOT_ENTITY", "reason": "tail is a nationality adjective"}
+        return super().construction_gate(write, evidence, provenance)
+
+
+GATES = {AcceptAllGates.name: AcceptAllGates, RuleGates.name: RuleGates, SchemaGates.name: SchemaGates,
+         LLMGates.name: LLMGates}

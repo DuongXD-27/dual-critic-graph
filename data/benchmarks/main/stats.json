@@ -1,0 +1,47 @@
+{
+  "run": "main",
+  "run_dir": "data/runs/main",
+  "shared": "data/interim/main",
+  "rule": "trav-rule-2026-12",
+  "traversal_items": 3214,
+  "traversal_states": 477,
+  "traversal_gold": {
+    "REJECT": 2768,
+    "ACCEPT": 357,
+    "STOP": 89
+  },
+  "traversal_why": {
+    "not_evidence": 1302,
+    "revisit": 155,
+    "off_path": 1311,
+    "evidence_on_path": 357,
+    "evidence_complete": 89
+  },
+  "traversal_gold_by_qtype": {
+    "bridge": {
+      "REJECT": 2206,
+      "ACCEPT": 284,
+      "STOP": 89
+    },
+    "comparison": {
+      "REJECT": 562,
+      "ACCEPT": 73
+    }
+  },
+  "agent_chosen_edges_vs_rule": {
+    "REJECT": 49,
+    "ACCEPT": 99,
+    "STOP": 4
+  },
+  "construction_items": 43,
+  "construction_already_in_graph": 11,
+  "construction_evidence_not_read": 0,
+  "construction_by_phase": {
+    "memory": 34,
+    "answer": 9
+  },
+  "construction_by_origin": {
+    "AGENT_TEXT": 40,
+    "AGENT_DERIVED": 3
+  }
+}

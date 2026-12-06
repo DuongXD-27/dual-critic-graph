@@ -10,3 +10,7 @@ __pycache__/
 # file tạm
 data/benchmarks/label/_tmp/
 ~$*
+# hệ thống (server/, web/): CSDL nhãn web + đồ thị sống, thư viện và bản build giao diện
+data/app/
+web/node_modules/
+web/dist/

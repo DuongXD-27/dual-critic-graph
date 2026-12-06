@@ -1,10 +1,11 @@
-"""Tạo bản TIẾNG VIỆT của file gán nhãn Construction (D16) để người gán đọc dễ hơn.
+"""Tạo bản TIẾNG VIỆT của file gán nhãn Construction để người gán đọc dễ hơn.
 
-  .venv\\Scripts\\python scripts\\construction_sheet_vi.py
-  → data/benchmarks/label/construction_vi.xlsx  (cùng id, cùng thứ tự; nhãn đã gán ở bản tiếng Anh được chép sang)
+  python scripts/construction_sheet_vi.py                               # benchmark lượt thử nghiệm
+  python scripts/construction_sheet_vi.py --bench data/benchmarks/main  # benchmark lượt chạy chính
+  → <bench>/label/construction_vi.xlsx  (cùng id, cùng thứ tự; nhãn đã gán ở bản tiếng Anh được chép sang)
 
 Gán nhãn trên bản tiếng Việt. Lệnh `build_benchmarks.py import` tự chép nhãn từ bản tiếng Việt sang
-`construction.xlsx` (theo id) trước khi đọc nhãn. Bản dịch: kappa_vi_translations.json + construction_vi_translations.json
+`construction.xlsx` (theo id) trước khi đọc nhãn. Bản dịch: xem scripts/_vi.py
 (do Claude dịch; giữ nguyên tên riêng, tên quan hệ kèm tiếng Anh). Các cột EN_* giữ nguyên văn để đối chiếu.
 """
 from __future__ import annotations
@@ -15,35 +16,26 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dcg.common import DATA, read_json, read_jsonl  # noqa: E402
+from _vi import Translations, args as vi_args  # noqa: E402  (scripts/_vi.py)
 
-LAB = DATA / "benchmarks" / "label"
-OUT = LAB / "construction_vi.xlsx"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _guides import CONS_GUIDE, CONS_REASON_CODES  # noqa: E402
 
-GUIDE_VI = [
-    "Mỗi dòng: agent muốn GHI một cạnh mới vào đồ thị chung: ĐẦU —QUAN HỆ→ ĐUÔI (đọc là: 'quan hệ của ĐẦU là ĐUÔI'), kèm bằng chứng nó nộp.",
-    "Chỉ trả lời MỘT câu hỏi: bằng chứng trong dòng này có nói rõ ĐÚNG sự kiện đó không — đúng đầu, đúng đuôi, đúng quan hệ, đúng chiều?",
-    "",
-    "Chọn nhãn ở cột 'nhan':",
-    "  SUPPORTED   — bằng chứng nói rõ đúng sự kiện này. Đọc câu văn là thấy ngay, không phải suy luận thêm.",
-    "  UNSUPPORTED — có thể đúng ngoài đời nhưng bằng chứng KHÔNG nói đủ: phải suy luận thêm, đoán, dùng hiểu biết riêng; hoặc các cạnh bằng chứng không nối với nhau; hoặc không có bằng chứng.",
-    "  WRONG       — trái với bằng chứng hoặc bộ ba bị hỏng: sai quan hệ, sai đầu/đuôi, đảo chiều, đuôi không phải một thực thể (tính từ, con số vô nghĩa).",
-    "Phân vân giữa UNSUPPORTED và WRONG: chọn một và ghi lý do — cổng chỉ phân biệt SUPPORTED (cho ghi) với hai nhãn còn lại (chặn), nên ranh giới này hầu như không ảnh hưởng kết quả.",
+GUIDE_VI = CONS_GUIDE + [
     "",
     "Ví dụ (bịa, không có trong dữ liệu):",
-    "  (Nguyễn A, học tại, Đại học X) + 'Nguyễn A tốt nghiệp Đại học X năm 2001.'          → SUPPORTED",
-    "  (Nguyễn A, học tại, Đại học X) + 'Nguyễn A từng giảng dạy tại Đại học X.'           → UNSUPPORTED (giảng dạy ≠ học; văn bản không nói A học ở đó)",
-    "  (Nguyễn A, anh chị em ruột, Trần B) + 'Trần B là anh HỌ của Nguyễn A.'              → WRONG (sai quan hệ: anh họ ≠ anh ruột)",
-    "  (Đại học X, học tại, Nguyễn A) + 'Nguyễn A tốt nghiệp Đại học X.'                  → WRONG (đảo chiều)",
-    "  (Nguyễn A, quốc tịch, 'Việt') + 'Nguyễn A là một kỹ sư người Việt.'                → WRONG (đuôi là tính từ, không phải thực thể quốc gia)",
+    "  (Nguyễn A, học tại, Đại học X) + 'Nguyễn A tốt nghiệp Đại học X năm 2001.'      → SUPPORTED",
+    "  (Nguyễn A, học tại, Đại học X) + 'Nguyễn A được nhận vào Đại học X.'            → UNSUPPORTED / NOT_STATED (chỉ nói một phần)",
+    "  (Nguyễn A, học tại, Đại học X) + 'Nguyễn A từng giảng dạy tại Đại học X.'       → WRONG / WRONG_RELATION (giảng dạy ≠ học)",
+    "  (Nguyễn A, anh chị em ruột, Trần B) + 'Trần B là anh HỌ của Nguyễn A.'          → WRONG / WRONG_RELATION",
+    "  (Đại học X, học tại, Nguyễn A) + 'Nguyễn A tốt nghiệp Đại học X.'              → WRONG / WRONG_DIRECTION",
+    "  (Nguyễn A, quốc tịch, 'Việt') + 'Nguyễn A là một kỹ sư người Việt.'            → WRONG / NOT_ENTITY",
+    "  (Nguyễn A, quốc tịch, Việt Nam) + 'Nguyễn A là một kỹ sư người Việt.'          → SUPPORTED (quy ước C3)",
     "",
-    "Ba điều cần nhớ:",
-    "  1) KHÔNG dùng hiểu biết riêng. Bạn biết sự kiện đúng ngoài đời nhưng văn bản không nói → UNSUPPORTED ('đúng nhưng chưa đủ bằng chứng thì không ghi').",
-    "  2) Đọc kỹ NGHĨA của quan hệ (sheet 'quan_he'). Phần lớn lỗi của agent là chọn sai quan hệ cho một câu văn đúng.",
-    "  3) nguon_goc = AGENT_DERIVED: agent SUY RA từ các cạnh có sẵn (bằng chứng ghi '[cạnh ...]'). Hỏi: các cạnh đó ghép lại có CHỨNG MINH được sự kiện không? Không nối được với nhau → UNSUPPORTED.",
-    "",
-    "Cột bằng chứng: '[câu: Tên đoạn #i]' = câu số i của đoạn văn; '[cạnh A —quan hệ→ B]' = một cạnh có sẵn trong đồ thị, kèm câu văn sinh ra cạnh đó.",
-    "luc_ghi: 'bước bộ nhớ' = agent ghi sau khi trả lời xong; 'lúc trả lời' = agent ghi ngay khi đang trả lời (ghi rồi đi tiếp).",
-    "Bản dịch do Claude (LLM) làm; nếu nghi ngờ nghĩa, xem nguyên văn tiếng Anh ở các cột EN_*. Không chắc thì ghi lý do vào cột 'ghi_chu'.",
+    "Cột bằng chứng: '[câu: Tên đoạn #i]' = câu số i của đoạn văn agent đã đọc; '[cạnh có sẵn] A —quan hệ→ B' = một cạnh"
+    " có sẵn trong đồ thị, chỉ có sự kiện của cạnh (đúng như critic thấy).",
+    "luc_ghi: 'bước bộ nhớ' = agent ghi sau khi trả lời xong; 'lúc trả lời' = agent ghi ngay khi đang trả lời.",
+    "Bản dịch do Claude (LLM) làm; nếu nghi ngờ nghĩa, xem nguyên văn tiếng Anh ở các cột EN_*.",
 ]
 
 # Nghĩa các quan hệ xuất hiện trong 116 phép ghi (theo định nghĩa Wikidata, rút gọn). A —r→ B.
@@ -103,13 +95,12 @@ def main():
     from openpyxl.styles import Alignment, Font
     from openpyxl.worksheet.datavalidation import DataValidation
 
-    tr1 = read_json(LAB / "kappa_vi_translations.json")
-    tr2 = read_json(LAB / "construction_vi_translations.json")
-    rel = {**tr1["relations"], **tr2["relations"]}
-    qv = {**tr1["questions"], **tr2["questions"]}
-    sv = {**tr1["sentences"], **tr2["sentences"]}
+    a_ = vi_args("Bản tiếng Việt của file gán nhãn Construction")
+    LAB = a_.bench / "label"
+    OUT = LAB / "construction_vi.xlsx"
+    tr = Translations(a_.bench)
     pid = read_json(DATA / "manual" / "relations.json")["relations"]
-    items = read_jsonl(DATA / "benchmarks" / "construction.jsonl")
+    items = read_jsonl(a_.bench / "construction.jsonl")
     prev = {}
     if (LAB / "construction.xlsx").exists():
         from openpyxl import load_workbook
@@ -117,11 +108,12 @@ def main():
         en = load_workbook(LAB / "construction.xlsx", read_only=True)["label"]
         rows = list(en.iter_rows(values_only=True))
         h = list(rows[0])
-        prev = {r[0]: (r[h.index("nhan")], r[h.index("ghi_chu")]) for r in rows[1:] if r[0]}
+        ic = h.index("loai_loi") if "loai_loi" in h else None
+        prev = {r[0]: (r[h.index("nhan")], r[ic] if ic is not None else None, r[h.index("ghi_chu")])
+                for r in rows[1:] if r[0]}
 
-    R = lambda name: rel.get(name, name)  # noqa: E731
-    S = lambda s: sv.get(s.strip(), s.strip())  # noqa: E731
-    missing = set()
+    R = lambda name: tr.get("relations", name)  # noqa: E731
+    S = lambda s: tr.get("sentences", s)  # noqa: E731
 
     def ev_text(ev, vi=True):
         out = []
@@ -131,19 +123,11 @@ def main():
                     out.append(f"(câu không hợp lệ: {v.get('ref')})")
                     continue
                 t = v["text"].strip()
-                if vi and t not in sv:
-                    missing.add(t)
                 out.append(f"[câu: {v.get('title')} #{v.get('sid')}] {S(t) if vi else t}")
-            else:
+            else:   # chỉ sự kiện của cạnh, đúng như critic thấy
                 rn = pid.get(v["relation"], v["relation"])
-                src = []
-                for s in v["sentences"]:
-                    t = s["text"].strip()
-                    if vi and t not in sv:
-                        missing.add(t)
-                    src.append(S(t) if vi else t)
                 r = R(rn) if vi else rn
-                out.append(f"[cạnh {v['head']} —{r}→ {v['tail']}] " + " ".join(src))
+                out.append(f"[cạnh có sẵn] {v['head']} —{r}→ {v['tail']}")
         return "\n".join(out) or "(không có bằng chứng)"
 
     phase_vi = {"memory": "bước bộ nhớ", "answer": "lúc trả lời"}
@@ -152,23 +136,25 @@ def main():
     wb = Workbook()
     ws = wb.active
     ws.title = "label"
-    head = ["id", "cau_hoi", "luc_ghi", "dau", "quan_he", "duoi", "nguon_goc", "bang_chung", "nhan", "ghi_chu",
-            "EN_cau_hoi", "EN_quan_he", "EN_bang_chung"]
+    head = ["id", "cau_hoi", "luc_ghi", "dau", "quan_he", "duoi", "nguon_goc", "bang_chung", "nhan", "loai_loi",
+            "ghi_chu", "EN_cau_hoi", "EN_quan_he", "EN_bang_chung"]
     ws.append(head)
+    skipped = 0
     for c in items:
+        if c.get("already_in_graph"):   # ghi trùng cạnh có sẵn: hệ thống mới không gọi cổng → không gán nhãn
+            skipped += 1
+            continue
         w = c["write"]
-        lab, note = prev.get(c["id"], (None, None))
+        lab, code, note = prev.get(c["id"], (None, None, None))
         q = c["question"]
-        if q not in qv:
-            missing.add(q)
-        ws.append([c["id"], qv.get(q, q), phase_vi.get(c["phase"], c["phase"]), w["head"],
+        ws.append([c["id"], tr.get("questions", q), phase_vi.get(c["phase"], c["phase"]), w["head"],
                    f"{R(w['relation_name'])} [{w['relation']}]", w["tail"], origin_vi.get(w["origin"], w["origin"]),
-                   ev_text(c["evidence"]), lab, note, q, f"{w['relation']} {w['relation_name']}",
+                   ev_text(c["evidence"]), lab, code, note, q, f"{w['relation']} {w['relation_name']}",
                    ev_text(c["evidence"], vi=False)])
     for cell in ws[1]:
         cell.font = Font(bold=True)
-    for k, wdt in {"A": 8, "B": 40, "C": 12, "D": 24, "E": 28, "F": 24, "G": 18, "H": 80, "I": 14, "J": 28,
-                   "K": 30, "L": 18, "M": 50}.items():
+    for k, wdt in {"A": 8, "B": 40, "C": 12, "D": 24, "E": 28, "F": 24, "G": 18, "H": 80, "I": 14, "J": 18,
+                   "K": 28, "L": 30, "M": 18, "N": 50}.items():
         ws.column_dimensions[k].width = wdt
     for row in ws.iter_rows(min_row=2):
         for cell in row:
@@ -176,6 +162,9 @@ def main():
     dv = DataValidation(type="list", formula1='"SUPPORTED,UNSUPPORTED,WRONG"', allow_blank=True)
     ws.add_data_validation(dv)
     dv.add(f"I2:I{ws.max_row}")
+    dv2 = DataValidation(type="list", formula1='"' + ",".join(CONS_REASON_CODES) + '"', allow_blank=True)
+    ws.add_data_validation(dv2)
+    dv2.add(f"J2:J{ws.max_row}")
     ws.freeze_panes = "B2"
 
     g = wb.create_sheet("huong_dan")
@@ -183,19 +172,25 @@ def main():
         g.append([line])
     g.column_dimensions["A"].width = 150
     qr = wb.create_sheet("quan_he")
-    qr.append(["quan_he", "nghia (A —quan hệ→ B)"])
-    for name, meaning in REL_MEANING.items():
-        qr.append([R(name), meaning])
+    qr.append(["quan_he", "nghĩa (A —quan hệ→ B)", "định nghĩa đầy đủ (tiếng Anh, giống định nghĩa critic nhận)"])
+    from dcg.common import relation_descriptions
+    desc = relation_descriptions()
+    for p_, name in pid.items():
+        qr.append([f"{R(name)} [{p_}]", REL_MEANING.get(name, ""), desc.get(p_, "")])
     for cell in qr[1]:
         cell.font = Font(bold=True)
     qr.column_dimensions["A"].width = 55
-    qr.column_dimensions["B"].width = 100
+    qr.column_dimensions["B"].width = 70
+    qr.column_dimensions["C"].width = 100
 
-    if OUT.exists() and "--force" not in sys.argv:
+    if a_.missing:
+        print("Chưa có bản dịch:", tr.dump_missing(a_.missing), "→", a_.missing)
+    if OUT.exists() and not a_.force:
         raise SystemExit(f"{OUT} đã có (có thể đã gán nhãn). Dùng --force để tạo lại.")
     wb.save(OUT)
-    print(f"→ {OUT}: {ws.max_row - 1} dòng; chép sẵn {sum(1 for v in prev.values() if v[0])} nhãn từ bản tiếng Anh;"
-          f" {len(missing)} chuỗi chưa có bản dịch (giữ tiếng Anh)")
+    print(f"→ {OUT}: {ws.max_row - 1} dòng (bỏ {skipped} phép ghi trùng cạnh có sẵn); "
+          f"chép sẵn {sum(1 for v in prev.values() if v[0])} nhãn từ bản tiếng Anh;"
+          f" {sum(len(v) for v in tr.missing.values())} chuỗi chưa có bản dịch (giữ tiếng Anh)")
 
 
 if __name__ == "__main__":

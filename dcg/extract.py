@@ -1,12 +1,12 @@
-"""Dựng đồ thị từ đoạn văn HotpotQA (DECISIONS D4–D6, D12).
+"""Dựng đồ thị từ đoạn văn HotpotQA.
 
 Các chế độ:
-  build_graph(example)        extract-v1: mỗi câu hỏi một đồ thị (bản thử baseline-v1/v2; giữ để tái lập)
+  build_graph(example)        mỗi câu hỏi một đồ thị (bản thử ban đầu; giữ để tái lập)
   build_shared_graph(corpus)  MỘT đồ thị chung cho cả kho đoạn văn; prompt không có danh sách tiêu đề,
                               tên thực thể được liên kết với tiêu đề bằng code (TitleLinker)
-      per_call=1  extract-v2        : mỗi đoạn một lần gọi
-      per_call>1  extract-v3-batch  : gộp nhiều đoạn (≤ batch_tokens token văn bản) mỗi lần gọi, kết quả tách theo
-                                      từng đoạn; đoạn bị bỏ sót được gọi lại riêng (D13)
+      per_call=1  : mỗi đoạn một lần gọi (cách được dùng)
+      per_call>1  : gộp nhiều đoạn (≤ batch_tokens token văn bản) mỗi lần gọi, kết quả tách theo
+                                      từng đoạn; đoạn bị bỏ sót được gọi lại riêng
       workers>1   gọi song song; kết quả luôn được ghép vào đồ thị theo thứ tự kho → đồ thị không phụ thuộc thời gian chạy
 
 LLM trả bộ ba + số câu nguồn; code kiểm tra:
@@ -17,6 +17,7 @@ LLM trả bộ ba + số câu nguồn; code kiểm tra:
 from __future__ import annotations
 
 import random
+import re
 import threading
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -25,14 +26,19 @@ from .common import ENTITY_TYPES, norm, relation_list_text, strip_paren
 from .graph import KG
 from .llm import parse_json
 
-PROMPT_VERSION = "extract-v1"
-SHARED_PROMPT_VERSION = "extract-v2"
-BATCH_PROMPT_VERSION = "extract-v3-batch"
+PROMPT_VERSION = "extract-per-question"
+SHARED_PROMPT_VERSION = "extract-shared"
+BATCH_PROMPT_VERSION = "extract-shared-batch"
 
 _RULES = """Return JSON: {"triples": [{"head": str, "head_type": str, "relation": str, "tail": str, "tail_type": str, "sentences": [int]}]}
 
 Rules:
-- relation MUST be one of the relation ids listed below (e.g. "P57"). If no listed relation fits, do not output the triple.
+- relation MUST be one of the relation ids listed below (e.g. "P57"), and its definition must match the fact exactly:
+  right meaning, right subject (head), right object (tail), right direction.
+  If no listed relation expresses the fact exactly, do NOT output the triple. Never approximate with a near relation
+  (e.g. never use P31 "instance of" for an occupation, a sports position or a taxonomic rank; never use P39 for a profession).
+- head and tail must be entities or values of the kind the relation expects (a country item such as "United States",
+  never an adjective such as "American").
 - head_type / tail_type: one of PER, ORG, LOC, TIME, NUM, MISC.
 - sentences: indices of the sentence(s) in THIS paragraph that state the fact.
 - {naming}
@@ -40,7 +46,7 @@ Rules:
   Otherwise copy the name as it appears in the text.
 - Only extract facts explicitly stated in the paragraph. Do not use outside knowledge.
 
-Relations:
+Relations (id name: subject -> object: definition):
 {relations}"""
 
 SYSTEM = "You extract a knowledge graph from one Wikipedia paragraph.\n\n" + _RULES.replace(
@@ -98,7 +104,7 @@ def build_messages_batch(titles, corpus, rels):
 
 def make_batches(corpus: dict, per_call: int, batch_tokens: int, seed: int):
     """Trộn THỨ TỰ ĐOẠN (không trộn câu) với seed cố định rồi xếp vào lô ≤ per_call đoạn và ≤ batch_tokens token
-    văn bản (ước lượng 4 ký tự ≈ 1 token). Không gom theo câu hỏi: đồ thị dựng độc lập với câu hỏi (D12)."""
+    văn bản (ước lượng 4 ký tự ≈ 1 token). Không gom theo câu hỏi: đồ thị dựng độc lập với câu hỏi."""
     titles = list(corpus)
     random.Random(seed).shuffle(titles)
     batches, cur, cur_tok = [], [], 0
@@ -115,7 +121,9 @@ def make_batches(corpus: dict, per_call: int, batch_tokens: int, seed: int):
 
 
 def _mentions(name: str, text: str) -> bool:
-    return norm(name) in norm(text)
+    """Tên có xuất hiện trong câu không, so THEO TỪ (không so chuỗi con: "Ra" không khớp với "Rafael")."""
+    n, t = " ".join(re.findall(r"\w+", norm(name))), " ".join(re.findall(r"\w+", norm(text)))
+    return bool(n) and f" {n} " in f" {t} "
 
 
 class TitleLinker:
@@ -123,9 +131,17 @@ class TitleLinker:
 
     Thứ tự: khớp đúng tiêu đề → khớp tiêu đề đoạn đang đọc khi bỏ phần trong ngoặc → khớp duy nhất một tiêu đề
     khi bỏ phần trong ngoặc ('Strange Fruit' ~ 'Strange Fruit (film)'). Nhiều tiêu đề cùng khớp → giữ nguyên tên,
-    ghi 'ambiguous' (đây là lỗi hợp nhất thực thể có thật, không cố đoán)."""
+    ghi 'ambiguous' (đây là lỗi hợp nhất thực thể có thật, không cố đoán).
 
-    def __init__(self, titles):
+    groups (tuỳ chọn): tiêu đề → tập câu hỏi có đoạn đó trong ngữ cảnh. Khi có, bước "khớp duy nhất khi bỏ ngoặc" chỉ
+    xét các tiêu đề CÙNG NGỮ CẢNH câu hỏi với đoạn đang đọc. Lý do: kho là hợp của nhiều câu hỏi; một tên chỉ khớp
+    một tiêu đề trong kho chưa chắc là cùng một thực thể (một nhà sản xuất âm nhạc tên Alexander Grant bị nối vào đoạn
+    về một chính khách thế kỷ 18 cùng tên). Bước khớp đúng tiêu đề giữ nguyên (đã kiểm: 7 cạnh của đồ thị chính có tên
+    vừa trùng một tiêu đề khác vừa trùng tiêu đề đang đọc khi bỏ ngoặc, và các ca xem được đều là tác phẩm gốc, vd.
+    "SpongeBob SquarePants" trong đoạn về một mùa phim → chọn tiêu đề khớp đúng là đúng)."""
+
+    def __init__(self, titles, groups=None):
+        self.groups = groups
         self.exact = {norm(t): t for t in titles}
         self.stripped = defaultdict(set)
         for t in titles:
@@ -133,7 +149,7 @@ class TitleLinker:
         self.stats = Counter()
         self.ambiguous = Counter()
 
-    def resolve(self, name: str, current_title: str) -> str:
+    def resolve(self, name: str, current_title: str, role: str = "tail") -> str:
         n = norm(name)
         if n in self.exact:
             self.stats["exact_title"] += 1
@@ -142,6 +158,12 @@ class TitleLinker:
             self.stats["current_title"] += 1
             return current_title
         cands = self.stripped.get(n, set())
+        if self.groups is not None and cands:
+            mine = self.groups.get(current_title, set())
+            same = {t for t in cands if self.groups.get(t, set()) & mine}
+            if len(same) < len(cands) and len(cands) == 1:
+                self.stats["stripped_title_other_context"] += 1
+            cands = same
         if len(cands) == 1:
             self.stats["unique_stripped_title"] += 1
             return next(iter(cands))
@@ -158,7 +180,7 @@ def _new_log(prompt_version):
             "parse_errors": []}
 
 
-def _process(kg, title, sentences, resp, rels, log, resolve=lambda name, title: name):
+def _process(kg, title, sentences, resp, rels, log, resolve=lambda name, title, role="tail": name):
     """Đọc phản hồi của một đoạn rồi thêm các bộ ba vào kg."""
     try:
         triples = parse_json(resp["content"]).get("triples", [])
@@ -168,7 +190,7 @@ def _process(kg, title, sentences, resp, rels, log, resolve=lambda name, title: 
     _add(kg, title, sentences, triples, rels, log, resolve)
 
 
-def _add(kg, title, sentences, triples, rels, log, resolve=lambda name, title: name):
+def _add(kg, title, sentences, triples, rels, log, resolve=lambda name, title, role="tail": name):
     """Kiểm tra và thêm các bộ ba của một đoạn vào kg."""
     if not isinstance(triples, list):
         triples = []
@@ -178,7 +200,8 @@ def _add(kg, title, sentences, triples, rels, log, resolve=lambda name, title: n
             continue
         log["raw_triples"] += 1
         head, tail, rel = str(t.get("head", "")).strip(), str(t.get("tail", "")).strip(), t.get("relation")
-        sids = [i for i in t.get("sentences", []) if isinstance(i, int) and 0 <= i < len(sentences)]
+        sids = [i for i in t.get("sentences", [])
+                if isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(sentences)]
         reason = None
         if rel not in rels:
             reason = "relation_not_in_schema"
@@ -199,8 +222,8 @@ def _add(kg, title, sentences, triples, rels, log, resolve=lambda name, title: n
 
         ht = t.get("head_type") if t.get("head_type") in ENTITY_TYPES else None
         tt = t.get("tail_type") if t.get("tail_type") in ENTITY_TYPES else None
-        h = kg.add_node(resolve(head, title), ht)
-        tl = kg.add_node(resolve(tail, title), tt)
+        h = kg.add_node(resolve(head, title, "head"), ht)
+        tl = kg.add_node(resolve(tail, title, "tail"), tt)
         if h == tl:
             log["dropped"].append({"title": title, "triple": t, "reason": "self_loop_after_linking"})
             continue
@@ -213,7 +236,7 @@ def _add(kg, title, sentences, triples, rels, log, resolve=lambda name, title: n
 
 
 def build_graph(example: dict, llm, rels: dict):
-    """extract-v1. example: một bản ghi HotpotQA. Trả về (KG, log)."""
+    """Mỗi câu hỏi một đồ thị. example: một bản ghi HotpotQA. Trả về (KG, log)."""
     kg = KG(example["_id"])
     titles = [t for t, _ in example["context"]]
     for t in titles:
@@ -248,7 +271,7 @@ def _parse_batch(resp, titles, log):
 
 
 def build_shared_graph(corpus: dict, llm, rels: dict, progress=None, workers: int = 1, per_call: int = 1,
-                       batch_tokens: int = 1200, seed: int = 0):
+                       batch_tokens: int = 1200, seed: int = 0, groups: dict | None = None):
     """corpus: {tiêu đề: [câu]}. Trả về (KG, log)."""
     def single(title, retry=False):
         msgs = build_messages_shared(title, corpus[title], rels)
@@ -307,13 +330,13 @@ def build_shared_graph(corpus: dict, llm, rels: dict, progress=None, workers: in
             per_par.update(got)
             skipped.extend(miss)
         log["paragraph_skipped"] = skipped
-        # đoạn bị bỏ sót → gọi lại riêng từng đoạn (prompt extract-v2)
+        # đoạn bị bỏ sót → gọi lại riêng từng đoạn (prompt từng đoạn)
         log["requests"] = len(batches) + len(skipped) + singles(skipped, "đoạn gọi lại")
 
     kg = KG("shared")
     for t in corpus:
         kg.add_node(t, is_title=True)
-    linker = TitleLinker(list(corpus))
+    linker = TitleLinker(list(corpus), groups=groups)
     for t in corpus:  # luôn theo thứ tự kho → id nút/cạnh không phụ thuộc thứ tự luồng
         if t in per_par:
             _add(kg, t, corpus[t], per_par[t], rels, log, resolve=linker.resolve)

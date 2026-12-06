@@ -1,3 +1,12 @@
 openai>=1.40
 networkx>=3.0
 openpyxl>=3.1
+# graph database (dcg/graphdb.py)
+neo4j>=5.20
+# web system (server/): API + UI
+fastapi>=0.110
+uvicorn[standard]>=0.29
+# tests/test_server.py
+httpx>=0.27
+# Optional, only for tests without a Neo4j server (Linux/macOS, Python 3.12+):
+#   pip install falkordblite  ->  python tests/test_graphdb.py ; python tests/test_server.py --db

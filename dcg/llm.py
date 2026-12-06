@@ -1,4 +1,4 @@
-"""Client LLM: DeepSeek V4.1 Flash qua OpenCode Go (endpoint chat/completions tương thích OpenAI) — DECISIONS D2.
+"""Client LLM: DeepSeek V4.1 Flash qua OpenCode Go (endpoint chat/completions tương thích OpenAI).
 
 .env ở gốc repo:
   OPENCODE_API_KEY   key OpenCode Go (bắt buộc)
@@ -20,7 +20,7 @@ import threading
 import time
 import uuid
 
-from .common import DATA, ROOT
+from .common import DATA, load_dotenv  # noqa: F401  (load_dotenv giữ ở đây cho code cũ)
 
 BASE_URL = "https://opencode.ai/inference/go/openai/v1"
 MODELS_URL = "https://opencode.ai/inference/go/v1"   # danh sách model (GET /models) nằm ở đây, không ở BASE_URL
@@ -39,24 +39,8 @@ def header_safe(value: str) -> str:
     return "s-" + hashlib.sha256(value.encode("utf-8")).hexdigest()[:32]
 
 
-def load_dotenv(path=None):
-    """Nạp .env ở gốc repo vào os.environ (không ghi đè biến đã có). Không cần thư viện ngoài."""
-    path = path or ROOT / ".env"
-    if not path.exists():
-        return
-    with open(path, encoding="utf-8-sig") as f:
-        for line in f:
-            line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            k, v = line.split("=", 1)
-            k = k.strip().removeprefix("export ").strip()
-            v = v.strip().strip('"').strip("'")
-            os.environ.setdefault(k, v)
-
-
 class LLM:
-    def __init__(self, model=None, temperature=None, use_cache=True, cache_dir=None):
+    def __init__(self, model=None, temperature=None, use_cache=True, cache_dir=None, cache_salt=None):
         from openai import OpenAI  # import muộn để test offline không cần key
 
         load_dotenv()
@@ -68,6 +52,9 @@ class LLM:
         self.temperature = float(os.environ.get("DCG_TEMPERATURE", "0")) if temperature is None else temperature
         self.min_interval = float(os.environ.get("DCG_MIN_INTERVAL", "1"))
         self.use_cache = use_cache
+        # cache_salt: tách cache giữa các lần lấy mẫu cùng một hội thoại (rollout k = 0, 1, 2...). Không gửi đi.
+        # None (mặc định) → khoá cache giữ nguyên như cũ, không làm mất cache đã có.
+        self.cache_salt = cache_salt
         self.cache_dir = cache_dir or DATA / "cache" / "llm"
         self.client = OpenAI(api_key=key, base_url=self.base_url, default_headers={"User-Agent": USER_AGENT})
         # OpenCode Go từ chối request thiếu x-opencode-session → lời gọi không có session_id dùng mã của lần chạy này
@@ -92,6 +79,8 @@ class LLM:
         Chỉ gửi trong header, không ảnh hưởng cache. An toàn khi gọi từ nhiều luồng."""
         payload = {"base_url": self.base_url, "model": self.model, "temperature": self.temperature, "messages": messages,
                    "tools": tools, "json_mode": json_mode}
+        if self.cache_salt is not None:
+            payload["salt"] = self.cache_salt
         path = self.cache_dir / f"{self._key(payload)}.json"
         if self.use_cache and path.exists():
             with self._lock:

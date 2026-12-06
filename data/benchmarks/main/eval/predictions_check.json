@@ -1,0 +1,88 @@
+{
+  "predictions_version": "du-doan-2026-12-06",
+  "predictions_sha1": "7cd9b9e2cbdb",
+  "results": [
+    {
+      "id": "P1",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "n": {
+          "ACCEPT": 0,
+          "REJECT": 0,
+          "STOP": 0
+        }
+      }
+    },
+    {
+      "id": "P1b",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "n_stop": 0,
+        "n_other": 0
+      }
+    },
+    {
+      "id": "P2",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "labeled": 0
+      }
+    },
+    {
+      "id": "P2b",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "retest_labeled": 0
+      }
+    },
+    {
+      "id": "P3",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "labeled_and_predicted": 0
+      }
+    },
+    {
+      "id": "P4",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "labeled_and_predicted": 0,
+        "llm_dir": "None"
+      }
+    },
+    {
+      "id": "P4c",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "chosen_accept_predicted": 0
+      }
+    },
+    {
+      "id": "P5",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "llm_predicted": 0
+      }
+    },
+    {
+      "id": "P6",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "labeled": 0,
+        "llm_predicted": 0
+      }
+    },
+    {
+      "id": "P7",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {
+        "chosen_with_rollouts": 0
+      }
+    },
+    {
+      "id": "P8",
+      "status": "CHƯA ĐỦ DỮ LIỆU",
+      "detail": {}
+    }
+  ]
+}

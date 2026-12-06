@@ -1,0 +1,973 @@
+{
+  "redocred": {
+    "train": {
+      "docs": 3053,
+      "sentences_per_doc": 7.9,
+      "entities_per_doc": 19.4,
+      "triples": 85932,
+      "with_evidence": 47260,
+      "evidence_size": {
+        "0": 38672,
+        "1": 23263,
+        "2": 17692,
+        "3": 4369,
+        "4+": 1936
+      }
+    },
+    "dev": {
+      "docs": 500,
+      "sentences_per_doc": 8.2,
+      "entities_per_doc": 19.4,
+      "triples": 17284,
+      "with_evidence": 7473,
+      "evidence_size": {
+        "0": 9811,
+        "1": 3715,
+        "2": 2843,
+        "3": 643,
+        "4+": 272
+      }
+    },
+    "test": {
+      "docs": 500,
+      "sentences_per_doc": 7.9,
+      "entities_per_doc": 19.6,
+      "triples": 17448,
+      "with_evidence": 7547,
+      "evidence_size": {
+        "0": 9901,
+        "1": 3699,
+        "2": 2938,
+        "3": 650,
+        "4+": 260
+      }
+    }
+  },
+  "re2docred": {
+    "train": {
+      "docs": 3053,
+      "sentences_per_doc": 7.9,
+      "entities_per_doc": 19.4,
+      "triples": 110742,
+      "with_evidence": 47260,
+      "evidence_size": {
+        "0": 63482,
+        "1": 23263,
+        "2": 17692,
+        "3": 4369,
+        "4+": 1936
+      }
+    },
+    "dev": {
+      "docs": 500,
+      "sentences_per_doc": 8.2,
+      "entities_per_doc": 19.4,
+      "triples": 22054,
+      "with_evidence": 7473,
+      "evidence_size": {
+        "0": 14581,
+        "1": 3715,
+        "2": 2843,
+        "3": 643,
+        "4+": 272
+      }
+    },
+    "test": {
+      "docs": 500,
+      "sentences_per_doc": 7.9,
+      "entities_per_doc": 19.6,
+      "triples": 22292,
+      "with_evidence": 7547,
+      "evidence_size": {
+        "0": 14745,
+        "1": 3699,
+        "2": 2938,
+        "3": 650,
+        "4+": 260
+      }
+    }
+  },
+  "re2_added_with_evidence": 0,
+  "relation_set": {
+    "ours": 96,
+    "in_re2": 96,
+    "same_set": true,
+    "only_ours": [],
+    "only_re2": []
+  },
+  "relations_dev_test": {
+    "distinct": 95,
+    "top": [
+      {
+        "r": "P131",
+        "name": "located in the administrative territorial entity",
+        "n": 3253
+      },
+      {
+        "r": "P17",
+        "name": "country",
+        "n": 2699
+      },
+      {
+        "r": "P27",
+        "name": "country of citizenship",
+        "n": 786
+      },
+      {
+        "r": "P150",
+        "name": "contains administrative territorial entity",
+        "n": 610
+      },
+      {
+        "r": "P800",
+        "name": "notable work",
+        "n": 558
+      },
+      {
+        "r": "P577",
+        "name": "publication date",
+        "n": 406
+      },
+      {
+        "r": "P527",
+        "name": "has part",
+        "n": 350
+      },
+      {
+        "r": "P175",
+        "name": "performer",
+        "n": 335
+      },
+      {
+        "r": "P569",
+        "name": "date of birth",
+        "n": 334
+      },
+      {
+        "r": "P361",
+        "name": "part of",
+        "n": 307
+      },
+      {
+        "r": "P570",
+        "name": "date of death",
+        "n": 253
+      },
+      {
+        "r": "P264",
+        "name": "record label",
+        "n": 247
+      },
+      {
+        "r": "P161",
+        "name": "cast member",
+        "n": 226
+      },
+      {
+        "r": "P710",
+        "name": "participant",
+        "n": 198
+      },
+      {
+        "r": "P1344",
+        "name": "participant of",
+        "n": 193
+      },
+      {
+        "r": "P54",
+        "name": "member of sports team",
+        "n": 166
+      },
+      {
+        "r": "P571",
+        "name": "inception",
+        "n": 155
+      },
+      {
+        "r": "P495",
+        "name": "country of origin",
+        "n": 154
+      },
+      {
+        "r": "P1001",
+        "name": "applies to jurisdiction",
+        "n": 148
+      },
+      {
+        "r": "P19",
+        "name": "place of birth",
+        "n": 141
+      }
+    ],
+    "lt30": [
+      "P1056",
+      "P112",
+      "P1198",
+      "P1336",
+      "P136",
+      "P1365",
+      "P1366",
+      "P1376",
+      "P171",
+      "P172",
+      "P190",
+      "P25",
+      "P36",
+      "P364",
+      "P37",
+      "P39",
+      "P488",
+      "P551",
+      "P582",
+      "P676",
+      "P737",
+      "P740",
+      "P807",
+      "P840",
+      "P937"
+    ],
+    "counts": {
+      "P580": 30,
+      "P582": 21,
+      "P276": 47,
+      "P1344": 193,
+      "P27": 786,
+      "P17": 2699,
+      "P131": 3253,
+      "P150": 610,
+      "P569": 334,
+      "P19": 141,
+      "P710": 198,
+      "P69": 92,
+      "P3373": 135,
+      "P570": 253,
+      "P607": 118,
+      "P577": 406,
+      "P175": 335,
+      "P800": 558,
+      "P495": 154,
+      "P155": 64,
+      "P156": 56,
+      "P571": 155,
+      "P161": 226,
+      "P57": 88,
+      "P272": 35,
+      "P176": 36,
+      "P159": 67,
+      "P112": 27,
+      "P127": 65,
+      "P1376": 23,
+      "P36": 27,
+      "P22": 59,
+      "P140": 78,
+      "P26": 80,
+      "P40": 85,
+      "P206": 82,
+      "P205": 31,
+      "P1001": 148,
+      "P551": 6,
+      "P102": 96,
+      "P194": 35,
+      "P241": 43,
+      "P361": 307,
+      "P527": 350,
+      "P403": 33,
+      "P6": 47,
+      "P54": 166,
+      "P118": 56,
+      "P355": 33,
+      "P137": 40,
+      "P178": 64,
+      "P749": 39,
+      "P50": 93,
+      "P1441": 125,
+      "P576": 39,
+      "P35": 51,
+      "P1412": 46,
+      "P463": 110,
+      "P30": 115,
+      "P136": 14,
+      "P264": 247,
+      "P676": 7,
+      "P162": 50,
+      "P123": 69,
+      "P1366": 12,
+      "P1365": 12,
+      "P279": 31,
+      "P31": 43,
+      "P190": 2,
+      "P364": 28,
+      "P449": 38,
+      "P807": 2,
+      "P585": 39,
+      "P58": 35,
+      "P172": 23,
+      "P706": 57,
+      "P108": 54,
+      "P400": 69,
+      "P1056": 9,
+      "P166": 66,
+      "P25": 15,
+      "P674": 73,
+      "P170": 39,
+      "P937": 22,
+      "P840": 15,
+      "P179": 58,
+      "P86": 57,
+      "P37": 25,
+      "P488": 21,
+      "P20": 49,
+      "P171": 17,
+      "P740": 14,
+      "P737": 2,
+      "P39": 8,
+      "P1336": 9
+    }
+  },
+  "entity_types": {
+    "ORG": 10735,
+    "LOC": 23174,
+    "NUM": 5037,
+    "TIME": 15140,
+    "MISC": 12459,
+    "PER": 12277
+  },
+  "feasibility_dev_test": {
+    "positives_with_evidence": 15020,
+    "symmetric_relations": [
+      "P26",
+      "P3373"
+    ],
+    "generatable": {
+      "wrong_direction": 14744,
+      "wrong_relation": 15011,
+      "wrong_relation_near": 14166,
+      "wrong_entity": 13754,
+      "wrong_entity_in_evidence": 9481,
+      "not_stated_cooccur": 351,
+      "not_stated_head_only": 4559,
+      "explicit_single_sentence": 6572
+    },
+    "positives_without_evidence": 19712,
+    "explicit_by_relation_ge30": 38,
+    "explicit_top": [
+      {
+        "r": "P131",
+        "name": "located in the administrative territorial entity",
+        "n": 1285
+      },
+      {
+        "r": "P17",
+        "name": "country",
+        "n": 943
+      },
+      {
+        "r": "P150",
+        "name": "contains administrative territorial entity",
+        "n": 359
+      },
+      {
+        "r": "P569",
+        "name": "date of birth",
+        "n": 322
+      },
+      {
+        "r": "P577",
+        "name": "publication date",
+        "n": 296
+      },
+      {
+        "r": "P27",
+        "name": "country of citizenship",
+        "n": 294
+      },
+      {
+        "r": "P800",
+        "name": "notable work",
+        "n": 239
+      },
+      {
+        "r": "P527",
+        "name": "has part",
+        "n": 175
+      },
+      {
+        "r": "P570",
+        "name": "date of death",
+        "n": 170
+      },
+      {
+        "r": "P361",
+        "name": "part of",
+        "n": 159
+      }
+    ],
+    "near_relation_pairs_top": [
+      {
+        "a": "P131",
+        "a_name": "located in the administrative territorial entity",
+        "b": "P276",
+        "b_name": "location",
+        "n": 5511
+      },
+      {
+        "a": "P17",
+        "a_name": "country",
+        "b": "P276",
+        "b_name": "location",
+        "n": 5505
+      },
+      {
+        "a": "P131",
+        "a_name": "located in the administrative territorial entity",
+        "b": "P17",
+        "b_name": "country",
+        "n": 5505
+      },
+      {
+        "a": "P577",
+        "a_name": "publication date",
+        "b": "P585",
+        "b_name": "point in time",
+        "n": 637
+      },
+      {
+        "a": "P580",
+        "a_name": "start time",
+        "b": "P585",
+        "b_name": "point in time",
+        "n": 459
+      },
+      {
+        "a": "P571",
+        "a_name": "inception",
+        "b": "P580",
+        "b_name": "start time",
+        "n": 459
+      },
+      {
+        "a": "P571",
+        "a_name": "inception",
+        "b": "P585",
+        "b_name": "point in time",
+        "n": 459
+      },
+      {
+        "a": "P569",
+        "a_name": "date of birth",
+        "b": "P585",
+        "b_name": "point in time",
+        "n": 393
+      },
+      {
+        "a": "P161",
+        "a_name": "cast member",
+        "b": "P175",
+        "b_name": "performer",
+        "n": 388
+      },
+      {
+        "a": "P1344",
+        "a_name": "participant of",
+        "b": "P607",
+        "b_name": "conflict",
+        "n": 303
+      },
+      {
+        "a": "P1001",
+        "a_name": "applies to jurisdiction",
+        "b": "P27",
+        "b_name": "country of citizenship",
+        "n": 207
+      },
+      {
+        "a": "P170",
+        "a_name": "creator",
+        "b": "P50",
+        "b_name": "author",
+        "n": 202
+      },
+      {
+        "a": "P1001",
+        "a_name": "applies to jurisdiction",
+        "b": "P131",
+        "b_name": "located in the administrative territorial entity",
+        "n": 186
+      },
+      {
+        "a": "P361",
+        "a_name": "part of",
+        "b": "P463",
+        "b_name": "member of",
+        "n": 172
+      },
+      {
+        "a": "P463",
+        "a_name": "member of",
+        "b": "P54",
+        "b_name": "member of sports team",
+        "n": 166
+      }
+    ]
+  },
+  "overlap_hotpot_corpus_titles": 4,
+  "codex": {
+    "sizes": {
+      "s/test": 1828,
+      "s/test_negatives": 1828,
+      "s/train": 32888,
+      "s/valid": 1827,
+      "s/valid_negatives": 1827,
+      "m/test": 10311,
+      "m/test_negatives": 10311,
+      "m/train": 185584,
+      "m/valid": 10310,
+      "m/valid_negatives": 10310,
+      "l/test": 30622,
+      "l/train": 551193,
+      "l/valid": 30622
+    },
+    "relations": {
+      "s": 42,
+      "m": 51,
+      "l": 69
+    },
+    "entities_with_extract": 60675,
+    "entities": 77951,
+    "relation_overlap_with_docred": {
+      "codex": 71,
+      "shared": [
+        "P102",
+        "P1056",
+        "P108",
+        "P112",
+        "P123",
+        "P131",
+        "P136",
+        "P140",
+        "P1412",
+        "P159",
+        "P161",
+        "P17",
+        "P170",
+        "P172",
+        "P19",
+        "P194",
+        "P20",
+        "P26",
+        "P264",
+        "P27",
+        "P30",
+        "P3373",
+        "P35",
+        "P36",
+        "P361",
+        "P37",
+        "P40",
+        "P463",
+        "P488",
+        "P495",
+        "P50",
+        "P54",
+        "P551",
+        "P57",
+        "P69",
+        "P737",
+        "P740",
+        "P749",
+        "P800",
+        "P840"
+      ],
+      "codex_only": [
+        {
+          "r": "P101",
+          "name": "field of work"
+        },
+        {
+          "r": "P1050",
+          "name": "medical condition"
+        },
+        {
+          "r": "P106",
+          "name": "occupation"
+        },
+        {
+          "r": "P113",
+          "name": "airline hub"
+        },
+        {
+          "r": "P114",
+          "name": "airline alliance"
+        },
+        {
+          "r": "P119",
+          "name": "place of burial"
+        },
+        {
+          "r": "P1303",
+          "name": "instrument"
+        },
+        {
+          "r": "P135",
+          "name": "movement"
+        },
+        {
+          "r": "P138",
+          "name": "named after"
+        },
+        {
+          "r": "P1454",
+          "name": "legal form"
+        },
+        {
+          "r": "P149",
+          "name": "architectural style"
+        },
+        {
+          "r": "P169",
+          "name": "chief executive officer"
+        },
+        {
+          "r": "P1995",
+          "name": "health specialty"
+        },
+        {
+          "r": "P2176",
+          "name": "drug used for treatment"
+        },
+        {
+          "r": "P2283",
+          "name": "uses"
+        },
+        {
+          "r": "P2348",
+          "name": "time period"
+        },
+        {
+          "r": "P2578",
+          "name": "studies"
+        },
+        {
+          "r": "P3095",
+          "name": "practiced by"
+        },
+        {
+          "r": "P366",
+          "name": "use"
+        },
+        {
+          "r": "P407",
+          "name": "language of work or name"
+        },
+        {
+          "r": "P451",
+          "name": "unmarried partner"
+        },
+        {
+          "r": "P452",
+          "name": "industry"
+        },
+        {
+          "r": "P4552",
+          "name": "mountain range"
+        },
+        {
+          "r": "P457",
+          "name": "foundational text"
+        },
+        {
+          "r": "P466",
+          "name": "occupant"
+        },
+        {
+          "r": "P47",
+          "name": "shares border with"
+        },
+        {
+          "r": "P509",
+          "name": "cause of death"
+        },
+        {
+          "r": "P530",
+          "name": "diplomatic relation"
+        },
+        {
+          "r": "P641",
+          "name": "sport"
+        },
+        {
+          "r": "P780",
+          "name": "symptoms"
+        },
+        {
+          "r": "P84",
+          "name": "architect"
+        }
+      ]
+    },
+    "most_common_relations_m": [
+      {
+        "r": "P106",
+        "name": "occupation",
+        "n": 64345
+      },
+      {
+        "r": "P27",
+        "name": "country of citizenship",
+        "n": 15169
+      },
+      {
+        "r": "P1412",
+        "name": "languages spoken, written, or signed",
+        "n": 11352
+      },
+      {
+        "r": "P136",
+        "name": "genre",
+        "n": 10621
+      },
+      {
+        "r": "P463",
+        "name": "member of",
+        "n": 10340
+      },
+      {
+        "r": "P69",
+        "name": "educated at",
+        "n": 8772
+      },
+      {
+        "r": "P161",
+        "name": "cast member",
+        "n": 8366
+      },
+      {
+        "r": "P19",
+        "name": "place of birth",
+        "n": 6470
+      },
+      {
+        "r": "P530",
+        "name": "diplomatic relation",
+        "n": 5626
+      },
+      {
+        "r": "P1303",
+        "name": "instrument",
+        "n": 5462
+      }
+    ],
+    "negatives_m_by_relation": [
+      {
+        "r": "P27",
+        "name": "country of citizenship",
+        "n": 5782
+      },
+      {
+        "r": "P19",
+        "name": "place of birth",
+        "n": 1859
+      },
+      {
+        "r": "P1412",
+        "name": "languages spoken, written, or signed",
+        "n": 1725
+      },
+      {
+        "r": "P136",
+        "name": "genre",
+        "n": 1494
+      },
+      {
+        "r": "P20",
+        "name": "place of death",
+        "n": 1461
+      },
+      {
+        "r": "P106",
+        "name": "occupation",
+        "n": 1079
+      },
+      {
+        "r": "P161",
+        "name": "cast member",
+        "n": 802
+      },
+      {
+        "r": "P69",
+        "name": "educated at",
+        "n": 739
+      },
+      {
+        "r": "P264",
+        "name": "record label",
+        "n": 586
+      },
+      {
+        "r": "P26",
+        "name": "spouse",
+        "n": 539
+      }
+    ],
+    "text_support": {
+      "m/test": {
+        "tail_in_head_extract": 2531,
+        "n_with_extract": 10045,
+        "no_extract": 266,
+        "by_relation_top": [
+          {
+            "r": "P106",
+            "name": "occupation",
+            "n": 3539,
+            "hit": 1118
+          },
+          {
+            "r": "P27",
+            "name": "country of citizenship",
+            "n": 797,
+            "hit": 143
+          },
+          {
+            "r": "P136",
+            "name": "genre",
+            "n": 582,
+            "hit": 126
+          },
+          {
+            "r": "P1412",
+            "name": "languages spoken, written, or signed",
+            "n": 581,
+            "hit": 297
+          },
+          {
+            "r": "P463",
+            "name": "member of",
+            "n": 571,
+            "hit": 45
+          },
+          {
+            "r": "P69",
+            "name": "educated at",
+            "n": 486,
+            "hit": 37
+          },
+          {
+            "r": "P161",
+            "name": "cast member",
+            "n": 448,
+            "hit": 200
+          },
+          {
+            "r": "P19",
+            "name": "place of birth",
+            "n": 320,
+            "hit": 97
+          },
+          {
+            "r": "P530",
+            "name": "diplomatic relation",
+            "n": 297,
+            "hit": 33
+          },
+          {
+            "r": "P1303",
+            "name": "instrument",
+            "n": 292,
+            "hit": 42
+          },
+          {
+            "r": "P20",
+            "name": "place of death",
+            "n": 248,
+            "hit": 69
+          },
+          {
+            "r": "P108",
+            "name": "employer",
+            "n": 243,
+            "hit": 38
+          }
+        ]
+      },
+      "m/test_negatives": {
+        "tail_in_head_extract": 97,
+        "n_with_extract": 10146,
+        "no_extract": 165,
+        "by_relation_top": [
+          {
+            "r": "P27",
+            "name": "country of citizenship",
+            "n": 2825,
+            "hit": 21
+          },
+          {
+            "r": "P19",
+            "name": "place of birth",
+            "n": 893,
+            "hit": 13
+          },
+          {
+            "r": "P1412",
+            "name": "languages spoken, written, or signed",
+            "n": 848,
+            "hit": 1
+          },
+          {
+            "r": "P136",
+            "name": "genre",
+            "n": 788,
+            "hit": 4
+          },
+          {
+            "r": "P20",
+            "name": "place of death",
+            "n": 684,
+            "hit": 12
+          },
+          {
+            "r": "P106",
+            "name": "occupation",
+            "n": 527,
+            "hit": 0
+          },
+          {
+            "r": "P161",
+            "name": "cast member",
+            "n": 389,
+            "hit": 3
+          },
+          {
+            "r": "P69",
+            "name": "educated at",
+            "n": 369,
+            "hit": 1
+          },
+          {
+            "r": "P264",
+            "name": "record label",
+            "n": 291,
+            "hit": 1
+          },
+          {
+            "r": "P26",
+            "name": "spouse",
+            "n": 259,
+            "hit": 4
+          },
+          {
+            "r": "P509",
+            "name": "cause of death",
+            "n": 180,
+            "hit": 1
+          },
+          {
+            "r": "P495",
+            "name": "country of origin",
+            "n": 177,
+            "hit": 1
+          }
+        ]
+      }
+    }
+  }
+}

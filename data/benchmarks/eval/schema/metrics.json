@@ -1,0 +1,19 @@
+{
+  "gates": "schema",
+  "name": "schema",
+  "construction": {
+    "n_items": 105,
+    "n_labeled": 0,
+    "pred": {
+      "REJECT": 73,
+      "ACCEPT": 32
+    },
+    "reason_codes": {
+      "NOT_STATED": 70,
+      "SUPPORTED": 32,
+      "NOT_ENTITY": 2,
+      "NO_EVIDENCE": 1
+    },
+    "parse_errors": 0
+  }
+}

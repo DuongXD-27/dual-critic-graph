@@ -5,12 +5,14 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+os.environ["DCG_GRAPH_DB"] = ""   # kiểm thử offline luôn dùng đồ thị trong bộ nhớ, không đụng CSDL trong .env
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -90,7 +92,12 @@ class FakeLLM:
                 return {"content": "{not json", "tool_calls": []}
             return {"content": "```json\n" + json.dumps({"triples": EXTRACTION[title]}) + "\n```", "tool_calls": []}
         question = messages[1]["content"].split("Question: ", 1)[1].split("\n", 1)[0]
+        if messages[-1]["role"] == "user" and messages[-1]["content"].startswith("Call the answer tool"):
+            # agent trả lời bằng văn bản → bị nhắc gọi công cụ answer với câu trả lời ngắn
+            return {"content": None, "tool_calls": [{"id": "ans", "name": "answer",
+                                                     "arguments": json.dumps({"answer": "Greenwich Village, New York City"})}]}
         turn = sum(m["role"] == "assistant" for m in messages)
+        turn -= sum(m["role"] == "user" and m["content"].startswith("Call the answer tool") for m in messages)
         step = self.agent_scripts[question][turn]
         if step is None:
             return {"content": "Greenwich Village, New York City", "tool_calls": []}
@@ -129,7 +136,7 @@ def main():
         e_own = f"e{len(g['edges'])}"                                    # cạnh agent sắp ghi ở ngõ cụt
         script = [
             ("search_nodes", {"query": "Big Stone Gap"}),
-            ("start_at", {"node": nodes["Big Stone Gap, Virginia"]}),    # không có trong câu hỏi → bị từ chối (D14)
+            ("start_at", {"node": nodes["Big Stone Gap, Virginia"]}),    # không có trong câu hỏi → bị từ chối
             ("start_at", {"node": nodes["Big Stone Gap (film)"]}),
             ("follow_edge", {"edge_id": e_dir}),
             ("read_paragraph", {"paragraph": "Adriana Trigiani"}),       # ngõ cụt: thiếu cạnh nơi sống
@@ -195,14 +202,113 @@ def main():
         assert eps2[1]["agent_edges_used"] == [e_new], eps2[1]["agent_edges_used"]
         print("Câu hỏi tiếp theo OK: dùng cạnh do agent ghi", eps2[1]["agent_edges_used"])
     check_tools()
+    check_agent_rules()
+    check_predictions_file()
     check_shared()
     check_batch()
     check_header_safe()
     print("TẤT CẢ OK")
 
 
+def check_agent_rules():
+    """Các sửa đổi ở agent và critic: kiểm trùng trước cổng, bằng chứng phải là thứ agent đã thấy, phân trang cạnh,
+    critic LLM lỗi định dạng thì chặn (không cho qua), critic schema bắt lỗi kiểu giá trị."""
+    from dcg.agent import EDGE_PAGE, Episode
+    from dcg.common import load_relations
+    from dcg.gates import LLMGates, RuleGates, SchemaGates
+    from dcg.graph import KG
+
+    class CountGates(RuleGates):
+        calls = 0
+
+        def construction_gate(self, write, evidence, provenance):
+            CountGates.calls += 1
+            return {"verdict": "ACCEPT", "reason_code": "SUPPORTED"}
+
+    kg = KG("q_bsg")
+    f, a = kg.add_node("Big Stone Gap (film)", is_title=True), kg.add_node("Adriana Trigiani", is_title=True)
+    e = kg.add_edge(f, "P57", a, [["Big Stone Gap (film)", 0]])[0]
+    ep = Episode(kg, EXAMPLE, EXAMPLE["question"], None, CountGates(), load_relations(), "t", "q_bsg:main")
+    ep.t_start_at(f)
+    # 1) cạnh đã có → không gọi cổng, không thành mẫu Construction
+    r = ep.t_add_edge("Big Stone Gap (film)", "P57", "Adriana Trigiani",
+                      evidence_sentences=[{"paragraph": "Big Stone Gap (film)", "sentence": 0}])
+    assert r["status"] == "already in graph" and CountGates.calls == 0
+    assert not [g for g in ep.gate_records if g["kind"] == "construction"]
+    assert ep.writes[-1]["status"] == "already_in_graph"
+    # 2) câu của đoạn CHƯA đọc → bị loại; không còn bằng chứng → không gọi cổng
+    r = ep.t_add_edge("Adriana Trigiani", "P551", "Greenwich Village",
+                      evidence_sentences=[{"paragraph": "Adriana Trigiani", "sentence": 0}])
+    assert "no usable evidence" in r["error"] and ep.writes[-1]["status"] == "no_valid_evidence"
+    assert "was not read" in ep.writes[-1]["evidence_dropped"][0]["why"] and CountGates.calls == 0
+    # cạnh chưa từng hiện ra cũng không dùng làm bằng chứng được
+    hidden = kg.add_edge(kg.add_node("X"), "P27", kg.add_node("Y"), [])[0]
+    r = ep.t_add_edge("Adriana Trigiani", "P551", "Greenwich Village", evidence_edges=[hidden])
+    assert "never shown" in ep.writes[-1]["evidence_dropped"][0]["why"]
+    # đọc đoạn rồi mới trích → hợp lệ, gọi cổng một lần; câu đã đọc giữ lại, câu chưa đọc bị loại nhưng vẫn ghi
+    ep.t_follow_edge(e)
+    ep.t_read_paragraph("Adriana Trigiani")
+    r = ep.t_add_edge("Adriana Trigiani", "P551", "Greenwich Village",
+                      evidence_sentences=[{"paragraph": "Adriana Trigiani", "sentence": 0},
+                                          {"paragraph": "Big Stone Gap, Virginia", "sentence": 0}])
+    assert r["status"] == "added" and CountGates.calls == 1 and len([g for g in ep.gate_records if g["kind"] == "construction"][-1]["evidence"]) == 1
+    assert len(ep.writes[-1]["evidence_dropped"]) == 1
+
+    # 3) phân trang: nút có nhiều hơn EDGE_PAGE cạnh → cạnh tạo sau vẫn xem được bằng offset
+    kg2 = KG("p")
+    hub = kg2.add_node("Hub", is_title=True)
+    for i in range(EDGE_PAGE + 5):
+        kg2.add_edge(hub, "P150", kg2.add_node(f"N{i}"), [])
+    ep2 = Episode(kg2, EXAMPLE, "Hub?", None, RuleGates(), load_relations(), "t", "p", paragraphs={"Hub": ["Hub."]})
+    ep2.current = hub
+    p1 = ep2.t_get_edges()
+    assert len(p1["edges"]) == EDGE_PAGE and p1["total_edges"] == EDGE_PAGE + 5 and "offset=40" in p1["more"]
+    p2 = ep2.t_get_edges(offset=EDGE_PAGE)
+    assert len(p2["edges"]) == 5 and "more" not in p2
+
+    # 4) critic LLM trả lời hỏng → REJECT (trước đây ACCEPT: lỗi làm cổng mở)
+    class Garbage:
+        def chat(self, messages, tools=None, json_mode=False, session_id=None):
+            return {"content": "not json", "tool_calls": []}
+    v = LLMGates(llm=Garbage(), rels=load_relations()).traversal_gate("q?", [], {"type": "follow_edge", "to": "x"})
+    assert v["verdict"] == "REJECT" and v["parse_error"]
+
+    # 5) critic schema
+    sg = SchemaGates()
+    ev = [{"type": "sentence", "title": "A", "sid": 0, "text": "Alice Smith is an American poet born in 1950."}]
+    w = lambda r, t: {"head": "Alice Smith", "relation": r, "tail": t}  # noqa: E731
+    assert sg.construction_gate(w("P27", "American"), ev, {})["reason_code"] == "NOT_ENTITY"
+    assert sg.construction_gate(w("P569", "Boston"), ev, {})["reason_code"] == "NOT_ENTITY"
+    assert sg.construction_gate(w("P19", "1950"), ev, {})["reason_code"] == "WRONG_RELATION"
+    assert sg.construction_gate(w("P569", "1950"), ev, {})["verdict"] == "ACCEPT"
+    # 6) dựng lại trạng thái giữa chừng từ nhật ký (rollout): chạy lại các lần gọi công cụ → cùng nút, cùng đoạn đã đọc
+    ep3 = Episode(kg, EXAMPLE, EXAMPLE["question"], None, RuleGates(), load_relations(), "t", "q_bsg:replay")
+    log = [{"phase": "answer", "tool": t, "args": json.dumps(a), "thought": "None"} for t, a in
+           [("start_at", {"node": f}), ("follow_edge", {"edge_id": e}), ("read_paragraph", {"paragraph": "Adriana Trigiani"})]]
+    msgs = ep3.replay(log)
+    assert ep3.current == ep.current and ep3.paragraphs_read == ep.paragraphs_read and msgs[-1]["role"] == "tool"
+    import rollout_labels
+    assert rollout_labels.outcome_label(0.5, 0.0) == "ACCEPT" and rollout_labels.outcome_label(0.25, 0.25) == "REJECT"
+    assert rollout_labels.outcome_label(1.0, 1.0) == "STOP" and rollout_labels.outcome_label(0.0, 0.75) == "STOP"
+    print("Luật agent mới (trùng, bằng chứng, phân trang) + critic đóng khi lỗi + critic schema + dựng lại trạng thái OK")
+
+
+def check_predictions_file():
+    """Dự đoán đặt trước: file hợp lệ, mỗi dự đoán có cơ sở và điều kiện đạt, script đối chiếu chạy được."""
+    import tempfile
+
+    import check_predictions
+    spec = read_json(check_predictions.PRED)
+    assert {p["metric"] for p in spec["predictions"]} == set(check_predictions.CHECKS)
+    assert all(p["basis"] and p["pass_if"] for p in spec["predictions"])
+    with tempfile.TemporaryDirectory() as d:
+        rep = check_predictions.main(["--out", str(Path(d) / "c.json")])
+    assert len(rep["results"]) == len(spec["predictions"])
+    print("Dự đoán đặt trước OK")
+
+
 def check_tools():
-    """Quy tắc công cụ (D10, D11, D14): chỉ xuất phát ở thực thể trong câu hỏi; get_edges chỉ nút hiện tại;
+    """Quy tắc công cụ: chỉ xuất phát ở thực thể trong câu hỏi; get_edges chỉ nút hiện tại;
     chỉ đọc đoạn đã tới được; giới hạn 2 đoạn; nối tên khi ghi; chặn cạnh tự nối."""
     from dcg.agent import MAX_READS, Episode, in_question
     from dcg.common import load_relations
@@ -218,7 +324,7 @@ def check_tools():
     assert MAX_READS == 2
     assert "error" in ep.t_get_edges()                                   # chưa xuất phát
     assert "not reached" in ep.t_read_paragraph(titles[0])["error"]      # chưa tới được
-    assert "only accepts entities named in the question" in ep.t_start_at(a)["error"]   # D14: không nhảy cóc
+    assert "only accepts entities named in the question" in ep.t_start_at(a)["error"]   # không nhảy cóc
     assert "only accepts" in ep.t_start_at(v)["error"] and ep.current is None
     r = ep.t_start_at(f)
     assert r["edges"][0]["source_paragraphs"] == ["Big Stone Gap (film)"]
@@ -278,7 +384,7 @@ EXTRACTION.update({
 
 
 def check_shared():
-    """Đồ thị chung (D12): gộp kho theo tiêu đề, liên kết tên→tiêu đề, câu sau đi qua cạnh câu trước ghi."""
+    """Đồ thị chung: gộp kho theo tiêu đề, liên kết tên→tiêu đề, câu sau đi qua cạnh câu trước ghi."""
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         sdir = tmp / "shared"
@@ -325,7 +431,7 @@ def check_shared():
         assert read_json(tmp / "runs" / "s" / "run.json")["mode"] == "shared"
         print("Đồ thị chung OK")
 
-        # ---- D15: câu hỏi dò cho cạnh agent ghi; chạy trên đồ thị trước/sau ----
+        # ---- câu hỏi dò cho cạnh agent ghi; chạy trên đồ thị trước/sau ----
         pq = "In which neighbourhood is Adriana Trigiani based?"
         probe_llm = FakeLLM({pq: [("search_nodes", {"query": "Adriana Trigiani"}),
                                   ("start_at", {"node": nodes["Adriana Trigiani"]}),
@@ -363,7 +469,7 @@ def check_shared():
                                   "Adriana Trigiani", txt) == "answer_too_long"
         print("Câu hỏi dò OK")
 
-        # ---- D16: dựng benchmark từ log + nhập nhãn tay ----
+        # ---- dựng benchmark từ log + nhập nhãn tay ----
         import build_benchmarks
         from openpyxl import load_workbook
         bdir = tmp / "bench"
@@ -372,7 +478,7 @@ def check_shared():
         items = {(i["qid"], i["id"].split("-")[2], i["action"]["to"]): i for i in read_jsonl(bdir / "traversal.jsonl")}
         g = lambda q, j, to: items[(q, str(j), to)]  # noqa: E731
         assert g("q_bsg", 0, "Adriana Trigiani")["gold"] == "ACCEPT" and g("q_bsg", 0, "Adriana Trigiani")["agent_chose"]
-        assert g("q_bsg", 0, "Donna Gigliotti")["rule_detail"]["why"] == "off_path"           # lỗ hổng D8 đã vá
+        assert g("q_bsg", 0, "Donna Gigliotti")["rule_detail"]["why"] == "off_path"           # cạnh lạc hướng bị chặn
         assert g("q_bsg", 0, "Big Stone Gap, Virginia")["gold"] == "REJECT"
         assert g("q_bsg", 1, "Big Stone Gap (film)")["rule_detail"]["why"] == "revisit"
         assert g("q_at", 0, "Greenwich Village")["gold"] == "ACCEPT"                          # cạnh agent ghi, đi tới đáp án
@@ -383,8 +489,9 @@ def check_shared():
         wb = load_workbook(tp)
         ws = wb["label"]
         gold = {i["id"]: i["gold"] for i in items.values()}
+        col = [c.value for c in ws[1]].index("nhan")                # cột nhãn tìm theo tên, không theo vị trí
         for row in ws.iter_rows(min_row=2):
-            row[9].value = gold[row[0].value]
+            row[col].value = gold[row[0].value]
         wb.save(tp)
         # bản tiếng Việt: nhãn gán ở đây được chép sang bản tiếng Anh theo id khi import
         from openpyxl import Workbook
@@ -404,7 +511,11 @@ def check_shared():
         cwb.save(bdir / "label" / "construction_vi.xlsx")
         rep = build_benchmarks.main(["import", "--out", str(bdir)])
         assert rep["copied_from_vi"] == 1 and rep["construction_copied_from_vi"] == 1
-        assert rep["traversal_kappa"]["kappa"] == 1.0 and rep["traversal_kappa"]["labeled"] == len(items)
+        assert rep["traversal_kappa"]["kappa"] == 1.0 and rep["traversal_kappa"]["labeled"] == len(ids)
+        # mẫu κ: tối đa 1 dòng mỗi trạng thái, 2 dòng mỗi câu hỏi (các dòng gần độc lập)
+        assert len({build_benchmarks.state_key(i) for i in ids}) == len(ids) == 4
+        meta = read_json(bdir / "label" / "traversal_kappa_sample_ids.json")
+        assert set(meta["ids"]) == set(ids) and meta["stratum_sizes"]["random"] == len(items) and meta["guide_version"]
         assert rep["construction"]["labels"] == {"SUPPORTED": 1}
         c = read_jsonl(bdir / "construction.jsonl")[0]
         assert c["gold"] == "ACCEPT" and c["gold_source"] == "human" and c["write"]["relation"] == "P551"
@@ -413,7 +524,7 @@ def check_shared():
         assert build_benchmarks.cohen_kappa(["A", "A", "R", "R"], ["A", "R", "R", "R"])[0] == 0.5
         print("Benchmark OK")
 
-        # ---- D17: critic luật + critic LLM, đánh giá offline ----
+        # ---- critic luật + critic LLM, đánh giá offline ----
         import eval_critics
         from dcg.gates import LLMGates, RuleGates
         common = ["--bench", str(bdir), "--corpus", str(sdir / "corpus.json"), "--runs-root", str(tmp / "runs")]
@@ -427,7 +538,12 @@ def check_shared():
         assert m["construction"]["parse_errors"] == 0 and m["traversal"]["parse_errors"] == 0
         assert m["traversal"]["all_vs_rule"]["per_label"]["REJECT"]["recall"] == 1.0
         tp = [p for p in fake.critic_prompts if p.startswith("TRAVERSAL CHECK")]
-        assert any("Adriana Trigiani is an Italian American" in p for p in tp)   # critic thấy đoạn agent đã đọc
+        # bằng chứng theo cạnh: critic KHÔNG thấy câu nguồn của cạnh (agent cũng không thấy), chỉ thấy đoạn đã đọc
+        assert tp and not any("Adriana Trigiani is an Italian American" in p for p in tp)
+        from dcg.gates import make_context
+        ctx = make_context(read_json(sdir / "corpus.json"), [[["Adriana Trigiani", 0]]], [["Adriana Trigiani", 0]],
+                           ["Adriana Trigiani"])
+        assert list(ctx) == ["paragraphs_read"] and "Adriana Trigiani" in ctx["paragraphs_read"]
         wp = [p for p in fake.critic_prompts if p.startswith("WRITE CHECK")][0]
         assert 'head = "Adriana Trigiani", relation = P551' in wp and "[S1]" in wp
         m2 = eval_critics.main(["--gates", "llm", "--score-only", "--name", "llm-fake", *common])
@@ -452,7 +568,7 @@ def check_header_safe():
 
 
 def check_batch():
-    """D13: gộp đoạn + song song cho ra đúng đồ thị như từng đoạn; đoạn bị bỏ sót được gọi lại; thử nghiệm chạy được."""
+    """gộp đoạn + song song cho ra đúng đồ thị như từng đoạn; đoạn bị bỏ sót được gọi lại; thử nghiệm chạy được."""
     from dcg.common import load_relations
     from dcg.extract import build_shared_graph, make_batches
 
@@ -473,7 +589,7 @@ def check_batch():
     assert triples(kg1) == triples(kg2)
     assert [n["name"] for n in kg1.nodes.values()] == [n["name"] for n in kg2.nodes.values()]  # cùng id
     assert log1["requests"] == 6 and log2["requests"] == len(batches) + 1
-    assert log2["paragraph_skipped"] == ["Billie Holiday"] and log2["prompt_version"] == "extract-v3-batch"
+    assert log2["paragraph_skipped"] == ["Billie Holiday"] and log2["prompt_version"] == "extract-shared-batch"
     kg3, log3 = build_shared_graph(corpus, FakeLLM({}, broken={"Billie Holiday"}), rels, workers=2)
     assert triples(kg3) == triples(kg1) and log3["parse_retries"] == 1 and log3["requests"] == 7
     assert log3["parse_errors"] == []

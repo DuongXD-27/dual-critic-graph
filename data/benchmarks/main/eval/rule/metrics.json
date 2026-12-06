@@ -1,0 +1,17 @@
+{
+  "gates": "rule",
+  "name": "rule",
+  "construction": {
+    "n_items": 32,
+    "n_labeled": 0,
+    "pred": {
+      "REJECT": 24,
+      "ACCEPT": 8
+    },
+    "reason_codes": {
+      "NOT_STATED": 24,
+      "SUPPORTED": 8
+    },
+    "parse_errors": 0
+  }
+}

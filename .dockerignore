@@ -1,0 +1,10 @@
+.git
+.venv
+.env
+**/__pycache__
+web/node_modules
+web/dist
+data
+report
+.deepeval
+*.xlsx
