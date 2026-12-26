@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bàn gán nhãn</title>
+<style>
+:root {
+  --bg: #eef1f4; --panel: #ffffff; --ink: #1b2330; --muted: #5d6877; --faint: #8a94a2; --rule: #d6dce4;
+  --soft: #f6f8fa; --focus: #2d5ba8;
+  --go: #1d7348; --go-bg: #e3f2ea; --no: #b0302b; --no-bg: #f8e5e3; --stop: #2d5ba8; --stop-bg: #e4ecf8;
+  --warn: #9a6200; --warn-bg: #f8eed9; --hl: #fff2b8;
+  --sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, Arial, sans-serif;
+  --serif: Cambria, "Noto Serif", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161a20; --panel: #1f242c; --ink: #e5e9ef; --muted: #a4adba; --faint: #7d8796; --rule: #343c48;
+    --soft: #262c35; --focus: #8fb0ea;
+    --go: #6fcf9a; --go-bg: #1f3a2c; --no: #f0857e; --no-bg: #43231f; --stop: #8fb0ea; --stop-bg: #22324d;
+    --warn: #e8b55a; --warn-bg: #3d3020; --hl: #5a4c12;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* thanh trên */
+.top { position: sticky; top: 0; z-index: 5; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+  padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab { white-space: nowrap; }
+.tab { border: 1px solid transparent; background: none; padding: 6px 12px; border-radius: 6px; color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--soft); border-color: var(--rule); color: var(--ink); font-weight: 600; }
+.tab .count { font-variant-numeric: tabular-nums; color: var(--faint); font-weight: 400; margin-left: 6px; }
+.spacer { flex: 1; }
+.tool { border: 1px solid var(--rule); background: var(--panel); padding: 5px 11px; border-radius: 6px; font-size: 14px; }
+.tool[aria-pressed="true"] { background: var(--soft); font-weight: 600; }
+.save { font-size: 13px; color: var(--faint); min-width: 90px; text-align: right; }
+.save.err { color: var(--no); font-weight: 600; }
+
+/* bố cục */
+.wrap { display: grid; grid-template-columns: 220px minmax(0, 1fr) 290px; gap: 18px; padding: 18px; max-width: 1500px; margin: 0 auto; }
+.rail, .decide { position: sticky; top: 70px; align-self: start; max-height: calc(100vh - 88px); overflow: auto; }
+.rail h3, .decide h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+.grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.cell { aspect-ratio: 1; border: 1px solid var(--rule); background: var(--panel); border-radius: 3px; padding: 0;
+  font-size: 9px; color: var(--faint); display: grid; place-items: center; }
+.cell.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+.cell.l-ACCEPT, .cell.l-SUPPORTED { background: var(--go); border-color: var(--go); }
+.cell.l-REJECT, .cell.l-WRONG { background: var(--no); border-color: var(--no); }
+.cell.l-STOP { background: var(--stop); border-color: var(--stop); }
+.cell.l-UNSUPPORTED { background: var(--warn); border-color: var(--warn); }
+.cell.incomplete { background: repeating-linear-gradient(45deg, var(--warn-bg), var(--warn-bg) 3px, var(--panel) 3px, var(--panel) 6px); border-color: var(--warn); }
+.cell.note::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--panel); }
+.legend { margin-top: 12px; font-size: 12px; color: var(--muted); display: grid; gap: 3px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.progress { margin-top: 14px; font-size: 13px; color: var(--muted); }
+.bar { height: 6px; background: var(--rule); border-radius: 3px; overflow: hidden; margin-top: 4px; }
+.bar > div { height: 100%; background: var(--ink); }
+
+.main { min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 22px 26px; }
+.rowid { font-size: 12px; color: var(--faint); display: flex; gap: 10px; flex-wrap: wrap; }
+.q { font-size: 21px; line-height: 1.4; font-weight: 600; margin: 6px 0 4px; max-width: 72ch; }
+.q-en { font-size: 14px; color: var(--muted); margin: 0 0 10px; max-width: 80ch; }
+.answer { display: inline-block; background: var(--hl); padding: 2px 10px; border-radius: 4px; font-weight: 600; }
+.section { margin-top: 22px; }
+.section > h4 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+/* chuỗi nút trên đường đi */
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; }
+.node { border: 1px solid var(--rule); background: var(--soft); border-radius: 999px; padding: 3px 12px; font-size: 14px; }
+.node.here { background: var(--ink); color: var(--panel); border-color: var(--ink); font-weight: 600; }
+.link { font-size: 12px; color: var(--muted); padding: 0 2px; }
+.restart { font-size: 12px; color: var(--faint); margin-right: 4px; }
+
+/* cạnh đang xét: phần nổi bật nhất */
+.edge { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 0;
+  border: 2px solid var(--ink); border-radius: 12px; padding: 16px 18px; background: var(--panel); }
+.edge .end { font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+.edge .end.tail { text-align: right; }
+.edge .rel { display: flex; flex-direction: column; align-items: center; padding: 0 14px; min-width: 120px; }
+.edge .rel .name { font-size: 14px; text-align: center; color: var(--ink); }
+.edge .rel .arrow { width: 100%; height: 14px; position: relative; }
+.edge .rel .arrow::before { content: ""; position: absolute; left: 0; right: 8px; top: 6px; border-top: 2px solid var(--ink); }
+.edge .rel .arrow::after { content: ""; position: absolute; right: 0; top: 1px; border: 6px solid transparent; border-left: 10px solid var(--ink); border-right: 0; }
+.edge .rel.back .arrow::before { left: 8px; right: 0; }
+.edge .rel.back .arrow::after { left: 0; right: auto; border-left: 0; border-right: 10px solid var(--ink); }
+.edge-meta { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.edge .tag { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 4px; padding: 1px 7px; margin-bottom: 4px; }
+.edge .tag.here { background: var(--ink); color: var(--panel); }
+.edge .tag.dest { background: var(--hl); color: var(--ink); }
+.edge .gl { font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+.gloss { border: 1px dashed var(--rule); border-radius: 10px; padding: 12px 16px; background: var(--soft); }
+.gloss .cap { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
+.gloss dl { margin: 0; display: grid; grid-template-columns: minmax(120px, 220px) 1fr; gap: 6px 14px; font-size: 14px; }
+.gloss dt { font-weight: 600; overflow-wrap: anywhere; }
+.gloss dd { margin: 0; color: var(--ink); }
+.gloss dd .en { display: block; color: var(--muted); font-size: 13px; }
+.gloss dd .none { color: var(--faint); font-style: italic; }
+.others .sub { display: block; font-size: 12.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reldef { margin-top: 10px; font-size: 14px; color: var(--muted); border-left: 3px solid var(--rule); padding: 2px 0 2px 10px; }
+.reldef b { color: var(--ink); font-weight: 600; }
+
+.others { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 14px; }
+.others li { min-width: 0; }
+.others li { padding: 4px 8px; border-radius: 4px; }
+.others li:nth-child(odd) { background: var(--soft); }
+.others .r { color: var(--muted); }
+details > summary { cursor: pointer; color: var(--muted); font-size: 13px; }
+
+/* văn bản được chấm: dùng chữ có chân để tách khỏi phần giao diện */
+.doc { font-family: var(--serif); font-size: 16.5px; line-height: 1.65; max-width: 74ch; }
+.doc .title { font-family: var(--sans); font-weight: 700; font-size: 14px; margin: 14px 0 4px; }
+.doc .title:first-child { margin-top: 0; }
+.doc .s { display: grid; grid-template-columns: 2.2em 1fr; }
+.doc .s .n { font-family: var(--sans); font-size: 12px; color: var(--faint); padding-top: 4px; }
+.doc mark { background: var(--hl); color: inherit; padding: 0 1px; }
+.empty { color: var(--faint); font-style: italic; }
+.ev { border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; margin-bottom: 8px; }
+.ev .src { font-family: var(--sans); font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.ev.edgeev { background: var(--soft); font-family: var(--sans); font-size: 15px; }
+.ev .en { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+/* bảng quyết định */
+.decide .box { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; }
+.steps { margin: 0 0 12px; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.steps li { margin-bottom: 3px; }
+.choice { display: grid; grid-template-columns: 26px 1fr; gap: 2px 8px; align-items: center; width: 100%;
+  text-align: left; border: 1.5px solid var(--rule); background: var(--panel); border-radius: 8px; padding: 9px 11px; margin-bottom: 7px; }
+.choice kbd { grid-row: span 2; }
+.choice .t { font-weight: 600; }
+.choice .d { font-size: 12.5px; color: var(--muted); grid-column: 2; }
+.choice:hover { border-color: var(--faint); }
+.choice.on.c-go { background: var(--go-bg); border-color: var(--go); }
+.choice.on.c-no { background: var(--no-bg); border-color: var(--no); }
+.choice.on.c-stop { background: var(--stop-bg); border-color: var(--stop); }
+.choice.on.c-warn { background: var(--warn-bg); border-color: var(--warn); }
+.codes { margin: 4px 0 10px; padding: 10px; border-radius: 8px; background: var(--soft); }
+.codes .lead { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.codes .need { color: var(--warn); }
+.code { display: grid; grid-template-columns: 26px 1fr; gap: 0 8px; width: 100%; text-align: left; border: 1px solid var(--rule);
+  background: var(--panel); border-radius: 6px; padding: 6px 9px; margin-bottom: 5px; font-size: 13.5px; }
+.code .d { grid-column: 2; font-size: 12px; color: var(--muted); }
+.code.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+kbd { font: 600 12px/1 var(--sans); border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; padding: 3px 0;
+  text-align: center; background: var(--soft); color: var(--muted); min-width: 22px; display: inline-block; }
+textarea { width: 100%; min-height: 64px; resize: vertical; font: 14px/1.4 var(--sans); color: var(--ink); background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 7px 9px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; }
+.chip { border: 1px dashed var(--rule); background: none; border-radius: 999px; padding: 2px 10px; font-size: 12.5px; color: var(--muted); }
+.nav { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.nav button { border: 1px solid var(--rule); background: var(--panel); border-radius: 6px; padding: 7px; font-size: 14px; }
+.nav .wide { grid-column: span 2; background: var(--soft); }
+.opt { font-size: 13px; color: var(--muted); margin-top: 10px; display: flex; gap: 6px; align-items: center; }
+.keys { font-size: 12px; color: var(--faint); margin-top: 10px; line-height: 1.7; }
+
+/* hướng dẫn */
+.guide { display: none; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px 22px; margin-bottom: 16px; }
+.guide.open { display: block; }
+.guide p { margin: 0 0 6px; max-width: 95ch; font-size: 14px; }
+.guide p.sub { padding-left: 18px; }
+.banner { border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
+.banner.ok { background: var(--go-bg); }
+.banner.err { background: var(--no-bg); }
+.hidden { display: none !important; }
+
+@media (max-width: 1100px) {
+  .wrap { grid-template-columns: 1fr; }
+  .rail, .decide { position: static; max-height: none; }
+  .main { order: 1; } .decide { order: 2; } .rail { order: 3; }
+  .grid { grid-template-columns: repeat(20, 1fr); }
+}
+@media (max-width: 640px) {
+  .gloss dl { grid-template-columns: 1fr; }
+  .wrap { padding: 12px 16px; }
+  .top { padding: 8px 16px; }
+  .save { min-width: 0; }
+  .card { padding: 16px; }
+  .grid { grid-template-columns: repeat(10, 1fr); }
+  .edge { grid-template-columns: 1fr; text-align: center; gap: 8px; }
+  .edge .end.tail { text-align: center; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .choice, .code, .cell { transition: background-color .12s, border-color .12s; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+  <div class="spacer"></div>
+  <button class="tool" id="bGuide" aria-pressed="false" title="Phím g">Hướng dẫn</button>
+  <button class="tool" id="bEn" aria-pressed="false" title="Phím e">Hiện tiếng Anh</button>
+  <button class="tool" id="bExport">Xuất ra Excel</button>
+  <span class="save" id="save" aria-live="polite"></span>
+</header>
+
+<div class="wrap">
+  <aside class="rail">
+    <h3 id="railTitle">Các dòng</h3>
+    <div class="grid" id="grid"></div>
+    <div class="legend" id="legend"></div>
+    <div class="progress" id="progress"></div>
+  </aside>
+
+  <main class="main">
+    <div id="msg"></div>
+    <section class="guide" id="guide"></section>
+    <article class="card" id="card"><p class="empty">Đang tải…</p></article>
+  </main>
+
+  <aside class="decide"><div class="box" id="decide"></div></aside>
+</div>
+
+<script>
+"use strict";
+const CHOICES = {
+  traversal: [
+    { v: "STOP", t: "Dừng", d: "Đã đủ bằng chứng cho mọi điều kiện của câu hỏi", c: "c-stop" },
+    { v: "ACCEPT", t: "Đi", d: "Cạnh đem lại điều câu hỏi cần, hoặc dẫn tới nơi chứa thông tin còn thiếu", c: "c-go" },
+    { v: "REJECT", t: "Không đi", d: "Lạc hướng, đi lại, đã biết rồi, hoặc có cạnh khác nói thẳng điều cần", c: "c-no" },
+  ],
+  cons: [
+    { v: "SUPPORTED", t: "Có căn cứ", d: "Bằng chứng nói rõ: đúng đầu, đúng đuôi, đúng quan hệ, đúng chiều", c: "c-go" },
+    { v: "UNSUPPORTED", t: "Thiếu căn cứ", d: "Có thể đúng nhưng bằng chứng không nói đủ", c: "c-warn" },
+    { v: "WRONG", t: "Sai", d: "Trái với bằng chứng, hoặc bộ ba hỏng", c: "c-no" },
+  ],
+};
+const CODE_TEXT = {
+  NOT_STATED: ["Văn bản không nói", "Phải suy luận thêm, chỉ nói một phần, hoặc các cạnh không nối nhau"],
+  NO_EVIDENCE: ["Không có bằng chứng", "Không có câu hay cạnh nào dùng được"],
+  WRONG_RELATION: ["Sai quan hệ", "Bằng chứng nối hai thực thể bằng quan hệ khác"],
+  WRONG_DIRECTION: ["Sai chiều", "Đảo đầu và đuôi"],
+  WRONG_ENTITY: ["Sai thực thể", "Đầu hoặc đuôi không phải thực thể bằng chứng nói tới"],
+  NOT_ENTITY: ["Không phải thực thể", "Ví dụ tính từ 'American' làm quốc gia"],
+};
+const CODE_KEYS = ["a", "s", "d", "f"];
+const NOTE_CHIPS = { traversal: ["cần đáp án", "không chắc"], cons: ["không chắc", "quy ước C3", "quy ước C1"] };
+
+let TASKS = [], cur = null, idx = {}, showEn = false, onlyOpen = false, auto = true, saveTimer = null;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+                set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const kindGroup = (t) => (t.kind === "traversal" ? "traversal" : "cons");
+
+function isDone(t, id) {
+  const l = t.labels[id];
+  if (!l || !l.nhan) return false;
+  return kindGroup(t) === "traversal" || l.nhan === "SUPPORTED" || !!l.loai_loi;
+}
+const doneCount = (t) => t.items.filter((it) => isDone(t, it.id)).length;
+
+/* ---------- tách chuỗi cạnh: "A —quan hệ→ B" hoặc "A ←quan hệ— B" ---------- */
+function parseEdge(s) {
+  let m = s.match(/^(.*?)\s*—(.+?)→\s*(.*)$/);
+  if (m) return { head: m[1], rel: m[2], tail: m[3], back: false };
+  m = s.match(/^(.*?)\s*←(.+?)—\s*(.*)$/);
+  if (m) return { head: m[1], rel: m[2], tail: m[3], back: true };
+  return null;
+}
+function renderChain(path, here) {
+  const segs = path.split("[bắt đầu]").map((x) => x.replace(/^[\s|]+|[\s|]+$/g, "")).filter(Boolean);
+  if (!segs.length) return '<span class="empty">(chưa đi đâu)</span>';
+  return segs.map((seg, si) => {
+    const parts = seg.split(/(\s*—[^→]+→\s*|\s*←[^—]+—\s*)/).filter((x) => x.trim());
+    const out = [`<span class="restart">${si ? "xuất phát lại ở" : "xuất phát ở"}</span>`];
+    parts.forEach((p, i) => {
+      const f = p.match(/—([^→]+)→/), b = p.match(/←([^—]+)—/);
+      if (f) out.push(`<span class="link">—${esc(f[1].trim())}→</span>`);
+      else if (b) out.push(`<span class="link">←${esc(b[1].trim())}—</span>`);
+      else {
+        const last = si === segs.length - 1 && i === parts.length - 1;
+        out.push(`<span class="node${last && p.trim() === here ? " here" : ""}">${esc(p.trim())}</span>`);
+      }
+    });
+    return `<div class="chain">${out.join("")}</div>`;
+  }).join('<div style="height:6px"></div>');
+}
+function renderEdgeBox(e, reldef, o = {}) {
+  if (!e) return "";
+  const rel = `<div class="rel${e.back ? " back" : ""}"><span class="name">${esc(e.rel.trim())}</span><span class="arrow"></span></div>`;
+  const end = (name, tag, cls) => `<div class="end${cls}">${tag ? `<span class="tag ${tag[0]}">${tag[1]}</span><br>` : ""}${esc(name)}${o.gloss ? `<div class="gl">${shortGloss(name)}</div>` : ""}</div>`;
+  return `<div class="edge">${end(e.head, o.headTag, "")}${rel}${end(e.tail, o.tailTag, " tail")}</div>${reldef || ""}`;
+}
+/* chú thích thực thể: câu đầu đoạn Wikipedia (dịch), hoặc lớp "là một" theo đồ thị */
+function ent(name) { return (cur.entities || {})[name]; }
+function glossText(name) {
+  const x = ent(name);
+  if (!x) return null;
+  if (x.desc_vi || x.desc_en) return { vi: x.desc_vi, en: x.desc_en };
+  if (x.types.length) return { vi: "Theo đồ thị, là một: " + x.types.map((t) => t.vi || t.en).join(", "), en: "" };
+  return null;
+}
+function shortGloss(name) {
+  const g = glossText(name);
+  if (!g) return "";
+  const t = g.vi || g.en;
+  return esc(t.length > 120 ? t.slice(0, 117) + "…" : t);
+}
+function relMeaning(relText) {
+  const key = relText.trim();
+  for (const r of Object.values(cur.rels || {})) {
+    if (r.name.replace(/\s*\[P\d+\]$/, "") === key) return r;
+  }
+  return null;
+}
+function glossPanel(names) {
+  const rows = [...new Set(names.filter(Boolean))].map((n) => {
+    const g = glossText(n);
+    const body = g ? `${esc(g.vi || g.en)}${showEn && g.en && g.vi ? `<span class="en">${esc(g.en)}</span>` : ""}`
+                   : `<span class="none">Không có đoạn Wikipedia riêng: đây là một tên được nhắc trong đoạn khác.</span>`;
+    return `<dt>${esc(n)}</dt><dd>${body}</dd>`;
+  }).join("");
+  return `<div class="gloss"><div class="cap">Chú thích để bạn hiểu thực thể là gì (câu đầu đoạn Wikipedia của nó). Agent không thấy phần này, nên đừng tính nó là điều agent đã biết.</div><dl>${rows}</dl></div>`;
+}
+function renderParas(text, answer) {
+  if (!text || text.startsWith("(")) return `<p class="empty">${esc(text || "(không có)")}</p>`;
+  const lines = text.split("\n");
+  const ans = (answer || "").replace(/\s*\(.*\)$/, "").trim();
+  return '<div class="doc">' + lines.map((ln) => {
+    if (ln.startsWith("■")) return `<div class="title">${esc(ln.slice(1).trim())}</div>`;
+    const m = ln.match(/^\[(\d+)\]\s*(.*)$/);
+    let body = esc(m ? m[2] : ln);
+    if (ans.length > 2) body = body.split(esc(ans)).join(`<mark>${esc(ans)}</mark>`);
+    return m ? `<div class="s"><span class="n">${m[1]}</span><span>${body}</span></div>` : `<div>${body}</div>`;
+  }).join("") + "</div>";
+}
+function relInfo(t, relText) {
+  let pid = (relText.match(/\[(P\d+)\]/) || relText.match(/^(P\d+)\b/) || [])[1];
+  const r = pid && t.rels[pid];
+  if (!r) return "";
+  return `<div class="reldef"><b>Nghĩa:</b> ${esc(r.vi)}${showEn ? `<br><span>${esc(r.en)}</span>` : ""}</div>`;
+}
+function renderEvidence(text, enText) {
+  const lines = (text || "").split("\n").filter((x) => x.trim());
+  const en = (enText || "").split("\n").filter((x) => x.trim());
+  if (!lines.length) return '<p class="empty">(không có bằng chứng)</p>';
+  return lines.map((ln, i) => {
+    const ed = ln.match(/^\[cạnh có sẵn\]\s*(.*)$/);
+    if (ed) {
+      const e = parseEdge(ed[1]);
+      return `<div class="ev edgeev"><div class="src">Cạnh có sẵn trong đồ thị — chỉ xét sự kiện của cạnh</div>${
+        e ? `<b>${esc(e.head)}</b> <span class="link">—${esc(e.rel.trim())}→</span> <b>${esc(e.tail)}</b>` : esc(ed[1])}</div>`;
+    }
+    const s = ln.match(/^\[(?:câu:\s*)?(.+?)\s*#(\d+)\]\s*(.*)$/);
+    const enLine = en[i] && en[i] !== ln ? (en[i].match(/^\[[^\]]*\]\s*(.*)$/) || [0, en[i]])[1] : "";
+    if (s) return `<div class="ev doc"><div class="src">Câu ${s[2]} của đoạn “${esc(s[1])}”</div>${esc(s[3])}${
+      showEn && enLine ? `<div class="en">${esc(enLine)}</div>` : ""}</div>`;
+    return `<div class="ev doc">${esc(ln)}</div>`;
+  }).join("");
+}
+
+/* ---------- vẽ một dòng ---------- */
+function renderCard() {
+  const t = cur, it = t.items[idx[t.key]];
+  if (!it) { $("card").innerHTML = '<p class="empty">Bảng này không có dòng nào.</p>'; return; }
+  const n = idx[t.key] + 1;
+  let h = `<div class="rowid"><span>Dòng ${n} / ${t.items.length}</span><span>${esc(it.id)}</span></div>`;
+  if (t.kind === "traversal") {
+    h += `<p class="q">${esc(it.cau_hoi)}</p>`;
+    if (showEn) h += `<p class="q-en">${esc(it.EN_cau_hoi)}</p>`;
+    h += `<div>Đáp án: <span class="answer">${esc(it.dap_an)}</span></div>`;
+    h += `<div class="section"><h4>Agent đã đi</h4>${renderChain(it.duong_di, it.nut_hien_tai)}</div>`;
+    const e = parseEdge(it.canh_ung_vien);
+    let dest = "", tags = {};
+    if (e) {
+      const atHead = e.head === it.nut_hien_tai, atTail = e.tail === it.nut_hien_tai;
+      dest = atHead ? e.tail : atTail ? e.head : e.tail;
+      tags = { headTag: atHead ? ["here", "agent đang ở đây"] : ["dest", "sẽ đi tới"],
+               tailTag: atHead || !atTail ? ["dest", "sẽ đi tới"] : ["here", "agent đang ở đây"] };
+    }
+    const rm = e && relMeaning(e.rel);
+    const relLine = rm ? `<div class="reldef"><b>Quan hệ nghĩa là:</b> ${esc(rm.vi)}</div>` : "";
+    h += `<div class="section"><h4>Đang cân nhắc đi theo cạnh này</h4>${e ? renderEdgeBox(e, relLine, tags) : esc(it.canh_ung_vien)}
+          <div class="edge-meta">Cạnh sinh ra từ đoạn “${esc(it.doan_nguon_cua_canh)}”. Agent không thấy câu văn đó; đi theo cạnh chỉ biết sự kiện của cạnh.</div></div>`;
+    const pathNames = it.duong_di.split(/\[bắt đầu\]|\||\s*—[^→]+→\s*|\s*←[^—]+—\s*/).map((x) => x.trim()).filter(Boolean);
+    h += `<div class="section"><h4>Các thực thể này là gì</h4>${glossPanel([it.nut_hien_tai, dest, ...pathNames])}</div>`;
+    const others = (it.cac_canh_khac || "").split("\n").filter((x) => x.trim());
+    h += `<div class="section"><h4>Các cạnh khác agent đang thấy (${others.length})</h4>${others.length ? `<ul class="others">${others.map((o) => {
+      const p = parseEdge(o);
+      if (!p) return `<li>${esc(o)}</li>`;
+      const other = p.head === it.nut_hien_tai ? p.tail : p.head;
+      const g = glossText(other), sub = g ? `<span class="sub" title="${esc(g.vi || g.en)}">${esc(other)}: ${esc(g.vi || g.en)}</span>` : "";
+      return `<li>${esc(p.head)} <span class="r">${p.back ? "←" : "—"}${esc(p.rel.trim())}${p.back ? "—" : "→"}</span> ${esc(p.tail)}${sub}</li>`;
+    }).join("")}</ul>` : '<p class="empty">(không có)</p>'}</div>`;
+    h += `<div class="section"><h4>Đoạn agent đã đọc: ${esc(it.doan_da_doc)}</h4>${renderParas(showEn ? it.EN_noi_dung_doan_da_doc : it.noi_dung_doan_da_doc, it.dap_an)}</div>`;
+  } else {
+    const isAudit = t.kind === "audit";
+    if (!isAudit) {
+      h += `<p class="q" style="font-size:17px">${esc(it.cau_hoi)}</p>`;
+      if (showEn) h += `<p class="q-en">${esc(it.EN_cau_hoi)}</p>`;
+      h += `<div class="rowid"><span>Lúc ghi: ${esc(it.luc_ghi)}</span><span>Nguồn gốc: ${esc(it.nguon_goc)}</span></div>`;
+    } else {
+      h += `<div class="rowid"><span>Văn bản: ${esc(it.doan_van)}</span></div>`;
+    }
+    const e = { head: it.dau, rel: it.quan_he, tail: it.duoi, back: false };
+    let def = relInfo(t, it.quan_he);
+    if (isAudit && !def) def = `<div class="reldef">${esc(it.dinh_nghia_quan_he)}</div>`;
+    else if (isAudit && showEn) def += `<div class="reldef">${esc(it.dinh_nghia_quan_he)}</div>`;
+    h += `<div class="section"><h4>${isAudit ? "Bộ ba cần kiểm tra" : "Agent muốn ghi cạnh"}</h4>${renderEdgeBox(e, def)}</div>`;
+    h += `<div class="section"><h4>${isAudit ? "Câu bằng chứng" : "Bằng chứng nộp kèm"}</h4>${renderEvidence(it.bang_chung, it.EN_bang_chung)}</div>`;
+  }
+  $("card").innerHTML = h;
+}
+
+function renderDecide() {
+  const t = cur, it = t.items[idx[t.key]];
+  if (!it) { $("decide").innerHTML = ""; return; }
+  const g = kindGroup(t), lab = t.labels[it.id] || {};
+  let h = "";
+  if (g === "traversal") h += `<ol class="steps"><li>Đã đủ thông tin chưa? Đủ thì dừng.</li><li>Chưa đủ: cạnh này có đem lại điều cần không?</li><li>Còn lại: không đi.</li></ol>`;
+  CHOICES[g].forEach((c, i) => {
+    h += `<button class="choice ${c.c}${lab.nhan === c.v ? " on" : ""}" data-v="${c.v}"><kbd>${i + 1}</kbd><span class="t">${c.t} <small style="color:var(--faint);font-weight:400">${c.v}</small></span><span class="d">${c.d}</span></button>`;
+  });
+  if (g === "cons" && lab.nhan && lab.nhan !== "SUPPORTED") {
+    const codes = t.codes[lab.nhan] || [];
+    h += `<div class="codes"><div class="lead${lab.loai_loi ? "" : " need"}">${lab.loai_loi ? "Loại lỗi" : "Chọn loại lỗi (bắt buộc)"}</div>`;
+    codes.forEach((k, i) => {
+      h += `<button class="code${lab.loai_loi === k ? " on" : ""}" data-code="${k}"><kbd>${CODE_KEYS[i]}</kbd><span>${CODE_TEXT[k][0]}</span><span class="d">${CODE_TEXT[k][1]}</span></button>`;
+    });
+    h += `</div>`;
+  }
+  h += `<label for="note" style="font-size:13px;color:var(--muted)">Ghi chú</label><textarea id="note" placeholder="Lý do nếu phân vân">${esc(lab.ghi_chu || "")}</textarea>`;
+  h += `<div class="chips">${NOTE_CHIPS[g].map((c) => `<button class="chip" data-chip="${esc(c)}">+ ${esc(c)}</button>`).join("")}</div>`;
+  const left = cur.items.length - doneCount(cur);
+  h += `<div class="nav"><button id="bPrev">Dòng trước</button><button id="bNext">Dòng sau</button>
+        <button class="wide" id="bOpen"${left ? "" : " disabled"}>Tới dòng chưa gán (còn ${left})</button></div>`;
+  h += `<label class="opt"><input type="checkbox" id="cAuto"${auto ? " checked" : ""}> Gán xong tự sang dòng sau</label>`;
+  h += `<div class="keys"><kbd>1</kbd>–<kbd>3</kbd> chọn nhãn${g === "cons" ? `, <kbd>a</kbd>–<kbd>f</kbd> loại lỗi` : ""}<br><kbd>←</kbd> <kbd>→</kbd> chuyển dòng, <kbd>n</kbd> dòng chưa gán<br><kbd>g</kbd> hướng dẫn, <kbd>e</kbd> tiếng Anh, <kbd>/</kbd> ghi chú</div>`;
+  $("decide").innerHTML = h;
+  $("decide").querySelectorAll(".choice").forEach((b) => b.onclick = () => setLabel(b.dataset.v));
+  $("decide").querySelectorAll(".code").forEach((b) => b.onclick = () => setCode(b.dataset.code));
+  $("decide").querySelectorAll(".chip").forEach((b) => b.onclick = () => addNote(b.dataset.chip));
+  $("note").oninput = () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => saveNote(), 500); };
+  $("note").onblur = () => saveNote();
+  $("bPrev").onclick = () => go(-1); $("bNext").onclick = () => go(1); $("bOpen").onclick = nextOpen;
+  $("cAuto").onchange = (e) => { auto = e.target.checked; store.set("lw-auto", auto); };
+}
+
+function renderRail() {
+  const t = cur, g = kindGroup(t);
+  $("railTitle").textContent = `${t.items.length} dòng — bấm ô để tới dòng đó`;
+  $("grid").innerHTML = t.items.map((it, i) => {
+    const l = t.labels[it.id] || {};
+    const cls = ["cell"];
+    if (l.nhan) cls.push(isDone(t, it.id) ? "l-" + l.nhan : "incomplete");
+    if (l.ghi_chu) cls.push("note");
+    if (i === idx[t.key]) cls.push("cur");
+    return `<button class="${cls.join(" ")}" data-i="${i}" title="Dòng ${i + 1}${l.nhan ? ": " + l.nhan : ""}${l.ghi_chu ? " — " + esc(l.ghi_chu) : ""}">${l.nhan ? "" : i + 1}</button>`;
+  }).join("");
+  $("grid").querySelectorAll(".cell").forEach((b) => b.onclick = () => jump(+b.dataset.i));
+  const lg = g === "traversal"
+    ? [["var(--stop)", "Dừng"], ["var(--go)", "Đi"], ["var(--no)", "Không đi"]]
+    : [["var(--go)", "Có căn cứ"], ["var(--warn)", "Thiếu căn cứ"], ["var(--no)", "Sai"]];
+  $("legend").innerHTML = lg.map(([c, s]) => `<div><i style="background:${c}"></i>${s}</div>`).join("") +
+    (g === "cons" ? `<div><i style="background:var(--warn-bg);border:1px solid var(--warn)"></i>Thiếu loại lỗi</div>` : "") +
+    `<div><i style="background:var(--panel);border:1px solid var(--rule)"></i>Chưa gán</div>`;
+  const d = doneCount(t);
+  $("progress").innerHTML = `Đã gán ${d} / ${t.items.length}<div class="bar"><div style="width:${100 * d / t.items.length}%"></div></div>`;
+}
+function renderTabs() {
+  $("tabs").innerHTML = TASKS.map((t) => `<button class="tab" role="tab" aria-selected="${t === cur}" data-k="${t.key}">${esc(t.title)}<span class="count">${doneCount(t)}/${t.items.length}</span></button>`).join("");
+  $("tabs").querySelectorAll(".tab").forEach((b) => b.onclick = () => selectTask(b.dataset.k));
+}
+function renderGuide() {
+  $("guide").innerHTML = cur.guide.filter((x) => x && x !== "None").map((x) => `<p class="${/^\s/.test(x) ? "sub" : ""}">${esc(x)}</p>`).join("");
+}
+function renderAll() { renderTabs(); renderRail(); renderCard(); renderDecide(); renderGuide(); }
+
+/* ---------- lưu ---------- */
+async function post(url, body) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || `Lỗi ${r.status}`);
+  return j;
+}
+async function persist(id) {
+  const l = cur.labels[id] || {};
+  $("save").className = "save"; $("save").textContent = "Đang lưu…";
+  try {
+    await post("/api/label", { task: cur.key, id, nhan: l.nhan || "", loai_loi: l.loai_loi || "", ghi_chu: l.ghi_chu || "" });
+    $("save").textContent = "Đã lưu";
+  } catch (e) {
+    $("save").className = "save err";
+    $("save").textContent = "Chưa lưu được";
+    showMsg("err", `Không lưu được: ${e.message}. Kiểm tra cửa sổ đang chạy scripts/label_web.py còn mở không.`);
+  }
+}
+function curItem() { return cur.items[idx[cur.key]]; }
+function setLabel(v) {
+  const it = curItem(), l = cur.labels[it.id] || (cur.labels[it.id] = {});
+  if (l.nhan !== v) l.loai_loi = "";
+  l.nhan = v;
+  persist(it.id); renderTabs(); renderRail(); renderDecide();
+  if (auto && isDone(cur, it.id)) setTimeout(() => go(1), 220);
+}
+function setCode(k) {
+  const it = curItem(), l = cur.labels[it.id];
+  if (!l) return;
+  l.loai_loi = k;
+  persist(it.id); renderTabs(); renderRail(); renderDecide();
+  if (auto) setTimeout(() => go(1), 220);
+}
+function saveNote() {
+  const el = $("note"); if (!el) return;
+  const it = curItem(), l = cur.labels[it.id] || (cur.labels[it.id] = {});
+  if ((l.ghi_chu || "") === el.value) return;
+  l.ghi_chu = el.value; persist(it.id); renderRail();
+}
+function addNote(s) {
+  const el = $("note");
+  el.value = el.value ? (el.value.includes(s) ? el.value : `${el.value}; ${s}`) : s;
+  saveNote();
+}
+
+/* ---------- di chuyển ---------- */
+function jump(i) {
+  saveNote();
+  idx[cur.key] = Math.max(0, Math.min(cur.items.length - 1, i));
+  store.set("lw-idx", idx);
+  renderRail(); renderCard(); renderDecide(); window.scrollTo({ top: 0 });
+}
+function go(d) { jump(idx[cur.key] + d); }
+function nextOpen() {
+  const n = cur.items.length;
+  for (let k = 1; k <= n; k++) {
+    const i = (idx[cur.key] + k) % n;
+    if (!isDone(cur, cur.items[i].id)) return jump(i);
+  }
+  showMsg("ok", "Đã gán hết bảng này. Bấm “Xuất ra Excel” để chép nhãn vào file.");
+}
+function selectTask(k) {
+  saveNote();
+  cur = TASKS.find((t) => t.key === k); store.set("lw-task", k);
+  if (idx[k] == null) idx[k] = 0;
+  $("msg").innerHTML = ""; renderAll();
+}
+function showMsg(kind, text) { $("msg").innerHTML = `<div class="banner ${kind}">${esc(text)}</div>`; }
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT") {
+    if (e.key === "Escape") e.target.blur();
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey || !cur) return;
+  const g = kindGroup(cur);
+  if (["1", "2", "3"].includes(e.key)) { setLabel(CHOICES[g][+e.key - 1].v); e.preventDefault(); }
+  else if (g === "cons" && CODE_KEYS.includes(e.key)) {
+    const l = cur.labels[curItem().id];
+    const codes = l && cur.codes[l.nhan];
+    if (codes && codes[CODE_KEYS.indexOf(e.key)]) setCode(codes[CODE_KEYS.indexOf(e.key)]);
+  }
+  else if (e.key === "ArrowRight") go(1);
+  else if (e.key === "ArrowLeft") go(-1);
+  else if (e.key === "n") nextOpen();
+  else if (e.key === "g") $("bGuide").click();
+  else if (e.key === "e") $("bEn").click();
+  else if (e.key === "/") { $("note").focus(); e.preventDefault(); }
+});
+$("bGuide").onclick = () => { const o = $("guide").classList.toggle("open"); $("bGuide").setAttribute("aria-pressed", o); };
+$("bEn").onclick = () => { showEn = !showEn; $("bEn").setAttribute("aria-pressed", showEn); store.set("lw-en", showEn); renderCard(); };
+$("bExport").onclick = async () => {
+  saveNote();
+  try {
+    const j = await post("/api/export", { task: cur.key });
+    showMsg("ok", `Đã chép ${j.written} nhãn vào ${j.file}.`);
+  } catch (e) { showMsg("err", e.message); }
+};
+
+(async function init() {
+  try {
+    TASKS = await (await fetch("/api/tasks")).json();
+  } catch (e) {
+    $("card").innerHTML = `<p>Không đọc được dữ liệu. Trang này phải mở qua <code>python scripts/label_web.py</code>, không mở thẳng file HTML.</p>`;
+    return;
+  }
+  if (!TASKS.length) { $("card").innerHTML = "<p>Không tìm thấy file Excel nào để gán.</p>"; return; }
+  idx = store.get("lw-idx", {}); showEn = store.get("lw-en", false); auto = store.get("lw-auto", true);
+  $("bEn").setAttribute("aria-pressed", showEn);
+  TASKS.forEach((t) => { if (idx[t.key] == null || idx[t.key] >= t.items.length) idx[t.key] = 0; });
+  selectTask(TASKS.find((t) => t.key === store.get("lw-task", ""))?.key || TASKS[0].key);
+})();
+</script>
+</body>
+</html>

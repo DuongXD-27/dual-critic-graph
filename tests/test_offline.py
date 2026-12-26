@@ -204,6 +204,7 @@ def main():
     check_tools()
     check_agent_rules()
     check_predictions_file()
+    check_label_web()
     check_shared()
     check_batch()
     check_header_safe()
@@ -305,6 +306,37 @@ def check_predictions_file():
         rep = check_predictions.main(["--out", str(Path(d) / "c.json")])
     assert len(rep["results"]) == len(spec["predictions"])
     print("Dự đoán đặt trước OK")
+
+
+def check_label_web():
+    """Trang gán nhãn: đọc được ba bảng, lưu nhãn, chặn nhãn sai, xuất ngược vào Excel đúng cột."""
+    import shutil
+
+    import label_web
+    from openpyxl import load_workbook
+    src = label_web.TASKS["construction"]["xlsx"]
+    if not src.exists():
+        print("Trang gán nhãn: bỏ qua (chưa có bảng)")
+        return
+    with tempfile.TemporaryDirectory() as d:
+        x = Path(d) / src.name
+        shutil.copy(src, x)
+        old = label_web.TASKS["construction"]["xlsx"]
+        label_web.TASKS["construction"]["xlsx"] = x
+        try:
+            t = label_web.load_task("construction")
+            assert t["items"] and "nhan" not in t["items"][0] and t["rels"]
+            rid = t["items"][0]["id"]
+            assert label_web.check("construction", {"nhan": "WRONG", "loai_loi": "NOT_STATED"})
+            label_web.write_store("construction", {rid: {"nhan": "WRONG", "loai_loi": "WRONG_RELATION", "ghi_chu": "x"}})
+            assert label_web.export("construction") == 1
+            ws = load_workbook(x)["label"]
+            h = [c.value for c in ws[1]]
+            row = [c.value for c in ws[2]]
+            assert row[h.index("nhan")] == "WRONG" and row[h.index("loai_loi")] == "WRONG_RELATION"
+        finally:
+            label_web.TASKS["construction"]["xlsx"] = old
+    print("Trang gán nhãn OK")
 
 
 def check_tools():
