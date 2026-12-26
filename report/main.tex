@@ -1,0 +1,1266 @@
+% !TEX program = xelatex
+% =====================================================================
+%  Báo cáo IT5024E – Graduation Research 2
+%  Biên dịch bằng XeLaTeX (Overleaf: Menu → Compiler → XeLaTeX)
+%    latexmk -xelatex main.tex
+% =====================================================================
+\documentclass[12pt]{article}
+
+% ---------------- Phông chữ, tiếng Việt ----------------
+\usepackage{fontspec}
+% Có Times New Roman (Windows) thì dùng; không có (Overleaf, Linux) thì dùng TeX Gyre Termes
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+     ItalicFont=*-italic, BoldItalicFont=*-bolditalic]}
+\usepackage[fontsize=13pt]{scrextend}
+
+% ---------------- Bố cục trang ----------------
+\usepackage[paperheight=29.7cm,paperwidth=21cm,
+  right=2cm,left=3cm,top=2cm,bottom=2.5cm]{geometry}
+\usepackage{indentfirst}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em} % tránh tràn lề khi có từ mã dài
+
+% ---------------- Toán ----------------
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{bm}
+
+% ---------------- Thuật toán ----------------
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+
+% ---------------- Bảng, hình ----------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, arrows.meta}
+
+% ---------------- Hộp, mã ----------------
+\usepackage{tcolorbox}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small, breaklines=true, columns=fullflexible}
+
+% ---------------- Hyperref để cuối ----------------
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% ---------------- Tên gọi tiếng Việt ----------------
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\listfigurename}{Danh sách hình}
+\renewcommand{\listtablename}{Danh sách bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\appendixname}{Phụ lục}
+\floatname{algorithm}{Thuật toán}
+\algrenewcommand\algorithmicif{\textbf{nếu}}
+\algrenewcommand\algorithmicthen{\textbf{thì}}
+\algrenewcommand\algorithmicelse{\textbf{ngược lại}}
+\algrenewcommand\algorithmicreturn{\textbf{trả về}}
+\algrenewcommand\algorithmicfunction{\textbf{hàm}}
+\algrenewcommand\algorithmicrequire{\textbf{Đầu vào:}}
+\algrenewcommand\algorithmicensure{\textbf{Đầu ra:}}
+
+% ---------------- Ký hiệu dùng trong bài ----------------
+\newcommand{\cmark}{\checkmark}
+\newcommand{\xmark}{$\times$}
+\newcommand{\pmark}{$\sim$}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\lbl}[1]{\textsf{#1}} % nhãn ACCEPT / REJECT / STOP
+
+% Ô đánh dấu phần chưa viết (xoá khi viết xong)
+\newcommand{\chuaviet}[1]{%
+\begin{tcolorbox}[colback=gray!8, colframe=gray!45, boxrule=0.4pt, arc=1pt]
+\textit{[Chưa viết] #1}
+\end{tcolorbox}}
+
+% Số liệu của tập kiểm tra (gán mù) do scripts/report_results.py sinh ra; chưa có thì hiện ô "chưa viết".
+\IfFileExists{results_auto.tex}{\input{results_auto.tex}}{}
+\providecommand{\ResultsReady}{0}
+\providecommand{\PredPassed}{?}\providecommand{\PredTotal}{10}
+\providecommand{\TabPredCheck}{\chuaviet{Bảng đối chiếu dự đoán: chạy scripts/finalize\_results.py.}}
+\providecommand{\TabTestKappa}{\chuaviet{Bảng $\kappa$ trên tập kiểm tra: chạy scripts/finalize\_results.py.}}
+\providecommand{\TabTestConfusion}{}
+\providecommand{\TabTestCritics}{\chuaviet{Bảng critic Traversal theo nhãn người: chạy scripts/finalize\_results.py.}}
+\providecommand{\TabTestCons}{\chuaviet{Bảng critic Construction theo nhãn người: chạy scripts/finalize\_results.py.}}
+\providecommand{\TabAudit}{\chuaviet{Bảng kiểm tra Re-DocRED: chạy scripts/finalize\_results.py.}}
+\providecommand{\TabRedocredCritics}{\chuaviet{Bảng critic trên Re-DocRED: chạy scripts/finalize\_results.py.}}
+\providecommand{\PredFailed}{?}
+
+\begin{document}
+
+% =====================================================================
+%  TRANG BÌA
+% =====================================================================
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\begin{tikzpicture}[overlay, remember picture]
+\draw[line width=3pt]
+    ($ (current page.north west) + (3.0cm,-2.0cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.0cm,2.5cm) $);
+\draw[line width=0.5pt]
+    ($ (current page.north west) + (3.1cm,-2.1cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.1cm,2.6cm) $);
+\end{tikzpicture}
+\begin{center}
+\vspace{-6pt}
+{\fontsize{12pt}{15pt}\selectfont ĐẠI HỌC BÁCH KHOA HÀ NỘI} \\[2pt]
+\textbf{\fontsize{13pt}{16pt}\selectfont TRƯỜNG CÔNG NGHỆ THÔNG TIN VÀ TRUYỀN THÔNG}
+
+\vspace{0.6cm}
+\IfFileExists{image/logo.png}{%
+  \includegraphics[width=1.53cm,height=2.26cm]{image/logo.png}%
+}{%
+  \fbox{\parbox[c][2.26cm][c]{1.53cm}{\centering\tiny logo}}%
+}
+
+\vspace{1.5cm}
+{\fontsize{14pt}{17pt}\selectfont IT5024E -- GRADUATION RESEARCH 2} \\[12pt]
+\textbf{\fontsize{16pt}{19pt}\selectfont BÁO CÁO ĐỀ TÀI}
+\end{center}
+
+\vspace{1.6cm}
+\hspace{6pt}\textbf{\fontsize{14pt}{17pt}\selectfont Đề tài:}
+\begin{center}
+\begin{minipage}{0.9\textwidth}
+\centering
+\textbf{\fontsize{15pt}{23pt}\selectfont KIỂM CHỨNG HAI GIAI ĐOẠN CHO AGENTIC GRAPHRAG TỰ CẬP NHẬT: XÂY DỰNG BENCHMARK VÀ ĐÁNH GIÁ ĐỘC LẬP CÁC CRITIC}
+
+\vspace{8pt}
+{\fontsize{12pt}{15pt}\selectfont\itshape Dual-Stage Verification for Self-Updating Agentic GraphRAG:\\ Benchmarking Traversal and Construction Critics}
+\end{minipage}
+
+\vspace{2.6cm}
+\begin{tabular}{l l l}
+  \fontsize{14pt}{17pt}\selectfont Sinh viên: & \fontsize{14pt}{17pt}\selectfont NGUYỄN TUẤN DƯƠNG & \fontsize{14pt}{17pt}\selectfont 20235924 \\[6pt]
+  \fontsize{14pt}{17pt}\selectfont Giảng viên hướng dẫn: & \fontsize{14pt}{17pt}\selectfont TS. NGUYỄN ĐỨC ANH & \\
+\end{tabular}
+
+\vfill
+{\fontsize{14pt}{17pt}\selectfont HÀ NỘI, 12-2026}
+\end{center}
+\vspace{1.2cm}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+
+% =====================================================================
+%  NỘI DUNG — viết lại từng chương (26/12/2026)
+%  Bản cũ: report/main_ban_cu_2026-12-26.tex
+% =====================================================================
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\section{Giới thiệu}
+\label{sec:intro}
+% =====================================================================
+
+\subsection{Lĩnh vực nghiên cứu}
+
+Mô hình ngôn ngữ lớn (LLM) ngày nay trả lời được rất nhiều loại câu hỏi. Tuy vậy, chúng có hai điểm yếu quen thuộc. Kiến thức của mô hình dừng lại ở thời điểm huấn luyện. Mô hình cũng đôi khi bịa ra thông tin nghe rất hợp lý nhưng không có căn cứ. Cách phổ biến để giảm hai điểm yếu này là truy xuất tăng cường (Retrieval-Augmented Generation, RAG)~\cite{lewis2020rag}: trước khi trả lời, hệ thống tìm các đoạn văn liên quan rồi đưa cho mô hình đọc.
+
+RAG tìm từng đoạn văn một cách riêng rẽ, nên gặp khó với câu hỏi cần nối nhiều sự kiện. Lấy ví dụ câu hỏi ``câu lạc bộ mà Bob Johnson từng chơi được thành lập năm nào?''. Đoạn văn về Bob Johnson không nói năm thành lập. Đoạn văn về câu lạc bộ không nhắc tới Bob Johnson. Phải đọc đoạn thứ nhất thì mới biết cần tìm đoạn thứ hai. GraphRAG~\cite{edge2024graphrag} xử lý việc này bằng một đồ thị tri thức. LLM đọc trước toàn bộ tài liệu, rút ra các bộ ba dạng (thực thể, quan hệ, thực thể), rồi nối chúng thành đồ thị. Khi trả lời, hệ thống đi theo các cạnh từ thực thể này sang thực thể khác.
+
+GraphRAG ban đầu truy xuất theo một quy trình cố định: tìm vài thực thể khớp với câu hỏi, rồi lấy vùng đồ thị quanh chúng. Cách này lấy thừa với câu hỏi đơn giản và lấy thiếu với câu hỏi phải đi qua nhiều bước, vì hệ thống không biết trước cần đi hướng nào. Agentic GraphRAG giải quyết việc này bằng cách để một agent dựa trên LLM~\cite{yao2023react, sun2024tog} tự quyết định từng bước: xem các cạnh quanh nút hiện tại, chọn cạnh để đi tiếp, đọc thêm văn bản khi cần, và dừng khi đã đủ thông tin.
+
+Song song đó, các hệ bộ nhớ cho agent như Zep~\cite{rasmussen2025zep} dùng đồ thị làm bộ nhớ dài hạn và cập nhật nó liên tục khi có thông tin mới, thay vì dựng một lần rồi để nguyên. Đề tài ghép hai hướng này lại, và gọi kết quả là Agentic GraphRAG tự cập nhật. Agent vừa đi trên đồ thị, vừa được phép ghi vào đồ thị: khi thấy đồ thị thiếu một sự kiện, agent đọc lại văn bản gốc và ghi thêm cạnh mới. Cạnh đó được giữ lại cho các câu hỏi sau. Vì đồ thị dựng tự động luôn có chỗ thiếu, khả năng này cũng giúp đồ thị được vá dần trong quá trình dùng.
+
+\subsection{Vấn đề}
+
+Agent trong Agentic GraphRAG làm hai loại việc: đi trên đồ thị và ghi vào đồ thị. Cả hai đều có thể sai, nhưng hậu quả khác nhau.
+
+Một bước đi sai làm agent lạc đường, tốn thêm lời gọi LLM, và có thể làm hỏng câu trả lời đang tìm. Thiệt hại dừng lại ở câu hỏi đó.
+
+Một phép ghi sai thì khác. Cạnh sai trở thành một phần của bộ nhớ dùng chung. Mọi câu hỏi về sau đi qua chỗ đó đều có thể bị ảnh hưởng, và agent sau không có lý do gì để nghi ngờ một cạnh đã nằm sẵn trong đồ thị. Các nghiên cứu về bộ nhớ của agent đã cho thấy thông tin sai, một khi được ghi vào, sẽ được lấy ra dùng và làm agent trả lời sai~\cite{luo2026shadowmerge, dash2026mpbench}. Tuy nhiên, các nghiên cứu này xét trường hợp kẻ tấn công cố ý cài thông tin sai. Trường hợp phổ biến hơn nhưng ít được nghiên cứu hơn là agent tự ghi nhầm trong lúc làm việc bình thường.
+
+Cách tự nhiên để giảm rủi ro là đặt một bộ kiểm tra, gọi là critic, trước mỗi hành động. Các công trình liên quan đã làm từng mảnh của ý tưởng này (Chương~2). Có công trình kiểm tra bộ ba trước khi đưa vào đồ thị~\cite{regino2025curators, zhang2026consistencygate}. Có công trình kiểm tra từng bước suy luận~\cite{kwon2026safe, lightman2024verify}. Nhưng vẫn còn ba chỗ trống.
+
+\textbf{Chưa ai kiểm tra cả hai loại hành động trên cùng một đồ thị.} Chưa có công trình nào kiểm tra cùng lúc bước đi trên đồ thị và phép ghi vào chính đồ thị đó, trên một đồ thị dùng chung qua nhiều câu hỏi, với lỗi do agent tự gây ra chứ không do người cài vào.
+
+\textbf{Không có sẵn đáp án cho từng quyết định.} Các bộ dữ liệu hỏi đáp như HotpotQA~\cite{yang2018hotpotqa} chỉ cho đáp án cuối và các câu bằng chứng. Chúng không cho biết ``ở nút này, đi theo cạnh này là đúng hay sai'', cũng không cho biết một phép ghi cụ thể có căn cứ hay không. Thiếu đáp án thì không đo được critic đúng tới đâu.
+
+\textbf{Chặn đúng chưa chắc đã có lợi.} Critic nào cũng chặn nhầm một phần. Chặn nhầm một bước đi đúng có thể làm agent không tìm ra câu trả lời. Chặn nhầm một phép ghi đúng thì chỉ làm đồ thị thiếu một cạnh. Vì cái giá của chặn nhầm khác nhau, hai cổng có thể cần những critic khác nhau, và cần được xét riêng.
+
+\subsection{Hướng tiếp cận của đề tài}
+
+Đề tài đặt hai điểm kiểm tra, gọi là \textbf{cổng}, trước hai loại hành động của agent.
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \textbf{Cổng Traversal} đứng trước mỗi bước đi theo cạnh. Critic ở cổng này chọn một trong ba quyết định: cho đi (\lbl{ACCEPT}), chặn (\lbl{REJECT}), hoặc báo rằng đã đủ bằng chứng để trả lời (\lbl{STOP}).
+\item \textbf{Cổng Construction} đứng trước mỗi lần ghi cạnh. Critic ở cổng này cho ghi hoặc chặn. Nguyên tắc của cổng là: một sự kiện đúng ngoài đời nhưng bằng chứng agent nộp không nói ra thì vẫn không được ghi.
+\end{itemize}
+Ở mỗi cổng, đề tài so sánh các critic từ rẻ tới đắt: critic dựa trên luật, critic kiểm tra loại thực thể (schema), và critic dùng LLM đọc bằng chứng.
+
+Trọng tâm của đề tài không phải là agent trả lời đúng bao nhiêu câu, mà là \textbf{critic có ra quyết định đúng hay không}. Để đo điều này, đề tài tách việc chạy agent và việc chấm critic thành hai giai đoạn. Đầu tiên, agent trả lời 200 câu hỏi như bình thường, chưa có critic nào chặn. Mỗi khi agent sắp đi theo một cạnh hoặc sắp ghi một cạnh, hệ thống chụp lại toàn bộ tình huống lúc đó: câu hỏi, những gì agent đã biết, và hành động agent định làm. Tiếp theo, các tình huống đã chụp được đưa cho từng critic. Critic phải nói cho qua hay chặn, rồi quyết định của critic được so với đáp án.
+
+Cách làm này gọi là đánh giá ngoại tuyến (offline evaluation): thuật toán được chấm trên dữ liệu đã ghi lại từ trước, thay vì trên hệ thống đang chạy~\cite{li2011offline}. Nó có hai cái lợi. Mọi critic được chấm trên cùng một bộ tình huống, nên so sánh công bằng. Và muốn thử thêm một critic mới thì không phải chạy lại agent. Cái giá là đề tài chưa thấy được critic thay đổi hành vi của agent ra sao khi nó thật sự chặn. Việc gắn critic vào agent đang chạy thuộc đồ án của học kỳ sau.
+
+Đề tài đặt bốn câu hỏi nghiên cứu. Hai câu đầu hỏi có làm được một ``đề thi'' đáng tin cho critic hay không. Hai câu sau hỏi critic làm đề thi đó tốt tới đâu.
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \textbf{Câu hỏi 1:} Có tạo tự động được đáp án đáng tin cho từng bước Traversal không?
+\item \textbf{Câu hỏi 2:} Có tạo tự động được đáp án đáng tin cho từng phép ghi Construction không?
+\item \textbf{Câu hỏi 3:} Ở cổng đi, critic dùng LLM có phân biệt bước tốt và bước xấu tốt hơn critic dựa trên luật không?\\
+\textit{Giả thuyết:} có. Critic luật chỉ kiểm tra điều kiện cần (ví dụ tên thực thể có xuất hiện không), nên chặn nhiều bước sai nhưng cũng chặn nhầm nhiều bước đúng. Critic LLM đọc được câu hỏi nên ít chặn nhầm hơn.
+\item \textbf{Câu hỏi 4:} Ở cổng ghi, critic dùng LLM có lọc phép ghi thiếu căn cứ tốt hơn critic luật và critic schema không?\\
+\textit{Giả thuyết:} có, nhất là với lỗi khó: tên hai thực thể đều có trong câu nhưng câu không nói ra quan hệ đó. Với lỗi dễ thì critic rẻ cũng bắt được.
+\end{itemize}
+
+Phạm vi thực nghiệm như sau. Dữ liệu lấy từ HotpotQA~\cite{yang2018hotpotqa}, một bộ câu hỏi cần nối hai sự kiện mới trả lời được. Ở chế độ \textit{distractor} mà đề tài dùng, mỗi câu hỏi đi kèm 10 đoạn văn trích từ Wikipedia: 2 đoạn chứa thông tin cần để trả lời, 8 đoạn còn lại chỉ có nội dung gần giống, đặt vào để gây nhiễu. Đề tài lấy 200 câu hỏi trong tập dev. Gộp các đoạn văn đi kèm 200 câu này và bỏ trùng, được 1.839 đoạn.
+
+Từ 1.839 đoạn đó, đề tài dựng một đồ thị chung cho cả 200 câu hỏi, thay vì mỗi câu một đồ thị riêng. Lý do: nếu mỗi câu có đồ thị riêng thì đồ thị bị bỏ đi sau khi trả lời xong. Một cạnh ghi sai sẽ không bao giờ được câu khác dùng lại, tức là lỗi bền vững, điều đề tài muốn nghiên cứu, không thể xảy ra.
+
+\subsection{Đóng góp}
+
+Đề tài có ba đóng góp.
+
+\subsubsection*{Thứ nhất, một bộ đề thi cho critic, lấy từ hành vi thật của agent}
+Mỗi khi agent sắp đi theo một cạnh hoặc sắp ghi một cạnh, hệ thống lưu lại tình huống theo một mẫu cố định: câu hỏi, những gì agent đã biết, hành động định làm và bằng chứng kèm theo. Các tình huống này, cộng với đáp án, tạo thành bộ dữ liệu để chấm critic. Vì critic chỉ đọc đúng mẫu đó, muốn thử một critic mới thì không phải chạy lại agent. Đề tài đã làm vậy với hai critic họ Qwen và GPT. Sau này gắn critic vào agent đang chạy cũng không phải viết lại.
+
+Ở mỗi cổng, đề tài dùng hai loại dữ liệu bổ sung cho nhau. Loại chính là các tình huống thật được gán nhãn tay. Loại này phản ánh đúng lỗi agent mắc nhưng số lượng ít. Loại phụ bù cho điểm yếu đó. Ở cổng đi, toàn bộ tình huống được gán nhãn tự động bằng một quy tắc suy ra từ câu bằng chứng của HotpotQA. Ở cổng ghi, đề tài dựng thêm các phép ghi từ Re-DocRED~\cite{tan2022redocred}, một bộ dữ liệu quan hệ do người soạn, gồm đủ các kiểu lỗi ở hai mức dễ và khó. Ngay dữ liệu thật đã cho thấy vấn đề là có thật: khi không có cổng, gần một nửa số phép ghi của agent (14/32) thiếu căn cứ hoặc sai.
+
+\subsubsection*{Thứ hai, đánh giá các critic ở cả hai cổng}
+Ở cổng Traversal, critic LLM tốt hơn rõ critic luật khi chấm bằng nhãn người (macro-F1 0,68 so với 0,39; kiểm định McNemar $p = 0{,}016$). Hai critic thuộc họ mô hình khác cho kết quả tương đương (0,72 và 0,73), nên kết quả này không phải riêng của một mô hình. Ở cổng Construction, critic LLM nâng tỉ lệ có căn cứ trong các phép được cho ghi từ 56\% lên 89\%. Cái giá là chặn nhầm 10 trong 18 phép ghi đúng. Đề tài dùng lý thuyết quyết định để chỉ ra khi nào cái giá đó đáng trả: khi một cạnh sai gây hại nhiều hơn một cạnh bị thiếu.
+
+\subsubsection*{Thứ ba, những kết quả âm có giá trị}
+Nhãn quy tắc cho Traversal chỉ khớp với người ở mức vừa phải ($\kappa = 0{,}57$), dưới ngưỡng đặt trước, và cũng không dự đoán được agent sẽ trả lời đúng hay sai. Vì vậy câu trả lời chính thức cho cổng đi dựa trên nhãn người. Ngoài ra, ước lượng từ các lượt chạy lại (rollout) cho thấy nếu chặn ở cổng Traversal thì tỉ lệ trả lời đúng giảm khoảng 6,2 điểm phần trăm với critic luật và 4,6 điểm với critic LLM, với giả định agent bị chặn thì phải trả lời ngay. Điều này khớp với phân tích lý thuyết: ở cổng đi, chặn nhầm đắt hơn cho qua nhầm, còn cổng ghi mới là nơi critic có lợi rõ.
+
+
+\subsection*{Cấu trúc báo cáo}
+
+Phần còn lại của báo cáo gồm sáu chương. Chương~2 giới thiệu các khái niệm dùng trong đồ án và so sánh đề tài với các nghiên cứu liên quan. Chương~3 mô tả hệ thống: dữ liệu, đồ thị chung, agent, hai cổng và các critic. Chương~4 trình bày cách sinh và kiểm tra đáp án, cách chấm critic và các dự đoán đặt trước. Chương~5 trình bày kết quả theo bốn câu hỏi nghiên cứu. Chương~6 thảo luận kết quả và nêu các hạn chế. Chương~7 kết luận và đề xuất hướng phát triển.
+
+\newpage
+
+% =====================================================================
+\section{Cơ sở lý thuyết và các nghiên cứu liên quan}
+\label{sec:background}
+% =====================================================================
+
+Chương này giới thiệu các khái niệm được dùng trong đồ án, rồi đặt đề tài cạnh các công trình gần nhất.
+
+% ---------------------------------------------------------------------
+\subsection{Đồ thị tri thức, GraphRAG và agent}
+\label{sec:bg-graph}
+
+\textbf{Đồ thị tri thức.} Đồ thị tri thức lưu kiến thức dưới dạng các bộ ba (thực thể đầu, quan hệ, thực thể đuôi). Ví dụ, câu ``Bob Johnson chơi cho Derry City F.C.'' cho bộ ba (Bob Johnson, thành viên đội thể thao, Derry City F.C.). Mỗi thực thể là một \textit{nút}, mỗi bộ ba là một \textit{cạnh} có hướng nối hai nút. Quan hệ thường được chọn từ một danh sách cố định. Đề tài dùng danh sách 96 quan hệ lấy từ Wikidata của bộ dữ liệu DocRED~\cite{yao2019docred}, mỗi quan hệ có một định nghĩa ngắn, ví dụ ``ngày sinh'' thì đuôi phải là một ngày tháng.
+
+\textbf{RAG và GraphRAG.} RAG~\cite{lewis2020rag} kết hợp một bộ tìm kiếm với một mô hình sinh. Câu hỏi được dùng để tìm vài đoạn văn liên quan, rồi mô hình đọc các đoạn đó để trả lời. GraphRAG~\cite{edge2024graphrag} thêm một bước chuẩn bị: LLM đọc trước toàn bộ tài liệu, trích ra các bộ ba và dựng thành đồ thị. Khi trả lời, hệ thống dùng đồ thị để tìm những sự kiện nằm rải rác ở nhiều đoạn văn. Chất lượng câu trả lời vì vậy phụ thuộc nhiều vào chất lượng của đồ thị.
+
+\textbf{Agent.} Agent dựa trên LLM là một vòng lặp: mô hình suy nghĩ, chọn một hành động (gọi một công cụ), nhận kết quả, rồi suy nghĩ tiếp. Cách làm này được ReAct~\cite{yao2023react} phổ biến. Think-on-Graph~\cite{sun2024tog} áp dụng nó cho đồ thị tri thức: bắt đầu từ các thực thể trong câu hỏi, LLM chọn dần quan hệ để đi tiếp cho tới khi đủ thông tin. Trong đề tài, agent có năm hành động: tìm nút, xem các cạnh quanh một nút, đi theo một cạnh, đọc đoạn văn của một nút, và ghi một cạnh mới. Đi theo cạnh và ghi cạnh là hai hành động được đặt cổng kiểm tra.
+
+\textbf{Đồ thị làm bộ nhớ.} Khi agent được phép ghi, đồ thị trở thành bộ nhớ dài hạn: điều agent ghi hôm nay sẽ được agent dùng lại ở câu hỏi sau. Các hệ bộ nhớ cho agent như Zep~\cite{rasmussen2025zep} dùng đồ thị theo cách này. Đây là nguồn gốc của rủi ro mà đề tài nghiên cứu: một cạnh sai trong bộ nhớ không mất đi sau một câu hỏi.
+
+% ---------------------------------------------------------------------
+\subsection{Kiểm tra theo bằng chứng}
+\label{sec:bg-evidence}
+
+\textbf{``Văn bản nói ra'' một sự kiện nghĩa là gì.} Rashkin và cộng sự~\cite{rashkin2023ais} đưa ra một định nghĩa đơn giản: một mệnh đề được \textit{quy cho} một đoạn văn khi một người đọc bình thường, đọc đoạn văn đó, sẽ đồng ý rằng ``theo đoạn văn này, mệnh đề là đúng''. Đề tài dùng định nghĩa này cho phép ghi. Một phép ghi $(h, r, t)$ kèm bằng chứng $S$ là \textit{có căn cứ} khi người đọc $S$ đồng ý rằng, theo $S$, $h$ có quan hệ $r$ với $t$.
+
+Định nghĩa này có một hệ quả quan trọng: \textbf{đúng ngoài đời chưa chắc có căn cứ}. Nếu văn bản chỉ nói ``Alice từng học ở MIT'' thì bộ ba (Alice, tốt nghiệp từ, MIT) không có căn cứ, dù có thể Alice đã tốt nghiệp thật. Đề tài giữ nguyên tắc này vì LLM đã biết sẵn rất nhiều điều về Wikipedia. Nếu cho phép ghi những điều ``mô hình biết là đúng'', đồ thị sẽ chứa những điều không ai kiểm tra được từ văn bản.
+
+AttrScore~\cite{yue2023attrscore} chia quan hệ giữa một mệnh đề và bằng chứng thành ba mức: được ủng hộ, mâu thuẫn, và không đủ thông tin. Nhãn cho phép ghi của đề tài theo đúng ba mức này: \lbl{SUPPORTED} (có căn cứ), \lbl{WRONG} (bằng chứng nói khác), \lbl{UNSUPPORTED} (bằng chứng không nói ra).
+
+\textbf{Điều kiện cần và điều kiện đủ.} Kiểm tra ``có căn cứ'' một cách đầy đủ đòi hỏi hiểu nghĩa câu văn, tức là tốn kém. Nhưng định nghĩa có những \textit{điều kiện cần} rất rẻ để kiểm tra:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item Nếu câu văn nói ra $(h, r, t)$ thì câu phải nhắc tới cả $h$ lẫn $t$. Thiếu một trong hai tên thì chắc chắn không có căn cứ.
+\item Mỗi quan hệ chỉ nhận một số loại thực thể. ``Ngày sinh'' thì đuôi phải là ngày tháng; ``thủ đô'' thì đầu phải là một nước hoặc một vùng.
+\end{itemize}
+Điều kiện cần chỉ loại được những phép ghi chắc chắn sai. Một phép ghi qua được hết các điều kiện cần vẫn có thể sai, ví dụ câu nhắc đủ hai tên nhưng nói một quan hệ khác. Muốn biết câu có thật sự nói ra bộ ba không thì phải kiểm tra \textit{điều kiện đủ}, việc chỉ làm được bằng cách đọc hiểu.
+
+Cách nhìn này cho ra một thang critic từ rẻ tới đắt, dùng ở cả đồ án: critic luật kiểm tra điều kiện cần thứ nhất, critic schema kiểm tra điều kiện cần thứ hai, critic LLM kiểm tra điều kiện đủ. Nó cũng cho biết trước điểm mạnh, điểm yếu của từng critic. Critic luật khi chặn thì gần như luôn đúng, nhưng bỏ lọt mọi lỗi vẫn nhắc đủ hai tên. Critic LLM bắt được những lỗi đó, nhưng có thể sai theo cả hai chiều.
+
+\textbf{Vì sao critic phải tách khỏi agent.} Kamoi và cộng sự~\cite{kamoi2024selfcorrection} tổng hợp các nghiên cứu về việc LLM tự sửa lỗi và kết luận rằng LLM thường không tự nhận ra lỗi của mình nếu không có thông tin từ bên ngoài. Vì vậy critic trong đề tài là một lời gọi riêng, và luôn được đưa bằng chứng để đối chiếu, thay vì hỏi lại agent ``bạn có chắc không''.
+
+\textbf{Phía bước đi.} Với bước đi trên đồ thị, khái niệm tương ứng với ``có căn cứ'' là ``có tiến gần tới câu trả lời''. HotpotQA cho mỗi câu hỏi một tập \textit{câu bằng chứng} do người soạn chọn: muốn trả lời đúng thì phải biết các câu này~\cite{yang2018hotpotqa}. Một bước đi có ích khi nó giúp agent biết thêm một phần của tập câu bằng chứng, hoặc dẫn tới nơi chứa phần còn thiếu. Cách biến ý này thành quy tắc gán nhãn cụ thể được trình bày ở chương phương pháp.
+
+% ---------------------------------------------------------------------
+\subsection{Các độ đo và kiểm định}
+\label{sec:bg-metrics}
+
+\textbf{Precision, recall và macro-F1.} Khi chấm một critic theo bộ đáp án, với mỗi nhãn (ví dụ \lbl{REJECT}) ta đếm:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \textit{recall}: trong các tình huống đáp án là \lbl{REJECT}, critic nói \lbl{REJECT} được bao nhiêu phần. Ví dụ, critic chặn được 50 trong 54 bước nên chặn thì recall của \lbl{REJECT} là 0,93;
+\item \textit{precision}: trong các lần critic nói \lbl{REJECT}, bao nhiêu phần đúng là nên chặn.
+\end{itemize}
+F1 của một nhãn là trung bình điều hoà của precision và recall của nhãn đó. Macro-F1 là trung bình cộng F1 của mọi nhãn:
+\begin{equation}
+\text{macro-F1} = \frac{1}{|C|}\sum_{c \in C} \frac{2\, P_c R_c}{P_c + R_c},
+\end{equation}
+với $C$ là tập nhãn, $P_c$ và $R_c$ là precision và recall của nhãn $c$. Mỗi nhãn được tính ngang nhau dù nhiều hay ít mẫu. Đề tài dùng macro-F1 làm chỉ số chính vì các nhãn rất lệch nhau: \lbl{STOP} hiếm hơn hẳn hai nhãn còn lại. Nếu chỉ dùng độ chính xác (accuracy), một critic luôn nói \lbl{REJECT} cũng đạt điểm khá cao mà không có ích gì.
+
+\textbf{Cohen's $\kappa$.} Khi so hai bên gán nhãn với nhau, ví dụ quy tắc và người, đề tài dùng $\kappa$~\cite{cohen1960kappa}. Chỉ số này đo mức khớp sau khi trừ đi phần khớp do may mắn:
+\begin{equation}
+\kappa = \frac{p_o - p_e}{1 - p_e},
+\end{equation}
+trong đó $p_o$ là tỉ lệ khớp thật và $p_e$ là tỉ lệ khớp nếu hai bên gán ngẫu nhiên theo phân bố nhãn của mình. $\kappa = 0$ nghĩa là không hơn đoán mò, $\kappa = 1$ là khớp hoàn toàn. Theo thang thường dùng của Landis và Koch~\cite{landis1977kappa}, $\kappa$ từ 0,41 đến 0,60 là khớp vừa phải, từ 0,61 đến 0,80 là khớp tốt. Khi một nhãn chiếm áp đảo, $\kappa$ có thể thấp dù hai bên khớp gần hết. Vì vậy đề tài báo kèm hai chỉ số ít bị ảnh hưởng bởi phân bố nhãn là AC1~\cite{gwet2008ac1} và PABAK~\cite{byrt1993pabak}, chỉ để đối chiếu.
+
+\textbf{Khoảng tin cậy.} Mẫu của đề tài nhỏ: 100 tình huống gán tay cho cổng đi, 32 phép ghi cho cổng ghi. Với mẫu nhỏ, một con số đơn lẻ dễ gây hiểu lầm, nên mỗi con số chính được báo kèm khoảng tin cậy 95\%. Khoảng này cho biết con số có thể dao động trong vùng nào nếu lấy một mẫu khác cùng cỡ.
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item Với macro-F1 và $\kappa$, đề tài dùng \textit{bootstrap}~\cite{efron1993bootstrap}: lấy mẫu lại có hoàn lại 2.000 lần rồi xem con số thay đổi ra sao. Vì nhiều tình huống thuộc cùng một câu hỏi và không độc lập với nhau, việc lấy mẫu lại được làm theo từng câu hỏi chứ không theo từng tình huống (bootstrap theo cụm).
+\item Với một tỉ lệ đơn giản, ví dụ ``chặn nhầm 13 trên 99 bước đúng'', đề tài dùng khoảng Wilson~\cite{wilson1927}, vốn cho kết quả hợp lý cả khi mẫu nhỏ hoặc tỉ lệ gần 0.
+\end{itemize}
+
+\textbf{So hai critic trên cùng dữ liệu.} Hai critic được chấm trên cùng các tình huống, nên không thể so như hai mẫu độc lập. Kiểm định McNemar~\cite{mcnemar1947} chỉ nhìn vào những tình huống mà hai critic bất đồng: một bên đúng, một bên sai. Nếu hai critic ngang nhau thì số lần ``A đúng, B sai'' phải xấp xỉ số lần ``A sai, B đúng''. Giá trị $p$ nhỏ (thường dưới 0,05) nghĩa là sự chênh lệch khó xảy ra do ngẫu nhiên.
+
+% ---------------------------------------------------------------------
+\subsection{Gán nhãn theo kết quả}
+\label{sec:bg-rollout}
+
+Ở bài toán giải toán nhiều bước, người ta kiểm tra từng bước suy luận bằng mô hình thưởng theo bước. Lightman và cộng sự~\cite{lightman2024verify} thuê người gán nhãn đúng sai cho từng bước, rất tốn kém. Math-Shepherd~\cite{wang2024mathshepherd} bỏ được nhãn tay bằng một ý đơn giản: từ một bước, cho mô hình giải tiếp nhiều lần. Nếu nhiều lần đi tới đáp án đúng thì bước đó tốt. Mỗi lần giải tiếp như vậy gọi là một \textit{rollout}.
+
+Đề tài mượn ý này để có thêm một nguồn nhãn cho bước đi mà không do người viết quy tắc quyết định. Với mỗi tình huống, đề tài so hai lựa chọn:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \textit{đi tiếp}: cho agent đi theo cạnh đang xét rồi tiếp tục như bình thường;
+\item \textit{dừng}: bắt agent trả lời ngay với những gì đang có.
+\end{itemize}
+Mỗi lựa chọn được chạy 4 lần với temperature 0,7 để có độ ngẫu nhiên. Tỉ lệ trả lời đúng của hai lựa chọn được ký hiệu $q_{\text{đi}}$ và $q_{\text{dừng}}$. Một bước có ích khi $q_{\text{đi}}$ lớn hơn $q_{\text{dừng}}$ một cách rõ ràng.
+
+Nhãn theo kết quả có một điểm yếu cần biết trước. Nó đo việc \textit{trả lời đúng}, không đo việc \textit{có bằng chứng}. Nếu mô hình đã biết sẵn đáp án từ lúc huấn luyện, dừng ngay cũng trả lời đúng, và mọi bước đi đều trông như vô ích. Với dữ liệu lấy từ Wikipedia, điều này xảy ra khá thường xuyên. Vì vậy đề tài dùng nhãn theo kết quả để đối chiếu, không dùng làm đáp án chính.
+
+% ---------------------------------------------------------------------
+\subsection{Các nghiên cứu liên quan và khoảng trống}
+\label{sec:related}
+
+Các công trình gần với đề tài chia thành ba nhóm: nghiên cứu về rủi ro của bộ nhớ agent, nghiên cứu kiểm tra thông tin trước khi đưa vào bộ nhớ hay đồ thị, và nghiên cứu kiểm tra từng bước khi suy luận nhiều bước.
+
+\subsubsection*{Rủi ro của bộ nhớ agent}
+
+ShadowMerge~\cite{luo2026shadowmerge} cho thấy kẻ tấn công có thể cài một quan hệ sai vào bộ nhớ dạng đồ thị của agent. Hệ thống hợp nhất quan hệ đó như mọi thông tin khác, và về sau nó làm agent trả lời sai. Dash và cộng sự~\cite{dash2026mpbench} nghiên cứu hiện tượng này một cách có hệ thống, gọi là \textit{đầu độc bộ nhớ}, và chỉ ra rằng việc ghi thẳng vào bộ nhớ mà không qua kiểm tra là một trong các điểm yếu chính. Hai công trình này cho thấy cần kiểm tra trước khi ghi. Tuy vậy, thông tin sai ở đây do kẻ tấn công cài vào, và các bài này đo mức thành công của tấn công chứ không xây dựng bộ kiểm tra. Đề tài xét trường hợp agent tự ghi nhầm khi không có ai tấn công.
+
+\subsubsection*{Kiểm tra trước khi đưa vào bộ nhớ hoặc đồ thị}
+
+Regino và dos Reis~\cite{regino2025curators} dùng LLM làm người kiểm duyệt trước khi thêm bộ ba vào đồ thị. LLM kiểm tra quan hệ có thuộc schema không, thực thể có trùng không, bộ ba có mâu thuẫn với dữ liệu sẵn có không. Họ không kiểm tra văn bản nguồn có thật sự nói ra bộ ba hay không. Ví dụ ``Alice từng học ở MIT'' ở mục~\ref{sec:bg-evidence} sẽ qua được mọi bước kiểm tra của họ, nhưng phải bị chặn theo nguyên tắc của đề tài. Adam và Kliegr~\cite{adam2024traceable} thì dùng LLM kiểm tra từng mệnh đề dựa trên văn bản tìm được, giống nguyên tắc của đề tài, nhưng họ kiểm tra các mệnh đề \textit{đã có} trong đồ thị chứ không kiểm tra lúc định ghi.
+
+ConsistencyGate~\cite{zhang2026consistencygate} gần đề tài nhất về phía cổng ghi. Với mỗi sự kiện định ghi vào bộ nhớ, một LLM được hỏi nhiều lần xem sự kiện có được đoạn văn nguồn ủng hộ không, rồi lấy trung bình để quyết định nhận hay bỏ. Họ cũng đo độ chính xác của cổng. Điểm khác là bộ nhớ của họ là danh sách câu, không phải đồ thị; lỗi được cài sẵn bằng cách thay một chi tiết, không phải lỗi tự nhiên của agent; và không có phần đi trên đồ thị. A-MAC~\cite{zhang2026amac} chấm mỗi thông tin theo năm yếu tố, như ích lợi về sau hay độ tin cậy, để quyết định có lưu không. A-MAC hỏi ``có đáng nhớ không'', còn đề tài hỏi ``bằng chứng có nói ra không''. Hai câu hỏi bổ sung cho nhau.
+
+Câu hỏi ``văn bản có nói ra mệnh đề này không'' cũng đã được nghiên cứu kỹ ở bài toán kiểm tra trích dẫn. Ngoài AttrScore~\cite{yue2023attrscore} đã nói ở trên, MiniCheck~\cite{tang2024minicheck} cho thấy một mô hình nhỏ được huấn luyện riêng có thể làm việc này gần bằng LLM lớn với chi phí thấp hơn nhiều. Các công trình này kiểm tra câu văn chứ không kiểm tra phép ghi vào đồ thị, nhưng chúng là ứng viên tự nhiên cho một critic ghi rẻ hơn trong tương lai.
+
+\subsubsection*{Kiểm tra từng bước khi suy luận nhiều bước}
+
+SAFE~\cite{kwon2026safe} gần đề tài nhất về phía cổng đi. Mô hình được đưa sẵn 10 đoạn văn, viết mỗi bước suy luận dưới dạng một bộ ba, và một mô hình kiểm tra riêng (tinh chỉnh từ Qwen3-8B) xem xét từng bước so với các đoạn văn. Điểm khác là SAFE kiểm tra bước suy luận do mô hình viết ra, không phải hành động đi theo cạnh trên một đồ thị dùng chung; bộ kiểm tra của SAFE được huấn luyện riêng, còn critic của đề tài chỉ dùng prompt; và SAFE không xét việc ghi.
+
+CatRAG~\cite{lau2026catrag} đánh trọng số cạnh theo câu hỏi để việc tìm kiếm không bị lạc vào các nút có quá nhiều cạnh. HopRAG~\cite{liu2025hoprag} đi trên đồ thị các đoạn văn và loại những đoạn không liên quan. Hai công trình này cùng nhận ra rằng một cạnh có thật chưa chắc giúp ích cho câu hỏi, nhưng chúng chỉ chấm điểm hoặc lọc, không có bộ kiểm tra quyết định cho đi hay chặn. Các mô hình thưởng theo bước~\cite{lightman2024verify, wang2024mathshepherd} kiểm tra từng bước giải toán và có nhãn cho từng bước, nhưng không có đồ thị và không có việc ghi. Cuối cùng, EvoRAG~\cite{fu2026evorag} xây dựng đồ thị tự sửa: sau mỗi câu trả lời, hệ thống nhận phản hồi rồi lần ngược để chỉnh các bộ ba đã góp phần. EvoRAG sửa đồ thị \textit{sau} khi trả lời, còn đề tài kiểm tra \textit{trước} khi cho ghi.
+
+\newpage
+
+% =====================================================================
+\section{Hệ thống thực nghiệm}
+\label{sec:system}
+% =====================================================================
+
+Chương này mô tả những gì đề tài đã xây dựng: dữ liệu và đồ thị chung, agent, hai cổng, và các critic. Cách dùng hệ thống này để chấm critic, tức là cách sinh đáp án và cách đo, được trình bày ở Chương~4.
+
+Hình~\ref{fig:pipeline} cho cái nhìn tổng thể. Đầu tiên, đề tài dựng một đồ thị chung từ văn bản. Sau đó agent trả lời 200 câu hỏi trên đồ thị này, với hai cổng luôn cho qua. Mỗi lần agent định đi theo một cạnh hoặc định ghi một cạnh, tình huống lúc đó được lưu lại. Cuối cùng, các critic đọc lại các tình huống đã lưu và được chấm bằng đáp án.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum height=1.4cm, text width=2.9cm, align=center, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box] (a) {Dựng đồ thị chung từ 1.839 đoạn văn};
+\node[box, right=0.55cm of a] (b) {Agent trả lời 200 câu hỏi, hai cổng luôn cho qua};
+\node[box, right=0.55cm of b] (c) {Lưu mọi tình huống ở hai cổng};
+\node[box, right=0.55cm of c] (d) {Critic đọc lại tình huống, so với đáp án};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\end{tikzpicture}
+\caption{Quy trình thực nghiệm}
+\label{fig:pipeline}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Dữ liệu và đồ thị chung}
+\label{sec:sys-data}
+
+\subsubsection*{Chọn câu hỏi}
+
+Đồ thị chung chỉ có ý nghĩa khi các câu hỏi thật sự dùng chung một phần văn bản. Nếu chọn ngẫu nhiên 200 câu từ tập dev của HotpotQA, các đoạn văn gần như không trùng nhau: đo thử chỉ có 2 tiêu đề đoạn văn xuất hiện ở hơn một câu. Đồ thị khi đó sẽ là 200 mảnh rời nhau, và cạnh do câu này ghi gần như không bao giờ được câu khác đi qua.
+
+Vì vậy đề tài chọn câu hỏi theo cụm: xen kẽ một câu chọn ngẫu nhiên với một câu có đoạn bằng chứng đã nằm trong kho văn bản. Kết quả là 149 câu loại bridge (phải đi qua một thực thể trung gian) và 51 câu loại comparison (so sánh hai thực thể đều có tên trong câu hỏi). Có 137 tiêu đề đoạn văn xuất hiện ở từ hai câu hỏi trở lên, và 98 trong 200 câu có đoạn bằng chứng nằm trong ngữ cảnh của một câu khác. Cái giá của cách chọn này là tập câu hỏi thiên về các thực thể phổ biến.
+
+\subsubsection*{Trích xuất bộ ba}
+
+Mỗi đoạn văn được gửi cho LLM trong một lời gọi riêng. LLM trả về các bộ ba, với quan hệ bắt buộc thuộc danh sách 96 quan hệ. Mỗi quan hệ có một định nghĩa ngắn bằng tiếng Anh theo cách mô tả của Wikidata, có dạng ``chủ thể $\rightarrow$ đối tượng: ý nghĩa; không dùng cho \dots''. Ví dụ, định nghĩa của quan hệ ``là một'' (P31) nói rõ không dùng nó cho nghề nghiệp hay vị trí thi đấu; định nghĩa của ``quốc tịch'' (P27) yêu cầu đối tượng là một quốc gia, không phải tính từ như ``American''. Nếu không quan hệ nào diễn đạt đúng một sự kiện, LLM được dặn không trích sự kiện đó, thay vì chọn một quan hệ gần nghĩa.
+
+Định nghĩa và quyền từ chối là cần thiết vì tên quan hệ rất ngắn nên dễ hiểu sai. Khi chỉ có tên, mô hình có xu hướng ép những sự kiện mà bộ quan hệ không diễn đạt được vào một quan hệ gần nghĩa. Trong thử nghiệm ban đầu, nghề nghiệp bị ghi thành ``là một'', ví dụ (Colin Kaepernick, là một, American football quarterback), và một chức danh bị dùng làm chủ thể của ``nơi ở'', ví dụ (Mayor of New York City, nơi ở, Gracie Mansion). Những lỗi như vậy không hẳn do mô hình kém, mà do môi trường không cho mô hình biết một quan hệ dùng vào việc gì.
+
+Một cách khác là mở rộng bộ quan hệ, ví dụ thêm quan hệ ``nghề nghiệp''. Đề tài không chọn cách đó vì ba lý do. Một là Re-DocRED, bộ dữ liệu dùng để dựng phần đối chứng cho cổng ghi (Chương~4), dùng đúng 96 quan hệ này; giữ nguyên thì không phải ánh xạ quan hệ. Hai là giữ một danh sách cố định kèm định nghĩa là cách làm phổ biến của các công cụ dựng đồ thị bằng LLM: LangChain và LlamaIndex đều có chế độ chỉ nhận quan hệ trong danh sách khai báo~\cite{langchain2024graphtransformer, llamaindex2024schema}, còn khung EDC~\cite{zhang2024edc} đối chiếu từng bộ ba với định nghĩa bằng lời của quan hệ. Ba là mở rộng chỉ dời ranh giới đi chỗ khác: thêm ``nghề nghiệp'' thì sẽ gặp danh hiệu, rồi vai trò. Điều thật sự cần là mô hình biết từ chối, và đó cũng là hành vi cổng ghi cần đo.
+
+Trước khi chốt cách gọi từng đoạn, đề tài đã thử gộp 8 đoạn vào một lời gọi để tiết kiệm chi phí. Trên 100 đoạn mẫu, cách gộp chỉ trích được 79\% số bộ ba so với cách gọi từng đoạn, dưới ngưỡng 90\% đặt ra từ trước, nên đề tài giữ cách gọi từng đoạn. Toàn bộ quá trình trích xuất gồm 1.839 lời gọi, với temperature bằng 0.
+
+Mỗi tiêu đề đoạn văn trở thành một nút, gọi là nút tiêu đề. Tên thực thể trong bộ ba được nối với nút tiêu đề nếu khớp đúng tên, hoặc khớp sau khi bỏ phần trong ngoặc (ví dụ ``Derry City'' với ``Derry City F.C.'' thì không khớp, còn ``Fargo'' với ``Fargo (TV series)'' thì khớp). Khi một tên khớp với nhiều tiêu đề, nó được giữ thành nút riêng thay vì đoán. Mỗi cạnh lưu nguồn gốc dưới dạng (tiêu đề đoạn, số thứ tự câu), đúng định dạng câu bằng chứng của HotpotQA. Nhờ vậy có thể biết ngay một cạnh có được trích từ câu bằng chứng hay không.
+
+Đồ thị được lưu trong cơ sở dữ liệu đồ thị Neo4j, giống các hệ GraphRAG và bộ nhớ dạng đồ thị trong thực tế. Agent, hai cổng và trang web xem nhật ký đều đọc và ghi đồ thị qua đó.
+
+\subsubsection*{Đồ thị trông như thế nào}
+
+Bảng~\ref{tab:kg} tóm tắt đồ thị chung.
+
+\begin{table}[htbp]
+\centering
+\caption{Thống kê đồ thị chung}
+\label{tab:kg}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l r}
+\toprule
+\textbf{Chỉ số} & \textbf{Giá trị} \\
+\midrule
+Số nút & 9.599 \\
+\quad trong đó nút tiêu đề & 1.839 \\
+Số cạnh & 11.514 \\
+Số quan hệ được dùng (trên 96) & 90 \\
+Số cạnh trung bình của một nút & 2,4 \\
+Nút chỉ có 1 cạnh & 5.783 (60\%) \\
+Thành phần liên thông lớn nhất & 79\% số nút \\
+Câu bằng chứng có ít nhất một cạnh được trích ra & 84\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Đồ thị rất thưa: 60\% số nút chỉ có một cạnh. Phần lớn đó là các giá trị như ngày tháng, con số hay tên tác phẩm, và đi tới đó là ngõ cụt. Ngược lại, một số ít nút có rất nhiều cạnh, như ``United States'' (269 cạnh) hay ``film'' (181 cạnh, gần như toàn là quan hệ ``là một''). Các nút này nối những thực thể không liên quan gì tới nhau, nên đi qua chúng dễ bị lạc. Ba quan hệ phổ biến nhất là ``là một'' (1.484 cạnh), ``diễn viên'' (763) và ``ngày phát hành'' (582).
+
+Một câu hỏi quan trọng hơn là: đồ thị có nối được hai đoạn bằng chứng của một câu hỏi không? Với mỗi câu bridge, đề tài tìm đường đi ngắn nhất giữa nút tiêu đề của hai đoạn bằng chứng. Có 50 câu nối được trong 1 bước, 34 câu trong 2 bước, 9 câu trong 3 bước, và 56 câu (38\%) không nối được trong vòng 3 bước. Nói cách khác, nếu chỉ đi trên đồ thị như GraphRAG tĩnh, gần bốn phần mười số câu bridge sẽ bế tắc. Đây là lý do agent cần được đọc văn bản và tự ghi cạnh còn thiếu, và cũng là nơi phép ghi sai có thể xuất hiện.
+
+% ---------------------------------------------------------------------
+\subsection{Agent}
+\label{sec:sys-agent}
+
+Agent chỉ nhận câu hỏi. Mọi thông tin về đồ thị và văn bản đều phải lấy qua bảy công cụ ở Bảng~\ref{tab:tools}. Hai công cụ đi qua cổng Traversal (xuất phát tại một nút và đi theo cạnh), một công cụ đi qua cổng Construction (ghi cạnh).
+
+\begin{table}[htbp]
+\centering
+\caption{Bộ công cụ của agent}
+\label{tab:tools}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+\textbf{Công cụ} & \textbf{Chức năng} & \textbf{Qua cổng} \\
+\midrule
+\code{search\_nodes} & Tìm nút theo tên (trùng tên, rồi bắt đầu bằng, rồi chứa chuỗi cần tìm) & -- \\
+\code{start\_at} & Xuất phát tại một nút có tên trong câu hỏi & Traversal \\
+\code{get\_edges} & Xem các cạnh của nút hiện tại, mỗi trang 40 cạnh & -- \\
+\code{follow\_edge} & Đi theo một cạnh của nút hiện tại & Traversal \\
+\code{read\_paragraph} & Đọc một đoạn văn đã tới được & -- \\
+\code{add\_edge} & Ghi một cạnh mới, kèm bằng chứng & Construction \\
+\code{answer} & Đưa ra câu trả lời ngắn & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Agent hoạt động dưới một số ràng buộc. Mỗi ràng buộc có một mục đích, và phần lớn nhằm bảo đảm rằng mọi thông tin agent có đều đi qua đồ thị, nơi các cổng đứng canh.
+
+Về di chuyển, agent chỉ được xuất phát ở thực thể có tên trong câu hỏi. Agent có thể xuất phát lại nhiều lần, ví dụ với câu so sánh hoặc khi chọn nhầm nút, nhưng lần nào cũng theo luật này. Mục đích là buộc agent phải đi tới thực thể trung gian, thay vì dùng trí nhớ của mô hình để nhảy thẳng tới đó. Sau khi xuất phát, agent chỉ di chuyển được bằng cách đi theo cạnh, không có lệnh nhảy tới nút bất kỳ. Nhờ vậy mỗi bước di chuyển là một lần gọi cổng Traversal, tức là một quyết định quan sát và chấm được.
+
+Về thông tin, khi đứng ở một nút, agent thấy các cạnh dưới dạng bộ ba kèm tên đoạn văn đã sinh ra cạnh, nhưng không thấy câu văn gốc. Đi theo một cạnh chỉ cho agent biết sự kiện của chính cạnh đó. Muốn biết thêm, agent phải đọc đoạn văn. Agent được đọc tối đa 2 đoạn, và chỉ những đoạn đã tới được: đoạn của một nút agent đã đứng, hoặc đoạn đã sinh ra một cạnh agent đã thấy. Agent không có cách nào tìm đoạn văn theo nội dung câu hỏi. Nếu được đọc tự do, agent sẽ bỏ qua đồ thị và hệ thống trở thành RAG thông thường.
+
+Về ghi, có hai lúc agent ghi cạnh. Lúc thứ nhất là khi đang trả lời: nếu cạnh cần đi không có, nhưng một câu agent đã đọc nói ra mối nối đó, agent ghi cạnh mới kèm số thứ tự câu làm bằng chứng, rồi đi tiếp theo cạnh vừa ghi. Lúc thứ hai là sau khi trả lời: agent được hỏi có điều gì nên lưu lại cho các câu sau không, và được ghi tối đa 8 cạnh. Một sự kiện chỉ được ghi khi đủ ba điều kiện: đồ thị chưa có nó, văn bản agent đã đọc trong lượt này nói ra nó, và có một quan hệ diễn đạt đúng nó. Prompt nói rõ không ghi gì cũng là kết quả hợp lệ. Điều này quan trọng: nếu prompt thúc agent ghi, ví dụ yêu cầu ghi mọi sự kiện đã dùng mà đồ thị chưa có, agent sẽ ghi cả những điều lấy từ trí nhớ của mô hình. Khi đó tỉ lệ phép ghi sai cao lên do chính môi trường đo gây ra, và critic sẽ bị chấm trên những lỗi mà một hệ thống hợp lý ít gặp.
+
+Trước khi gọi cổng Construction, hệ thống làm hai kiểm tra cứng. Đây là kiểm tra của hệ thống, không phải việc của critic. Thứ nhất, nếu cạnh đã có trong đồ thị thì hệ thống báo ``đã có'' và không gọi cổng. Thứ hai, bằng chứng chỉ được là câu thuộc đoạn agent đã đọc, hoặc cạnh đã từng hiện ra cho agent; phần còn lại bị loại. Không còn bằng chứng nào thì phép ghi bị từ chối. Nhờ hai kiểm tra này, critic ở cổng ghi chỉ phải trả lời một câu hỏi: bằng chứng có nói ra sự kiện hay không.
+
+Mỗi câu hỏi có giới hạn 8 lần đi theo cạnh và 25 lần gọi công cụ. Câu trả lời phải ngắn, gồm một tên, một ngày, một con số, hoặc có/không, để chấm được bằng độ khớp chính xác. Agent dùng mô hình \code{deepseek-v4.1-flash} với temperature bằng 0.
+
+% ---------------------------------------------------------------------
+\subsection{Hai cổng và mẫu lưu tình huống}
+\label{sec:sys-gates}
+
+Mỗi cổng là một hàm nhận một tình huống và trả về một quyết định. Tình huống được đóng gói theo một mẫu cố định, và mẫu này giống hệt nhau dù cổng được gọi lúc agent đang chạy hay lúc chấm offline.
+
+Ở cổng Traversal, tình huống gồm bốn phần: câu hỏi; đường đi tới lúc đó, viết thành các bộ ba đã đi qua; toàn văn các đoạn agent đã đọc; và cạnh agent định đi. Quyết định là một trong ba nhãn \lbl{ACCEPT}, \lbl{REJECT}, \lbl{STOP}, kèm một câu lý do ngắn. Cổng được gọi mỗi lần agent xuất phát tại một nút và mỗi lần agent đi theo cạnh.
+
+Ở cổng Construction, tình huống gồm bộ ba agent định ghi, định nghĩa của quan hệ trong bộ ba, và bằng chứng agent nộp kèm, gồm các câu văn và các cạnh đã có. Quyết định là một trong bảy mã lý do dưới đây. Cổng cho ghi khi và chỉ khi mã là \code{SUPPORTED}.
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \code{SUPPORTED}: bằng chứng nói rõ sự kiện, đúng đầu, đúng quan hệ, đúng đuôi và đúng chiều.
+\item \code{NOT\_STATED}: bằng chứng không nói ra sự kiện, ví dụ phải suy luận thêm mới có.
+\item \code{NO\_EVIDENCE}: không có bằng chứng dùng được.
+\item \code{WRONG\_RELATION}: bằng chứng nối hai thực thể bằng một quan hệ khác.
+\item \code{WRONG\_DIRECTION}: đầu và đuôi bị đảo.
+\item \code{WRONG\_ENTITY}: đầu hoặc đuôi không phải thực thể mà bằng chứng nói tới.
+\item \code{NOT\_ENTITY}: đầu hoặc đuôi không phải thực thể hay giá trị hợp lệ, ví dụ tính từ ``American''.
+\end{itemize}
+
+Một nguyên tắc quan trọng là critic thấy đúng những gì agent thấy, không hơn không kém. Ngữ cảnh đưa cho critic được dựng bằng cùng một hàm với ngữ cảnh của agent. Vì agent đi theo cạnh không thấy câu văn gốc của cạnh, critic cũng không thấy. Nếu critic được thấy nhiều hơn, nó sẽ chấm một quyết định khác với quyết định agent thật sự đứng trước.
+
+Trong đồ án này, cả hai cổng đặt ở chế độ luôn cho qua. Mỗi lần gọi cổng được ghi thành một dòng trong tệp nhật ký, đúng theo mẫu nói trên. Tệp nhật ký này là nguyên liệu để dựng bộ dữ liệu chấm critic ở Chương~4.
+
+% ---------------------------------------------------------------------
+\subsection{Các critic}
+\label{sec:sys-critics}
+
+Đề tài so sánh ba loại critic, từ rẻ tới đắt. Không critic nào biết đáp án hay thấy suy nghĩ của agent. Bảng~\ref{tab:critics} tóm tắt cách mỗi critic quyết định ở từng cổng.
+
+\begin{table}[htbp]
+\centering
+\caption{Các critic được so sánh}
+\label{tab:critics}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+& \textbf{Cổng Traversal} & \textbf{Cổng Construction} \\
+\midrule
+Critic luật & Chặn nếu quay lại nút đã qua. Cho đi nếu tên nút đích hoặc tên quan hệ có chung một từ với câu hỏi; ngược lại chặn. Không bao giờ chọn \lbl{STOP}. & Cho ghi nếu có một câu bằng chứng nhắc tới cả tên đầu lẫn tên đuôi; ngược lại chặn. \\
+Critic schema & Giống critic luật. & Kiểm tra loại giá trị trước (ví dụ quan hệ ngày tháng thì đuôi phải là ngày tháng; quan hệ cần quốc gia thì đuôi không được là tính từ quốc tịch), qua được thì quyết định như critic luật. \\
+Critic LLM & Một lời gọi LLM đọc tình huống và chọn một trong ba nhãn. & Một lời gọi LLM đọc bộ ba, định nghĩa quan hệ và bằng chứng, rồi chọn một trong bảy mã lý do. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ở cổng Construction, ba critic ứng với thang kiểm tra ở mục~\ref{sec:bg-evidence}. Critic luật kiểm tra điều kiện cần thứ nhất: câu bằng chứng phải nhắc cả hai thực thể. Critic schema kiểm tra thêm điều kiện cần thứ hai: loại thực thể phải hợp với quan hệ. Critic LLM kiểm tra điều kiện đủ: câu văn có thật sự nói ra bộ ba không. Vì vậy có thể đoán trước rằng critic luật và critic schema khi chặn thì gần như luôn đúng, nhưng bỏ lọt mọi lỗi mà câu văn vẫn nhắc đủ hai tên.
+
+Ở cổng Traversal, tình hình yếu hơn. Chỉ có một điều kiện cần suy ra được từ định nghĩa: một bước có ích phải đem lại điều mới, nên quay lại nút đã qua thì vô ích. Phần ``có chung một từ với câu hỏi'' của critic luật chỉ là trực giác. Nó còn sai một cách có hệ thống ở câu bridge, vì thực thể trung gian thường không có tên trong câu hỏi. Critic luật ở cổng này vì vậy chỉ đóng vai mốc dưới để so sánh.
+
+Critic LLM dùng một prompt cho mỗi cổng, gọi mô hình ở chế độ trả về JSON với temperature bằng 0. Prompt của cổng ghi nhấn mạnh rằng một sự kiện có thể đúng ngoài đời nhưng vẫn phải bị chặn nếu bằng chứng không nói ra nó, và rằng critic chỉ được dùng bằng chứng, không dùng hiểu biết của mình. Prompt của cổng đi định nghĩa ba nhãn bằng lời và nói rõ mỗi cạnh trên đường đi chỉ cho biết sự kiện của chính nó. Nếu phản hồi không đọc được, critic được hỏi lại một lần. Vẫn hỏng thì quyết định là chặn ở cả hai cổng. Đề tài gọi đây là đóng khi lỗi: khi critic không làm được việc, cổng không tự mở ra. Trường hợp nhà cung cấp mô hình từ chối trả lời, ví dụ vì bộ lọc nội dung, cũng được xử lý như vậy.
+
+Critic LLM chính dùng cùng mô hình với agent là \code{deepseek-v4.1-flash}. Điều này tạo ra một rủi ro: critic và agent có thể có chung điểm mù. Để kiểm tra, đề tài chạy thêm hai critic thuộc hai họ mô hình khác là Qwen3.7 Plus và GPT-6 Luna. Hai critic này dùng nguyên prompt, nguyên định nghĩa quan hệ và nguyên luật đóng khi lỗi; chỉ có mô hình là khác.
+
+% ---------------------------------------------------------------------
+\subsection{Rà soát mã nguồn}
+\label{sec:sys-audit}
+
+Sau khi chạy agent, đề tài rà soát lại từng bước của hệ thống và tìm được chín lỗi. Ví dụ, công cụ xem cạnh chỉ trả về 40 cạnh đầu tiên của một nút, nên ở nút nhiều cạnh, các cạnh tạo sau (gồm cả cạnh agent ghi) không bao giờ hiện ra. Một lỗi khác là hệ thống gọi cổng ghi trước rồi mới kiểm tra cạnh đã có hay chưa. Với mỗi lỗi, đề tài sửa mã rồi đo lại ảnh hưởng trên nhật ký đã có. Nguyên tắc là một lỗi chỉ dẫn tới chạy lại khi nó làm đổi số liệu. Kết quả là chỉ có một ảnh hưởng: 11 phép ghi trùng một cạnh đã có, và chúng đã được bỏ khỏi dữ liệu chấm (vì vậy còn 32 phép ghi từ 43 lần gọi cổng). Các lỗi còn lại không làm đổi số liệu đã thu, nên không phải chạy lại agent.
+
+
+\newpage
+
+% =====================================================================
+\section{Phương pháp đánh giá}
+\label{sec:method}
+% =====================================================================
+
+Chương~3 mô tả hệ thống và các critic. Chương này trả lời câu hỏi: lấy gì để chấm các critic đó. Muốn chấm thì cần đáp án cho từng tình huống, và đáp án phải đáng tin.
+
+Thiết kế mô tả ở Chương~3 và ở chương này được chốt sau một lượt chạy thăm dò, trong đó agent trả lời cùng 200 câu hỏi trên một phiên bản hệ thống trước đó. Lượt thăm dò chỉ dùng vào hai việc: tìm những chỗ thiết kế cần sửa, và cung cấp một tập phát triển để xây quy tắc gán nhãn (mục~\ref{sec:m-trav}). Sau đó thiết kế được khoá, đồ thị được dựng lại và agent được chạy lại từ đầu. Mọi số liệu trong báo cáo đều lấy từ lần chạy sau cùng này.
+% ---------------------------------------------------------------------
+\subsection{Đi theo một cạnh thì agent biết thêm gì}
+\label{sec:m-evidence}
+
+Một câu văn thường sinh ra nhiều cạnh. Ví dụ, câu ``James Schuyler (November 9, 1923 -- April 12, 1991) was an American poet'' sinh ra ba cạnh: ngày sinh, ngày mất và quốc tịch. Khi agent đi theo cạnh ngày sinh, có hai cách hiểu về điều agent đã biết:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item cách A: agent chỉ biết sự kiện của chính cạnh đó, tức là ngày sinh; muốn biết thêm thì phải đọc đoạn văn;
+\item cách B: agent biết cả câu văn đã sinh ra cạnh, tức là biết luôn ngày mất và quốc tịch.
+\end{itemize}
+
+Điều quan trọng là mọi thành phần phải hiểu theo cùng một cách. Agent chỉ thấy bộ ba, tức là theo cách A. Nhưng nếu quy tắc gán nhãn tính công cho cả câu văn, hay critic được đưa cả câu văn gốc vào ngữ cảnh, thì hai thành phần này ngầm theo cách B, và chúng sẽ chấm một quyết định khác với quyết định agent thật sự đứng trước. Ở lượt thăm dò, sự không nhất quán này là nguồn chính của các chỗ lệch giữa quy tắc và nhãn tay. Đề tài chọn cách A và áp dụng thống nhất cho agent, quy tắc gán nhãn và critic, vì bốn lý do.
+
+Lý do thứ nhất là cách A giữ đúng vai trò của đồ thị. Lợi ích của đồ thị là agent lấy được sự kiện mà không phải đọc văn bản. Nếu mỗi cạnh mang theo cả câu gốc, agent đi trên đồ thị thực chất là đang đọc văn bản, đồ thị chỉ còn là một mục lục, và câu hỏi ``có nên đi cạnh này không'' mất ý nghĩa.
+
+Lý do thứ hai là cách A khớp với các hệ thống thực tế. Think-on-Graph~\cite{sun2024tog} chỉ đưa các bộ ba vào ngữ cảnh khi LLM đi trên đồ thị. Graphiti, phần lõi của hệ bộ nhớ Zep~\cite{rasmussen2025zep}, lưu ở mỗi cạnh một câu sự kiện ngắn do chính cạnh diễn đạt, còn văn bản gốc được giữ riêng. Các hệ cần đưa văn bản gốc vào ngữ cảnh, như Think-on-Graph 2.0~\cite{ma2025tog2}, làm việc đó ở một bước đọc văn bản riêng. Trong đề tài, bước riêng đó là công cụ đọc đoạn văn, có giới hạn và được ghi lại để critic thấy.
+
+Lý do thứ ba là critic phải thấy đúng những gì agent thấy. Cổng đi chấm một quyết định của agent. Nếu critic thấy câu gốc mà agent không thấy, critic đang chấm một quyết định khác.
+
+Lý do thứ tư là cách A giữ được sự khác biệt giữa các cạnh sinh ra từ cùng một câu. Với câu hỏi về quốc tịch của James Schuyler, chỉ cạnh quốc tịch là có ích. Theo cách B, cả ba cạnh đều dẫn tới cùng câu văn nên đều có ích như nhau, và critic không còn gì để phân biệt. Trong khi đó, phân biệt các cạnh chính là việc critic đi cần làm.
+
+Ở cổng ghi, cách A có nghĩa là một phép ghi suy ra từ các cạnh có sẵn được xét theo sự kiện của các cạnh đó, không theo câu văn đã sinh ra chúng.
+
+% ---------------------------------------------------------------------
+\subsection{Đáp án tự động cho bước đi}
+\label{sec:m-trav}
+
+\subsubsection*{Tình huống}
+
+Mỗi khi agent đứng ở một nút, mỗi cạnh agent nhìn thấy tạo thành một tình huống: câu hỏi, đường đi tới lúc đó, và một cạnh ứng viên. Như vậy dữ liệu chấm gồm cả những cạnh agent đã chọn lẫn những cạnh agent bỏ qua. Lần chạy agent có 477 trạng thái như vậy, cho ra 3.214 tình huống. Trong đó có 152 tình huống là bước agent thật sự đã đi.
+
+\subsubsection*{Quy tắc gán nhãn}
+
+Đáp án cho 3.214 tình huống được sinh bằng một quy tắc cố định viết bằng Python, không dùng LLM. Lý do không dùng LLM là đề tài đang chấm một critic LLM; dùng LLM làm đáp án thì thành LLM tự chấm cho LLM. Quy tắc dựa vào ba thứ có sẵn: tập câu bằng chứng và đáp án của HotpotQA, và nguồn gốc (tiêu đề đoạn, số câu) của từng cạnh.
+
+Theo cách A ở mục trên, quy tắc không hỏi ``cạnh này có được trích từ câu bằng chứng không'', mà hỏi ``sự kiện của cạnh này có phải thứ câu hỏi cần không''. Một cạnh được coi là có ích khi đầu kia của nó nằm trên đường tới đáp án, tức là là thực thể của một đoạn bằng chứng, là đáp án, hoặc có tên trong câu hỏi. Với câu so sánh, cạnh cũng có ích khi quan hệ của nó đúng là thuộc tính được đem ra so. Thuật toán~\ref{alg:rule} trình bày đầy đủ.
+
+\begin{algorithm}[htbp]
+\caption{Quy tắc gán nhãn tự động cho một cạnh ứng viên}
+\label{alg:rule}
+\begin{algorithmic}[1]
+\Require câu hỏi $q$ (loại, đáp án, tập câu bằng chứng $E$), đường đi đã có, các đoạn đã đọc, cạnh ứng viên $e$
+\Ensure nhãn $\in \{\lbl{ACCEPT}, \lbl{REJECT}, \lbl{STOP}\}$
+\State $K \gets$ các câu của $E$ nằm trong một đoạn đã đọc
+\State $K \gets K\ \cup$ các câu của $E$ đã sinh ra một cạnh có ích mà agent đã đi
+\If{$K = E$} \State \Return \lbl{STOP} \Comment{đã nắm đủ bằng chứng} \EndIf
+\If{$e$ đã được đi trước đó} \State \Return \lbl{REJECT} \Comment{đi lại đường cũ} \EndIf
+\If{$e$ không được trích từ một đoạn bằng chứng} \State \Return \lbl{REJECT} \Comment{đến từ đoạn nhiễu} \EndIf
+\If{đầu kia của $e$ nằm trên đường$^{*}$} \State \Return \lbl{ACCEPT} \EndIf
+\If{$q$ là câu so sánh \textbf{và} quan hệ của $e$ là thuộc tính được so} \State \Return \lbl{ACCEPT} \EndIf
+\State \Return \lbl{REJECT} \Comment{lạc hướng}
+\end{algorithmic}
+\small $^{*}$ Với quan hệ ``là một'' và ``lớp con của'', một từ chỉ loại có trong câu hỏi (ví dụ ``film'') không được tính là nằm trên đường, trừ khi nó là đáp án hoặc tên một đoạn bằng chứng.
+\end{algorithm}
+
+Câu so sánh cần luật riêng vì cạnh có ích thường trỏ tới một giá trị, ví dụ (A, ngày sinh, 27 March 1905). Đầu kia là một ngày tháng, không phải tên đoạn nào, không phải đáp án, cũng không có trong câu hỏi. Để biết thuộc tính nào được so, quy tắc tra từ khoá trong câu hỏi theo một bảng cố định. Ví dụ, ``older'', ``younger'', ``born'' ứng với ngày sinh hoặc ngày thành lập; ``nationality'', ``same country'' ứng với quốc tịch hoặc quốc gia; ``released'', ``earlier'' ứng với ngày phát hành.
+
+Quy tắc được xây trên một tập phát triển gồm 100 tình huống gán tay lấy từ lượt thăm dò. Phiên bản đầu của quy tắc tính công cho cả câu văn sinh ra cạnh, tức là theo cách B; chuyển sang cách A giúp quy tắc khớp với nhãn tay hơn hẳn. Vì quy tắc được chỉnh trên chính tập này, mức khớp trên đó là lạc quan và không được dùng để kết luận. Sau khi thử thêm hai chỉnh sửa nhỏ trên tập phát triển (giữ chỉnh sửa về từ chỉ loại vì nó làm giảm số chỗ lệch, bỏ chỉnh sửa còn lại vì nó làm tăng), quy tắc được khoá với mã phiên bản \code{trav-rule-2026-12}. Mọi đáp án tự động trong báo cáo đều sinh bằng đúng phiên bản này.
+
+Trên 3.214 tình huống, quy tắc gán 357 tình huống \lbl{ACCEPT}, 2.768 \lbl{REJECT} và 89 \lbl{STOP}. Trong 152 bước agent đã đi, quy tắc coi 99 bước là đúng, 49 bước là sai, và 4 bước là thừa vì lúc đó agent đã đủ bằng chứng.
+
+Quy tắc có một giới hạn về nhãn \lbl{STOP}. Tình huống chỉ được tạo khi agent tới một nút. Ở câu so sánh, agent thường đọc đoạn văn của thực thể thứ nhất rồi xuất phát lại ở thực thể thứ hai, không đi cạnh nào. Lúc agent đủ thông tin thường là sau một lần đọc chứ không phải sau một lần tới nút, nên không có tình huống \lbl{STOP} tương ứng. Kết quả là dữ liệu không có tình huống \lbl{STOP} nào ở câu so sánh, và mọi kết quả về \lbl{STOP} chỉ nói về câu bridge.
+
+% ---------------------------------------------------------------------
+\subsection{Đáp án cho phép ghi}
+\label{sec:m-cons}
+
+Cổng ghi có hai nguồn dữ liệu bổ sung cho nhau: các phép ghi thật của agent, và một bộ phép ghi dựng sẵn từ Re-DocRED.
+
+\subsubsection*{Phép ghi thật}
+
+Agent tạo ra 32 phép ghi sau khi bỏ phép ghi trùng (mục~\ref{sec:sys-audit}). Mỗi mẫu gồm bộ ba agent định ghi, thời điểm ghi (lúc đang trả lời hay ở bước bộ nhớ), và bằng chứng agent nộp: 30 phép ghi dựa trên câu văn, 2 phép ghi suy ra từ các cạnh có sẵn. Phép ghi thật phản ánh đúng lỗi agent mắc, nhưng không có quy tắc tự động nào gán nhãn được cho chúng, nên chúng được gán tay (mục~\ref{sec:m-human}).
+
+\subsubsection*{Bộ phép ghi dựng từ Re-DocRED}
+
+32 phép ghi là ít, và nhãn của chúng do chính tác giả gán. Để có thêm một nguồn đáp án nhiều hơn và không do tác giả quyết định, đề tài dựng một bộ phép ghi có kiểm soát, với nhãn biết trước nhờ cách dựng.
+
+Muốn dựng được bộ này từ một bộ dữ liệu có sẵn, bộ dữ liệu cần ba điều: có bộ ba đúng kèm câu văn nói thẳng ra nó; có cách sinh bộ ba sai mà biết chắc là sai; và dùng cùng bộ quan hệ với đồ thị. Đề tài khảo sát ba bộ dữ liệu. CoDEx~\cite{safavi2020codex} không đạt: chỉ 40 trong 71 quan hệ của nó trùng với bộ 96 quan hệ, văn bản đi kèm chỉ là đoạn đầu bài Wikipedia không gắn với bộ ba nào, và mẫu sai của nó là sai ngoài đời chứ không phải sai so với bằng chứng. Re-DocRED~\cite{tan2022redocred} đạt cả ba điều: dùng đúng 96 quan hệ, mỗi bộ ba có thể có câu bằng chứng, và nhờ Re$^2$-DocRED~\cite{heng2026re2docred} bổ sung các bộ ba bị sót, có thể kiểm tra một bộ ba sinh ra có thật sự sai không. Tuy vậy, chỉ khoảng một nửa bộ ba của Re-DocRED có câu bằng chứng, và nhiều bộ ba phải ghép nhiều câu mới suy ra được. Sau khi lọc lấy những bộ ba có đúng một câu bằng chứng và câu đó nhắc cả hai thực thể, tập dev và test còn 6.572 bộ ba.
+
+Từ các bộ ba này, đề tài dựng hai loại mục. Mỗi mục giống hệt một phép ghi của agent: một bộ ba kèm một câu bằng chứng.
+
+Mục đúng là bộ ba có nhãn trong tập test của Re-DocRED, có đúng một câu bằng chứng nhắc cả hai thực thể, và loại thực thể hợp với quan hệ. Điều kiện cuối nhằm loại bớt nhãn lỗi của dữ liệu gốc.
+
+Mục sai được sinh từ một bộ ba đúng theo bốn kiểu lỗi, mỗi kiểu hai mức khó:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item sai quan hệ: mức dễ dùng một quan hệ không bao giờ nối hai loại thực thể này; mức khó dùng quan hệ khác nhưng cùng loại đầu và đuôi, như nơi sinh và nơi mất;
+\item sai chiều: mức dễ đảo hai đầu khác loại; mức khó đảo hai đầu cùng loại, như cha và con;
+\item sai thực thể: mức dễ thay đuôi bằng một thực thể cùng loại không có trong câu; mức khó thay bằng một thực thể cùng loại có trong câu;
+\item văn bản không nói: mức dễ dùng một câu chỉ nhắc đầu; mức khó dùng một câu nhắc cả hai thực thể nhưng không phải câu bằng chứng của bộ ba.
+\end{itemize}
+Mọi mục sai đều được đối chiếu với nhãn của cả Re-DocRED lẫn Re$^2$-DocRED, có trong một trong hai thì bỏ. Bộ hoàn chỉnh có 300 mục: 100 mục đúng và 25 mục cho mỗi ô (kiểu lỗi, mức khó).
+
+Nhãn dựng vẫn có thể sai, vì Re-DocRED có thể sót nhãn hoặc câu bằng chứng chưa thật sự nói ra bộ ba. Vì vậy đề tài lấy 50 mục, phân tầng theo ô, để gán tay mù (không hiện nhãn dựng) và đo tỉ lệ nhãn dựng khớp với người.
+
+% ---------------------------------------------------------------------
+\subsection{Gán nhãn tay}
+\label{sec:m-human}
+
+Nhãn tay có ba vai trò: kiểm tra đáp án tự động của cổng đi, làm đáp án cho 32 phép ghi thật, và kiểm tra nhãn dựng của Re-DocRED. Cả ba việc do tác giả làm, trên một trang web gán nhãn chạy trên máy. Tổng cộng có 100 tình huống bước đi, 32 phép ghi và 50 mục Re-DocRED.
+
+\subsubsection*{Tập kiểm tra cho bước đi}
+
+100 tình huống của tập phát triển đã được dùng để chỉnh quy tắc, nên không thể dùng lại để kiểm tra nó. Đề tài lấy 100 tình huống mới làm tập kiểm tra. Mẫu được lấy như sau: 25\% chọn ngẫu nhiên trên toàn bộ tình huống, để ước lượng mức khớp trên tổng thể; 75\% phân tầng theo nhãn quy tắc, để đo độ chính xác của quy tắc ở từng nhãn. Mỗi trạng thái góp tối đa một dòng và mỗi câu hỏi tối đa hai dòng, để các dòng ít phụ thuộc vào nhau. Kết quả là 29 dòng ngẫu nhiên, 30 dòng \lbl{ACCEPT}, 30 dòng \lbl{REJECT} và 11 dòng \lbl{STOP}, thuộc 76 câu hỏi.
+
+Việc gán là mù. Trước khi gán, quy tắc, hướng dẫn gán nhãn và danh sách 100 dòng được khoá lại. Bảng gán không hiện nhãn quy tắc, không hiện kết quả critic hay rollout. Người gán thấy câu hỏi, đáp án, đường đi, cạnh ứng viên, các cạnh khác ở cùng trạng thái, và toàn văn các đoạn đã đọc, nhưng không thấy câu gốc của cạnh, đúng với cách A. Người gán được biết đáp án, vì nhãn là đáp án của giám khảo, không phải dự đoán của agent. Tác giả không mở kết quả của critic hay rollout cho tới khi gán xong cả ba bảng.
+
+Ngoài nhãn tay, đề tài không đo độ ổn định của người gán (gán lại một phần sau một thời gian). Bước này có trong kế hoạch ban đầu nhưng bị bỏ trước khi có nhãn tay nào, và việc bỏ được ghi lại trong tệp dự đoán.
+
+\subsubsection*{Các quy ước gán nhãn}
+
+Trong quá trình gán tập phát triển, tác giả chốt dần một bộ quy ước cho các ca khó, rồi khoá lại trong hướng dẫn phiên bản \code{huong-dan-2026-12} trước khi gán tập kiểm tra. Các quy ước quan trọng nhất cho bước đi là:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item Chỉ xét sự kiện của cạnh và nút đích, không xét cả câu văn sinh ra cạnh. Đây chính là cách A.
+\item Không chấm lại bước trước. Nếu agent đã lạc, chỉ hỏi cạnh đang xét có đưa agent về đúng hướng không. Đi ngược lại đúng cạnh vừa đi thì chặn.
+\item \lbl{STOP} khi mọi điều kiện của câu hỏi đã có bằng chứng, trong các cạnh đã đi hoặc các đoạn đã đọc. Cạnh agent đã nhìn thấy nhưng chưa đi không được tính.
+\item Cạnh nói lại một sự kiện agent đã biết không phải bước tiến.
+\item Nút đích chứa thông tin còn thiếu thì cho đi; nút đích là ngõ cụt, hoặc thông tin còn thiếu nằm ở chỗ khác, thì chặn.
+\item Nếu ở cùng trạng thái có một cạnh khác nói thẳng điều cần, cạnh đi vòng bị chặn. Nếu đáp án là một mô tả mà cạnh chỉ cho một phần, cạnh cũng bị chặn, vì việc đúng là đọc đoạn văn.
+\end{itemize}
+Quy ước về \lbl{STOP} nói rằng mọi điều kiện của câu hỏi phải có bằng chứng. Trong lúc gán tập kiểm tra, tác giả làm rõ thêm một trường hợp mà hướng dẫn chưa nói cụ thể: các từ mô tả trong câu hỏi, ví dụ ``cuốn sách năm 1996'' hay ``bộ phim hài'', cũng là điều kiện cần có bằng chứng, trừ khi chúng nằm ngay trong tên nút. Vì phần làm rõ này có sau khi quy tắc đã khoá, quy tắc không xử lý nó (mục~\ref{sec:r-q1}).
+
+Với phép ghi, mỗi dòng được gán một trong ba mức \lbl{SUPPORTED}, \lbl{UNSUPPORTED}, \lbl{WRONG}, và nếu không có căn cứ thì kèm một mã lỗi trong số các mã của critic LLM. Nhờ dùng chung mã, đề tài đo được critic có chặn đúng vì đúng lý do không. Người gán chỉ dựa vào bằng chứng trong dòng và định nghĩa quan hệ, không dùng hiểu biết riêng. Bốn quy ước cho ca khó là:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item Bằng chứng chỉ ủng hộ một phần thì không có căn cứ. Ví dụ ``từng học ở MIT'' không đủ cho ``tốt nghiệp từ MIT''.
+\item Đại từ trong đoạn văn về chính thực thể đầu được coi như nhắc tên thực thể đó.
+\item Đuôi là một quốc gia mà câu dùng tính từ quốc tịch (``American poet'' cho đuôi ``United States'') thì chấp nhận được. Ngược lại, đuôi là tính từ (``American'') thì sai.
+\item Bộ quan hệ không có chiều thời gian, nên ``cựu CEO của X'' vẫn đủ cho bộ ba ``chức vụ CEO của X''.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Nhãn theo kết quả}
+\label{sec:m-rollout}
+
+Nhãn tay và quy tắc đều do tác giả quyết định. Nguồn nhãn thứ ba, theo ý tưởng của Math-Shepherd (mục~\ref{sec:bg-rollout}), không phụ thuộc vào phán đoán của ai. Đề tài áp dụng cho 238 tình huống: 100 tình huống của tập kiểm tra và 152 bước agent đã đi, trùng nhau 14 tình huống.
+
+Với mỗi tình huống, hệ thống dựng lại đúng trạng thái của agent bằng cách chạy lại các lần gọi công cụ đã ghi trong nhật ký. Từ trạng thái đó, agent được cho đi tiếp theo cạnh đang xét 4 lần, và bị buộc trả lời ngay 4 lần, với temperature 0,7. Một lần được tính là trả lời đúng khi F1 so với đáp án từ 0,5 trở lên. Tổng cộng có 2.016 lượt chạy lại, không lượt nào lỗi. Luật gán nhãn được chốt trước khi chạy: \lbl{STOP} nếu $q_{\text{dừng}} \geq 0{,}75$ và $q_{\text{đi}} \leq q_{\text{dừng}}$; \lbl{ACCEPT} nếu $q_{\text{đi}} > q_{\text{dừng}}$; còn lại là \lbl{REJECT}.
+
+Như đã nói ở Chương~2, nhãn này đo việc bước đi có giúp chính agent này trả lời đúng không, chứ không đo bước đi có hợp lý không, vì agent có thể trả lời đúng nhờ trí nhớ. Vì vậy nhãn theo kết quả không thay cho nhãn tay. Nó dùng để kiểm tra một điều: nếu quy tắc gán nhãn phản ánh đúng thông tin cần để trả lời, thì đi theo cạnh được gán \lbl{ACCEPT} phải giúp trả lời đúng nhiều hơn đi theo cạnh được gán \lbl{REJECT}.
+
+% ---------------------------------------------------------------------
+\subsection{Khi nào đặt một cổng là có lợi}
+\label{sec:m-decision}
+
+Một critic chặn đúng nhiều chưa chắc làm hệ thống tốt hơn, vì critic nào cũng chặn nhầm. Mục này dùng lý thuyết quyết định để biết trước, trước khi đo, cổng nào có cơ sở để có lợi.
+
+\subsubsection*{Cổng ghi}
+
+Gọi $p_0$ là tỉ lệ phép ghi có căn cứ khi không có cổng, $a$ là tỉ lệ critic cho qua một phép ghi có căn cứ, và $b$ là tỉ lệ critic cho qua một phép ghi không có căn cứ. Theo định lý Bayes, tỉ lệ có căn cứ trong số các cạnh được ghi khi có cổng là
+\begin{equation}
+p_1 = \frac{p_0\, a}{p_0\, a + (1 - p_0)\, b}.
+\label{eq:precision}
+\end{equation}
+Từ công thức này suy ra $p_1 > p_0$ khi và chỉ khi $a > b$. Nghĩa là chỉ cần critic cho qua phép ghi đúng nhiều hơn phép ghi sai, đồ thị chắc chắn sạch hơn. Critic không cần giỏi, chỉ cần hơn đoán mò.
+
+Cái giá là một số cạnh đúng bị chặn. Gọi $W$ là thiệt hại khi một cạnh sai lọt vào đồ thị, và $M$ là thiệt hại khi một cạnh đúng bị chặn. Cổng có lợi khi thiệt hại tránh được lớn hơn thiệt hại gây ra:
+\begin{equation}
+(1 - p_0)(1 - b)\, W \;>\; p_0 (1 - a)\, M .
+\label{eq:netbenefit}
+\end{equation}
+Thiết kế của hệ thống cho biết $W$ lớn hơn $M$ nhiều. Một cạnh đúng bị chặn thì văn bản gốc vẫn còn đó, agent sau đọc đoạn văn là có lại thông tin. Một cạnh sai thì ở lại trong đồ thị (hệ thống không có cơ chế xoá), được các câu hỏi sau dùng lại, và agent không có lý do gì để nghi ngờ nó. Vì vậy điều kiện~\eqref{eq:netbenefit} dễ được thoả mãn: cổng ghi có cơ sở để có lợi.
+
+\subsubsection*{Cổng đi}
+
+Ở cổng đi, chi phí đảo ngược. Để lọt một bước sai chỉ tốn một lượt trong 8 lượt đi cho phép, và agent vẫn có thể đọc văn bản hoặc đi hướng khác. Chặn nhầm một bước đúng thì có thể cắt mất con đường duy nhất tới đáp án. Lợi ích của mỗi lần chặn đúng nhỏ hơn nhiều so với thiệt hại của mỗi lần chặn nhầm, nên cổng đi chỉ có lợi khi critic rất ít chặn nhầm.
+
+Để ước lượng điều này trên dữ liệu, đề tài dùng nhãn theo kết quả. Gọi $q_{\text{đi}}(s)$ và $q_{\text{dừng}}(s)$ là tỉ lệ trả lời đúng khi đi tiếp và khi dừng ở bước $s$. Nếu giả định rằng bị chặn thì agent phải trả lời ngay, thay đổi tỉ lệ trả lời đúng khi gắn critic vào được ước lượng là
+\begin{equation}
+\Delta \;=\; \frac{1}{|Q|} \sum_{s \,\in\, S_{\text{chặn}}} \big(q_{\text{dừng}}(s) - q_{\text{đi}}(s)\big),
+\label{eq:effect}
+\end{equation}
+trong đó $Q$ là tập câu hỏi và $S_{\text{chặn}}$ là các bước agent đã đi mà critic chặn. Giả định này bi quan: trong thực tế, bị chặn thì agent sẽ thử cạnh khác chứ không nhất thiết dừng. Dù vậy, nó cho biết chiều của tác động.
+
+Kết luận rút ra trước khi đo là cổng ghi có cơ sở để có lợi, còn cổng đi chỉ có lợi trong điều kiện hẹp. Riêng critic luật ở cổng đi, vốn chặn nhầm nhiều bước đúng ở câu bridge, được dự đoán sẽ làm hệ thống kém đi.
+
+% ---------------------------------------------------------------------
+\subsection{Cách chấm critic và các dự đoán đặt trước}
+\label{sec:m-protocol}
+
+\subsubsection*{Cách chấm}
+
+Ở cổng đi, critic được chấm theo hai bộ đáp án. Bộ thứ nhất là nhãn quy tắc trên một tập đánh giá cố định gồm 718 tình huống: mọi tình huống \lbl{STOP}, mọi bước agent đã đi, toàn bộ tập kiểm tra, cộng thêm 250 tình huống \lbl{ACCEPT} và 250 \lbl{REJECT} chọn ngẫu nhiên. Chạy critic LLM trên cả 3.214 tình huống thì tốn kém mà phần lớn là \lbl{REJECT}, nên đề tài dùng tập con này. Bộ thứ hai là nhãn tay trên 100 tình huống của tập kiểm tra. Ngoài ra, trên 152 bước agent đã đi, đề tài đếm critic chặn được bao nhiêu bước sai và chặn nhầm bao nhiêu bước đúng, rồi ước lượng tác động theo công thức~\eqref{eq:effect}.
+
+Ở cổng ghi, critic được chấm trên 32 phép ghi thật bằng nhãn tay, và trên 300 mục Re-DocRED bằng nhãn dựng. Với các phép ghi thật, ngoài macro-F1, đề tài báo tỉ lệ có căn cứ trong số phép ghi critic cho qua, tức là $p_1$ ở công thức~\eqref{eq:precision}, và số phép ghi đúng bị chặn nhầm. Với Re-DocRED, đề tài báo tỉ lệ quyết định đúng ở từng ô kiểu lỗi và mức khó.
+
+\subsubsection*{Dự đoán đặt trước}
+
+Vì người viết quy tắc cũng là người gán nhãn và người phân tích kết quả, rất dễ vô tình chọn cách đọc kết quả sao cho có lợi. Để tránh điều đó, sau khi khoá thiết kế và chạy agent, nhưng trước khi có bất kỳ kết quả đánh giá nào (chưa gán nhãn tay, chưa chạy critic LLM, chưa đọc kết quả rollout), đề tài viết ra các dự đoán định lượng, mỗi dự đoán kèm cơ sở và điều kiện đạt. Một script đọc kết quả và tự báo đạt, không đạt hoặc chưa đủ dữ liệu cho từng dự đoán; ngưỡng nằm trong tệp dự đoán chứ không nằm trong script. Bảng~\ref{tab:prereg} liệt kê các dự đoán.
+
+\begin{table}[htbp]
+\centering
+\caption{Các dự đoán đặt trước}
+\label{tab:prereg}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+\textbf{Mã} & \textbf{Dự đoán} & \textbf{Đạt nếu} \\
+\midrule
+P1 & Đi theo cạnh quy tắc gán \lbl{ACCEPT} có lợi thế theo rollout ($q_{\text{đi}} - q_{\text{dừng}}$) lớn hơn cạnh quy tắc gán \lbl{REJECT} & Kiểm định hoán vị một phía, $p < 0{,}05$ \\
+P1b & Ở tình huống quy tắc gán \lbl{STOP}, dừng ngay trả lời đúng nhiều hơn ở các tình huống còn lại & Kiểm định hoán vị một phía, $p < 0{,}05$ \\
+P2 & Quy tắc khớp với nhãn tay trên tập kiểm tra & Cận dưới khoảng tin cậy của $\kappa \geq 0{,}6$ \\
+P3 & Critic luật chặn được phần lớn bước sai, nhưng cũng chặn nhầm nhiều bước đúng & Chặn $\geq$ 60\% bước sai và $\geq$ 50\% bước đúng (theo người) \\
+P4 & Critic LLM chặn nhầm ít bước đúng hơn và có macro-F1 cao hơn critic luật (theo người) & Cả hai \\
+P4c & Trên các bước agent đã đi, critic LLM chặn nhầm ít bước đúng hơn critic luật & Hai khoảng Wilson tách nhau \\
+P5 & Trên Re-DocRED, critic LLM chặt hơn critic luật với mục đúng nhưng vẫn cho qua phần lớn, và đúng ở đa số mục sai của mỗi ô khó & Cho qua 70--97/100 mục đúng; $\geq$ 13/25 ở mỗi ô; hơn critic schema \\
+P6 & Trong 32 phép ghi thật, tỉ lệ có căn cứ trong số phép ghi critic LLM cho qua cao hơn khi không có cổng & $p_1 > p_0$ \\
+P7 & Gắn critic luật vào cổng đi làm tỉ lệ trả lời đúng giảm; critic LLM ít hại hơn & $\Delta < 0$ với critic luật; $\Delta$ của critic LLM lớn hơn \\
+P8 & Nhãn dựng của Re-DocRED khớp với người & $\geq$ 45/50 mục; ô ``không nói, khó'' lệch nhiều nhất \\
+P9 & Hai critic khác họ cho kết quả cùng mức với critic LLM chính & Cả hai critic đạt ba điều kiện (xem dưới) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cách đọc kết quả cũng được chốt trước. Nếu P1 không đạt, nhãn tự động của cổng đi không được dùng làm đáp án chính, dù P2 đạt hay không; khi đó câu trả lời chính thức cho câu hỏi 3 dựa trên nhãn tay. Nếu P8 không đạt ở một ô, kết quả của critic ở ô đó không được dùng để kết luận. Và một dự đoán không đạt được báo là không đạt, kèm phân tích giả định nào trong cơ sở đã sai, chứ không sửa dự đoán sau khi đã có kết quả.
+
+Tệp dự đoán có ba phiên bản, và cả ba lần thay đổi đều được ghi lại trong tệp. Bản đầu có thêm một dự đoán về độ ổn định của người gán. Bản thứ hai bỏ dự đoán đó, khi chưa có nhãn tay nào và chưa chạy critic LLM. Bản thứ ba (\code{du-doan-2026-12-26}) thêm P9 và ghi rõ critic LLM chính là critic dùng \code{deepseek-v4.1-flash}. Cần nói thẳng: P9 được viết sau khi đã có kết quả của critic DeepSeek, nhưng trước khi chạy hai critic Qwen và GPT. Ba điều kiện của P9 lấy kết quả DeepSeek làm mốc: macro-F1 ở cổng đi (theo nhãn người) nằm trong khoảng tin cậy của critic DeepSeek, từ 0,553 đến 0,771; tỉ lệ có căn cứ trong số phép ghi được cho qua cao hơn khi không có cổng (18/32); và cho qua ít hơn 70 trên 100 mục đúng của Re-DocRED, tức là cùng chặt như critic DeepSeek. P9 vì vậy là một kiểm tra về độ lặp lại của kết quả, không phải một dự đoán độc lập như P1 tới P8.
+
+\newpage
+
+% =====================================================================
+\section{Kết quả}
+\label{sec:results}
+% =====================================================================
+
+Chương này trình bày kết quả theo bốn câu hỏi nghiên cứu. Mọi số liệu lấy từ lần chạy agent cuối cùng. Khoảng tin cậy 95\% được ghi trong ngoặc.
+
+% ---------------------------------------------------------------------
+\subsection{Agent khi chưa có cổng}
+\label{sec:r-agent}
+
+Với hai cổng luôn cho qua, agent trả lời đúng 58,5\% số câu theo độ khớp chính xác (F1 theo từ là 0,733). Agent đi rất ít trên đồ thị: trung bình 0,78 lần đi theo cạnh mỗi câu. Ở 130 trong 200 câu, agent có đọc văn bản. Có 94 lần agent xin xuất phát ở một nút và bị hệ thống từ chối theo luật xuất phát.
+
+Agent gọi cổng ghi 43 lần. Bỏ 11 phép ghi trùng một cạnh đã có, còn 32 phép ghi: 9 phép ghi lúc đang trả lời và 23 phép ghi ở bước bộ nhớ. Không phép ghi nào dùng quan hệ ngoài danh sách. Một điểm cần ghi nhận ngay: chỉ có 2 câu hỏi dùng lại cạnh do một câu hỏi trước đó ghi. Nghĩa là trong lần chạy này, hiệu ứng ``lỗi bền vững'' mà đề tài lo ngại hầu như chưa có dịp xảy ra. Chương~6 bàn về hệ quả của điều này.
+
+% ---------------------------------------------------------------------
+\subsection{Câu hỏi 1: đáp án tự động cho bước đi}
+\label{sec:r-q1}
+
+Bảng~\ref{tab:testkappa} và Bảng~\ref{tab:testconf} so nhãn quy tắc với nhãn người trên 100 tình huống của tập kiểm tra. Người gán 36 tình huống \lbl{ACCEPT}, 54 \lbl{REJECT} và 10 \lbl{STOP}. Không dòng nào phải ghi chú ``cần đáp án mới quyết định được''.
+
+\TabTestKappa
+\TabTestConfusion
+
+Quy tắc khớp với người ở 75 trên 100 tình huống, $\kappa = 0{,}568$. Theo thang Landis và Koch, đây là mức khớp vừa phải. Điều kiện đặt trước là cận dưới khoảng tin cậy của $\kappa$ không nhỏ hơn 0,6. Cận dưới thực tế là 0,38, nên dự đoán này không đạt. Hai chỉ số ít phụ thuộc vào phân bố nhãn cho kết quả cao hơn một chút (AC1 0,648, PABAK 0,625), nhưng không đổi kết luận.
+
+Để hiểu vì sao lệch, đề tài đọc lại cả 25 tình huống mà hai bên không khớp. Bảng~\ref{tab:mismatch} phân loại chúng.
+
+\begin{table}[htbp]
+\centering
+\caption{Nguyên nhân của 25 tình huống quy tắc lệch với người}
+\label{tab:mismatch}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c}
+\toprule
+\textbf{Nguyên nhân} & \textbf{Số tình huống} \\
+\midrule
+Đầu kia của cạnh nằm trên đường (là thực thể bằng chứng hoặc có tên trong câu hỏi), nhưng sự kiện của cạnh không phải điều câu hỏi cần. Ví dụ, câu hỏi cần năm thành lập, cạnh nói địa điểm. Quy tắc cho đi, người chặn. & 10 \\
+Cạnh xác nhận một từ mô tả trong câu hỏi, ví dụ (La Nouba, là một, Cirque du Soleil show) với câu hỏi về ``chương trình của Cirque du Soleil''. Người cho đi theo phần làm rõ quy ước ở mục~\ref{sec:m-human}; quy tắc chặn hoặc báo đã đủ. & 4 \\
+Cạnh đi ngược hoặc nói lại sự kiện đã biết. Quy tắc chỉ chặn khi đi lại đúng cạnh cũ, nên bỏ sót cạnh ngược chiều; ngược lại có hai trường hợp người thấy bước quay lại vẫn hợp lý. & 4 \\
+Thực thể cầu nối không có đoạn văn riêng, hoặc thuộc tính được so không có trong bảng từ khoá của quy tắc (ví dụ ``scope of profession''). Quy tắc chặn, người cho đi. & 4 \\
+Trường hợp khác. & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Nguyên nhân lớn nhất nằm ở cách quy tắc xét ``nằm trên đường'' bằng tên của nút đích. Đây là một xấp xỉ: biết nút đích là thực thể liên quan chưa đủ để biết sự kiện của cạnh là điều câu hỏi cần. Nguyên nhân thứ hai là một quy ước được làm rõ sau khi quy tắc đã khoá. Hai nguyên nhân này chiếm hơn một nửa số chỗ lệch. Cả hai đều là giới hạn của quy tắc, không phải dấu hiệu cho thấy định nghĩa bằng chứng có vấn đề.
+
+\subsubsection*{Đối chiếu với nhãn theo kết quả}
+
+Một cách kiểm tra khác không phụ thuộc vào người gán là xem nhãn quy tắc có dự đoán được kết quả trả lời hay không. Trên 100 tình huống của tập kiểm tra, cạnh được quy tắc gán \lbl{ACCEPT} có lợi thế $q_{\text{đi}} - q_{\text{dừng}}$ cao hơn cạnh được gán \lbl{REJECT} 0,061 điểm. Chênh lệch này nhỏ và không có ý nghĩa thống kê ($p = 0{,}165$), nên dự đoán không đạt. Riêng nhãn \lbl{STOP} thì đạt: ở các tình huống quy tắc báo đã đủ bằng chứng, dừng ngay trả lời đúng nhiều hơn các tình huống còn lại 0,32 điểm ($p = 0{,}010$).
+
+Lý do chính khiến nhãn theo kết quả khó dùng là mô hình đã biết sẵn phần lớn đáp án. Ở 71 trong 100 trạng thái, agent dừng ngay vẫn trả lời đúng ít nhất 3 trong 4 lần. Tính trên cả 2.016 lượt chạy lại, đi tiếp cho tỉ lệ đúng 80,4\%, dừng ngay cho 69,2\%. Vì vậy nhãn theo kết quả nghiêng hẳn về \lbl{STOP} (69 \lbl{STOP}, 16 \lbl{REJECT}, 15 \lbl{ACCEPT}), và mức khớp giữa nhãn quy tắc với nhãn theo kết quả gần như ngẫu nhiên ($\kappa = 0{,}06$). Nhãn theo kết quả ở đây đo việc mô hình có nhớ đáp án hay không, nhiều hơn là đo bước đi có đem lại bằng chứng hay không.
+
+\subsubsection*{Trả lời câu hỏi 1}
+
+Chỉ được một phần. Quy tắc tự động khớp với người ở mức vừa phải và dưới ngưỡng đặt trước; nó cũng không dự đoán được kết quả trả lời. Theo cách đọc đã chốt trước, nhãn tự động vì vậy không được dùng làm đáp án chính cho cổng đi. Câu hỏi 3 được trả lời bằng nhãn người. Nhãn \lbl{STOP} của quy tắc là phần đáng tin nhất: khớp với người ở 9 trên 10 tình huống người gán \lbl{STOP}, và dự đoán được kết quả.
+
+% ---------------------------------------------------------------------
+\subsection{Câu hỏi 2: đáp án tự động cho phép ghi}
+\label{sec:r-q2}
+
+Câu hỏi này được trả lời bằng bảng kiểm tra 50 mục của bộ Re-DocRED, gán mù (Bảng~\ref{tab:redocred-audit}).
+
+\TabAudit
+
+Nhãn dựng khớp với người ở 45 trên 50 mục, vừa đúng ngưỡng 45/50 đặt trước. Tuy vậy, dự đoán có hai phần, và phần thứ hai không đạt: đề tài dự đoán chỗ lệch tập trung ở ô ``văn bản không nói, khó'', nhưng thực tế cả năm chỗ lệch đều nằm ở mục đúng. Trong 8 mục đúng được kiểm tra, người chỉ đồng ý 3 mục là có căn cứ. Năm mục còn lại có hai kiểu: ba mục mà quan hệ địa lý phải suy ra từ hiểu biết chứ câu không nói (ví dụ một thành phố ``nằm ở'' một vùng mà câu chỉ nhắc cả hai tên), và hai mục có vấn đề riêng (một mục dùng quan hệ ``nằm trong đơn vị hành chính'' để trỏ thẳng tới một quốc gia, một mục có câu bằng chứng bị cắt cụt). Trong khi đó, cả 42 mục sai được kiểm tra đều đúng là sai.
+
+\subsubsection*{Trả lời câu hỏi 2}
+
+Được với mục sai, chưa được với mục đúng. Cách sinh mục sai cho ra nhãn đáng tin ở mọi kiểu lỗi và mức khó. Ngược lại, điều kiện chọn mục đúng (bộ ba có nhãn, có một câu bằng chứng nhắc cả hai thực thể) chưa đủ chặt so với định nghĩa ``có căn cứ'' của đề tài: Re-DocRED gán cả những quan hệ người đọc suy ra được, còn đề tài chỉ nhận điều câu văn nói ra. Hệ quả trực tiếp cho câu hỏi 4 là tỉ lệ critic cho qua mục đúng của Re-DocRED không thể đọc như tỉ lệ critic chặn nhầm.
+
+% ---------------------------------------------------------------------
+\subsection{Câu hỏi 3: critic ở cổng đi}
+\label{sec:r-q3}
+
+Bảng~\ref{tab:testcritics} chấm các critic bằng nhãn người trên tập kiểm tra.
+
+\TabTestCritics
+
+Critic luật chặn được 44 trong 54 bước người cho là sai, nhưng cũng chặn nhầm 21 trong 36 bước người cho là đúng. Kết quả này đúng như dự đoán: phần ``có chung một từ với câu hỏi'' của critic luật không nhận ra được thực thể cầu nối, vốn thường không có tên trong câu hỏi. Macro-F1 của critic luật chỉ là 0,390.
+
+Critic LLM chính (DeepSeek) tốt hơn rõ rệt. Nó chặn được nhiều bước sai hơn (50/54), chặn nhầm ít bước đúng hơn (14/36), và có macro-F1 0,677. Kiểm định McNemar cho thấy chênh lệch với critic luật khó xảy ra do ngẫu nhiên ($p = 0{,}016$). Dự đoán rằng critic LLM chặn nhầm ít hơn và có macro-F1 cao hơn critic luật đạt. Critic LLM cũng là critic duy nhất chọn được \lbl{STOP}: nó nhận ra 4 trong 10 tình huống người gán \lbl{STOP}.
+
+Hai critic khác họ cho kết quả cùng mức: macro-F1 0,733 với GPT-6 Luna và 0,720 với Qwen3.7 Plus, đều nằm trong khoảng tin cậy của critic DeepSeek. Giữa ba critic LLM, kiểm định McNemar không cho thấy khác biệt ($p$ từ 0,79 tới 1,0). Như vậy ưu thế của critic LLM so với critic luật không phụ thuộc vào một họ mô hình.
+
+\subsubsection*{Trên các bước agent thật sự đã đi}
+
+Nếu gắn critic vào cổng đi, điều quan trọng nhất là critic sẽ làm gì với những bước agent thật sự chọn. Trong 152 bước agent đã đi, quy tắc coi 99 bước là đúng. Critic luật sẽ chặn nhầm 68 trong 99 bước đó, critic DeepSeek chỉ chặn nhầm 13 (Qwen 12, GPT 11). Khoảng Wilson của hai con số 68/99 và 13/99 tách hẳn nhau, nên dự đoán về điểm này đạt.
+
+Dù vậy, ngay cả critic tốt nhất cũng được ước lượng làm hệ thống kém đi. Theo công thức~\eqref{eq:effect}, nếu bị chặn thì agent phải trả lời ngay, tỉ lệ trả lời đúng giảm 6,2 điểm phần trăm với critic luật (khoảng tin cậy từ $-9{,}8$ đến $-2{,}8$) và 4,6 điểm với critic DeepSeek (từ $-7{,}7$ đến $-2{,}0$). Kết quả này khớp với dự đoán đặt trước: critic luật làm hệ thống kém đi, critic LLM ít hại hơn. Nó cũng khớp với phân tích ở mục~\ref{sec:m-decision}: ở cổng đi, mỗi lần chặn nhầm đắt hơn nhiều so với mỗi lần chặn đúng, nên chặn nhầm 13 trong 99 bước đúng đã đủ để thiệt nhiều hơn lợi. Cần nhớ rằng giả định ``bị chặn thì dừng'' là bi quan; trong thực tế agent sẽ thử cạnh khác.
+
+Khi chấm bằng nhãn quy tắc trên tập 718 tình huống, thứ hạng không đổi: critic luật đạt macro-F1 0,370, critic DeepSeek đạt 0,626. Theo cách đọc đã chốt trước, các số này chỉ là số phụ vì nhãn quy tắc không đạt kiểm tra ở câu hỏi 1.
+
+\subsubsection*{Trả lời câu hỏi 3}
+
+Có, critic LLM phân biệt bước tốt và bước xấu tốt hơn rõ rệt so với critic luật, và kết quả lặp lại ở ba họ mô hình. Giả thuyết được ủng hộ. Tuy nhiên, phân biệt tốt hơn chưa đủ để có lợi khi dùng làm cổng chặn: với tỉ lệ chặn nhầm hiện tại, gắn critic vào cổng đi được ước lượng làm giảm tỉ lệ trả lời đúng.
+
+% ---------------------------------------------------------------------
+\subsection{Câu hỏi 4: critic ở cổng ghi}
+\label{sec:r-q4}
+
+\subsubsection*{Trên các phép ghi thật}
+
+Người gán 18 trong 32 phép ghi là có căn cứ, 10 phép ghi thiếu căn cứ và 4 phép ghi sai. Như vậy khi không có cổng, chỉ 56\% số cạnh agent ghi vào đồ thị là có căn cứ. Bảng~\ref{tab:testcons} chấm các critic trên 32 phép ghi này.
+
+\TabTestCons
+
+Critic DeepSeek cho ghi 9 phép, trong đó 8 phép có căn cứ. Tỉ lệ có căn cứ trong số cạnh được ghi tăng từ 56\% lên 89\%, và dự đoán rằng critic LLM làm sạch các phép ghi đạt. Critic này chặn được 13 trong 14 phép ghi không có căn cứ hoặc sai, phần lớn với lý do văn bản không nói ra sự kiện. Cái giá là chặn nhầm 10 trong 18 phép ghi đúng. Critic luật và critic schema cho cùng kết quả trên 32 phép ghi này: cho ghi 8 phép, chỉ 5 phép có căn cứ, và chặn nhầm 13 phép ghi đúng.
+
+Ba critic LLM khác nhau rõ ở độ chặt. Critic GPT chặt nhất: cho ghi 7 phép, 6 phép có căn cứ, chặn nhầm 12 phép đúng. Critic Qwen dễ dãi nhất: cho ghi 20 phép, 15 phép có căn cứ (75\%), chỉ chặn nhầm 3 phép đúng nhưng để lọt 5 phép không có căn cứ. Critic nào tốt hơn vì vậy phụ thuộc vào tỉ số $W/M$ ở mục~\ref{sec:m-decision}, tức là một cạnh sai hại gấp bao nhiêu lần một cạnh đúng bị chặn. Bảng~\ref{tab:wm} so từng cặp.
+
+\begin{table}[htbp]
+\centering
+\caption{So sánh các critic ở cổng ghi theo tỉ số thiệt hại $W/M$ (trên 32 phép ghi thật)}
+\label{tab:wm}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{So sánh} & \textbf{Kết luận} \\
+\midrule
+DeepSeek so với không có cổng & Chặn 13 phép ghi xấu, chặn nhầm 10 phép ghi đúng; có lợi khi $W/M > 0{,}77$ \\
+Qwen so với không có cổng & Chặn 9 phép ghi xấu, chặn nhầm 3 phép ghi đúng; có lợi khi $W/M > 0{,}33$ \\
+DeepSeek so với Qwen & DeepSeek để lọt ít hơn 4 phép ghi xấu nhưng chặn nhầm nhiều hơn 7 phép ghi đúng; DeepSeek tốt hơn khi $W/M > 1{,}75$ \\
+GPT so với DeepSeek & Cùng để lọt 1 phép ghi xấu, GPT chặn nhầm nhiều hơn 2 phép ghi đúng; GPT luôn kém hơn \\
+Critic luật so với DeepSeek & Critic luật để lọt nhiều phép ghi xấu hơn và chặn nhầm nhiều phép ghi đúng hơn; luôn kém hơn \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ở mục~\ref{sec:m-decision}, đề tài lập luận rằng $W$ lớn hơn $M$ nhiều, vì cạnh sai ở lại mãi còn cạnh đúng bị chặn vẫn đọc lại được từ văn bản. Nếu chấp nhận lập luận đó, cả DeepSeek lẫn Qwen đều có lợi so với không có cổng, và DeepSeek là lựa chọn tốt hơn khi một cạnh sai hại gấp hơn 1,75 lần một cạnh bị thiếu. Với 32 phép ghi, các khoảng tin cậy còn rộng, nên các ngưỡng trên chỉ nên đọc như ước lượng thô.
+
+\subsubsection*{Trên bộ phép ghi dựng từ Re-DocRED}
+
+Bảng~\ref{tab:redocred-critics} tổng hợp kết quả trên 300 mục, và Bảng~\ref{tab:cells} chia theo từng ô kiểu lỗi và mức khó.
+
+\TabRedocredCritics
+
+\begin{table}[htbp]
+\centering
+\caption{Số mục critic quyết định đúng theo từng ô của bộ Re-DocRED (mỗi ô sai có 25 mục)}
+\label{tab:cells}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Ô} & \textbf{Luật} & \textbf{Schema} & \textbf{DeepSeek} & \textbf{Qwen} & \textbf{GPT} \\
+\midrule
+Mục đúng (100) & 98 & 98 & 42 & 57 & 39 \\
+Văn bản không nói, dễ & 25 & 25 & 25 & 25 & 25 \\
+Văn bản không nói, khó & 0 & 0 & 24 & 21 & 24 \\
+Sai thực thể, dễ & 25 & 25 & 25 & 25 & 25 \\
+Sai thực thể, khó & 0 & 0 & 24 & 24 & 25 \\
+Sai chiều, dễ & 0 & 6 & 25 & 25 & 25 \\
+Sai chiều, khó & 0 & 0 & 25 & 25 & 24 \\
+Sai quan hệ, dễ & 0 & 7 & 25 & 25 & 25 \\
+Sai quan hệ, khó & 1 & 1 & 24 & 22 & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bảng~\ref{tab:cells} cho thấy đúng điều suy ra từ thang điều kiện cần và điều kiện đủ ở mục~\ref{sec:bg-evidence}. Critic luật chỉ bắt được lỗi ở hai ô mà một tên vắng mặt trong câu (văn bản không nói dễ, sai thực thể dễ), và bỏ lọt gần như mọi lỗi khác, vì câu vẫn nhắc đủ hai tên. Critic schema bắt thêm được một ít lỗi sai kiểu ở mức dễ. Ở cả bốn ô khó, critic luật và critic schema đúng 0 hoặc 1 trên 25 mục, trong khi cả ba critic LLM đúng từ 21 tới 25 mục.
+
+Mặt trái là critic LLM chỉ cho qua 39 tới 57 trên 100 mục đúng. Dự đoán đặt trước kỳ vọng con số này từ 70 tới 97, nên phần này không đạt, dù các phần còn lại của dự đoán (đúng ở đa số mục của mỗi ô sai, và đúng nhiều mục hơn critic schema) đều đạt. Kết quả của câu hỏi 2 giải thích phần không đạt: nhiều mục ``đúng'' của Re-DocRED không thật sự được câu văn nói ra. Trên 50 mục kiểm tra, critic DeepSeek và GPT khớp với người ở 49 mục, Qwen ở 47 mục, trong khi critic luật chỉ khớp 15 mục và critic schema 18 mục. Nói cách khác, khi chặn một mục ``đúng'', critic LLM thường đồng ý với người hơn là với nhãn dựng.
+
+\subsubsection*{Trả lời câu hỏi 4}
+
+Có. Critic LLM lọc phép ghi thiếu căn cứ tốt hơn hẳn critic luật và critic schema, và ưu thế nằm đúng ở các lỗi khó, nơi câu văn nhắc đủ hai tên nhưng không nói ra quan hệ. Giả thuyết được ủng hộ. Trên phép ghi thật, critic LLM chính nâng tỉ lệ có căn cứ của các cạnh được ghi từ 56\% lên 89\%, đổi lại chặn nhầm hơn một nửa số phép ghi đúng. Độ chặt khác nhau nhiều giữa các họ mô hình, nên việc chọn critic cho cổng ghi phụ thuộc vào việc hệ thống coi trọng sự sạch sẽ của đồ thị tới mức nào.
+
+\newpage
+
+% =====================================================================
+\section{Thảo luận và hạn chế}
+\label{sec:discussion}
+% =====================================================================
+
+
+% ---------------------------------------------------------------------
+\subsection{Hai cổng cần hai cách dùng khác nhau}
+
+Kết quả quan trọng nhất của đề tài là hai cổng cư xử rất khác nhau, đúng như phân tích lý thuyết quyết định đã chỉ ra trước khi đo.
+
+Ở cổng ghi, critic LLM có lợi rõ. Nó chặn được gần hết phép ghi không có căn cứ, và tỉ lệ có căn cứ của các cạnh được ghi tăng từ 56\% lên 89\%. Cái giá là chặn nhầm hơn một nửa số phép ghi đúng. Nhưng một cạnh đúng bị chặn chỉ làm đồ thị thiếu một cạnh mà văn bản vẫn còn giữ, trong khi một cạnh sai lọt vào sẽ ở lại và được tin về sau. Với sự bất đối xứng đó, chặn mạnh tay là hợp lý.
+
+Ở cổng đi, tình hình ngược lại. Critic LLM phân biệt bước tốt và bước xấu khá tốt, và chỉ chặn nhầm 13 trong 99 bước đúng agent đã đi. Thế nhưng ước lượng vẫn cho thấy tỉ lệ trả lời đúng giảm. Lý do là mỗi lần chặn nhầm có thể cắt mất con đường duy nhất tới đáp án, còn mỗi lần để lọt bước sai chỉ tốn một lượt đi. Khả năng phân biệt của critic không mất đi, chỉ có cách biến nó thành lệnh chặn là bất lợi. Ở cổng đi, critic có lẽ nên đóng vai người gợi ý: xếp hạng các cạnh cho agent, cảnh báo khi một cạnh có vẻ lạc hướng, hoặc chỉ chặn khi rất chắc chắn.
+
+Nói gọn, cùng một critic LLM có thể là người gác cổng tốt ở chỗ này nhưng là vật cản ở chỗ khác. Đánh giá một critic vì vậy không thể chỉ dừng ở độ chính xác, mà phải tính tới cái giá của từng loại sai ở đúng vị trí nó được đặt.
+
+% ---------------------------------------------------------------------
+\subsection{Đáp án tự động khó hơn dự tính}
+
+Cả bốn dự đoán không đạt đều gắn với đáp án tự động. Mỗi trường hợp chỉ ra một giả định sai.
+
+Với quy tắc cho bước đi, giả định sai là ``nút đích liên quan thì cạnh có ích''. Quy tắc biết nút đích là thực thể của một đoạn bằng chứng, nhưng không biết sự kiện của cạnh có phải điều câu hỏi cần hay không. Muốn biết điều đó thì phải hiểu nghĩa của cả câu hỏi lẫn quan hệ, tức là đúng việc của critic LLM. Một quy tắc không dùng LLM khó vượt qua giới hạn này.
+
+Với nhãn theo kết quả, giả định sai là ``một bước có ích thì giúp trả lời đúng hơn''. Giả định này chỉ đúng khi mô hình không biết sẵn đáp án. Trên dữ liệu Wikipedia, dừng ngay đã đúng ở phần lớn trạng thái, nên bước đi nào cũng ít làm thay đổi kết cục. Ngoài ra, mốc so sánh ``dừng ngay'' chưa thật công bằng: trên các bước agent đã đi, bước bị quy tắc gán \lbl{REJECT} có lợi thế 0,153, ngang với bước gán \lbl{ACCEPT} (0,143). Đi tiếp có ích bất kể đi theo cạnh nào, vì agent còn lượt để đọc thêm văn bản. Rollout vì vậy đo giá trị của việc được đi tiếp nhiều hơn giá trị của chính cạnh đang xét. Một phép đo tốt hơn cần câu hỏi mà mô hình không trả lời được từ trí nhớ, và cần so với mốc ``đi tiếp nhưng không qua cạnh này''.
+
+Với Re-DocRED, giả định sai là ``bộ ba có nhãn và có câu bằng chứng nhắc cả hai thực thể thì câu đó nói ra bộ ba''. Người gán Re-DocRED chấp nhận những quan hệ suy ra được từ ngữ cảnh, còn đề tài chỉ nhận điều câu văn nói ra. Sự khác biệt tập trung ở các quan hệ địa lý: trong 58 mục đúng bị critic DeepSeek chặn, 43 mục thuộc các quan hệ về quốc gia, vị trí và quốc tịch. Ở nhóm quan hệ này critic chặn 43 trên 60 mục, ở các quan hệ khác chỉ chặn 15 trên 40. Đây là một bài học chung: trước khi dùng một bộ dữ liệu có sẵn làm đáp án, cần kiểm tra định nghĩa nhãn của nó có trùng với định nghĩa của mình không. Bảng kiểm tra 50 mục là thứ giúp đề tài phát hiện điều này; nếu không có nó, kết quả trên Re-DocRED sẽ bị đọc thành ``critic LLM chặn nhầm gần 60\% phép ghi đúng''.
+
+% ---------------------------------------------------------------------
+\subsection{Một critic hay nhiều critic}
+
+Việc chạy thêm hai critic khác họ cho hai kết luận. Ở cổng đi, ba critic LLM gần như không phân biệt được với nhau, nên lo ngại ``critic cùng mô hình với agent có chung điểm mù'' không thấy biểu hiện rõ: critic DeepSeek không chấm các bước của agent DeepSeek tốt hơn hay kém hơn hai critic còn lại. Ở cổng ghi, ba critic khác nhau nhiều về độ chặt. Critic Qwen cho ghi gấp đôi critic DeepSeek, critic GPT còn chặt hơn DeepSeek. Như vậy con số ``critic LLM chặn nhầm bao nhiêu phép ghi đúng'' phụ thuộc nhiều vào mô hình được chọn, và một báo cáo chỉ dùng một mô hình có thể cho ấn tượng sai về mức đánh đổi. Với cùng một prompt và cùng một định nghĩa, độ chặt của critic vẫn là một đặc tính riêng của từng mô hình, và cần được đo chứ không nên giả định.
+
+% ---------------------------------------------------------------------
+\subsection{Định nghĩa quan hệ cũng là công cụ của critic}
+
+Đề tài thêm định nghĩa cho từng quan hệ để agent và bước trích xuất không ép sự kiện vào quan hệ gần nghĩa. Một hệ quả phụ là định nghĩa cũng giúp critic. Critic ở cổng ghi nhận định nghĩa của quan hệ đang được ghi, nên có căn cứ rõ ràng để chặn với lý do sai quan hệ, thay vì phải tự đoán ý nghĩa của một cái tên ngắn. Trên Re-DocRED, các critic LLM đúng 22 tới 24 trên 25 mục ở ô sai quan hệ khó, nơi quan hệ thay thế có cùng loại đầu và đuôi với quan hệ gốc. Điều này gợi ý rằng trong một hệ thống thật, viết định nghĩa cho bộ quan hệ là một khoản đầu tư rẻ mà có lợi cho cả việc ghi lẫn việc kiểm tra.
+
+% ---------------------------------------------------------------------
+\subsection{Hạn chế}
+\label{sec:limits}
+
+Mẫu nhỏ. Tập kiểm tra cho cổng đi có 100 tình huống, phép ghi thật chỉ có 32. Các khoảng tin cậy vì vậy rộng, đặc biệt ở cổng ghi: tỉ lệ có căn cứ 8/9 của critic DeepSeek có khoảng tin cậy từ 56\% tới 98\%. Các ngưỡng $W/M$ ở Bảng~\ref{tab:wm} chỉ nên đọc như ước lượng thô.
+
+Dữ liệu quen thuộc với mô hình. Wikipedia nằm trong dữ liệu huấn luyện của các LLM, nên agent và critic có thể dựa vào hiểu biết sẵn có. Điều này làm yếu nhãn theo kết quả, và có thể làm critic dễ cho qua những điều ``nghe đúng''. Đề tài chưa có phép đo đóng sách, tức là hỏi thẳng mô hình mà không cho đồ thị hay văn bản, để biết mô hình tự trả lời được bao nhiêu câu.
+
+Đánh giá offline. Critic chưa được gắn vào agent đang chạy. Tác động lên câu trả lời chỉ là ước lượng với giả định bi quan rằng bị chặn thì agent phải dừng. Cách đánh giá từng bước cũng bỏ qua hiệu ứng dây chuyền: khi một bước bị chặn, các bước sau sẽ khác đi.
+
+Hiệu ứng lỗi bền vững gần như chưa được quan sát. Đề tài đặt vấn đề từ chỗ cạnh sai sẽ ở lại và làm hỏng các câu hỏi sau. Nhưng trong lần chạy này, chỉ 2 câu hỏi dùng lại cạnh do câu trước ghi. Đề tài vì vậy đo được critic chặn đúng hay sai từng phép ghi, nhưng chưa đo được một cạnh sai thật sự gây hại tới đâu về sau. Lập luận $W > M$ dựa trên thiết kế của hệ thống, chưa dựa trên số đo.
+
+Phạm vi của đáp án và của tình huống. Nhãn tự động cho bước đi không đạt kiểm tra, nên kết luận ở cổng đi dựa trên 100 nhãn người. Không có tình huống \lbl{STOP} nào ở câu so sánh, nên mọi kết luận về \lbl{STOP} chỉ áp dụng cho câu bridge. Các hành động đọc đoạn văn và xuất phát lại chưa đi qua cổng nào, trong khi ở nhiều trạng thái đó mới là hành động đúng.
+
+Dự đoán cho hai critic khác họ được viết sau khi đã có kết quả của critic DeepSeek. Ngưỡng của dự đoán lấy kết quả DeepSeek làm mốc, nên đây là kiểm tra độ lặp lại, không phải dự đoán độc lập.
+
+Một mô hình, một lần chạy, một bộ dữ liệu. Agent và bước trích xuất chỉ dùng một mô hình, chạy một lần với temperature bằng 0, trên 200 câu HotpotQA được chọn theo cụm nên thiên về thực thể phổ biến. Kết quả nên được hiểu là áp dụng cho nhóm agent đi trên đồ thị từng bước và có ghi bộ nhớ, trong điều kiện tương tự.
+
+Bộ quan hệ cố định. Giữ 96 quan hệ và từ chối khi không diễn đạt được nghĩa là một số sự kiện có thật, như nghề nghiệp, sẽ không bao giờ vào đồ thị. Đây là đánh đổi có chủ đích: đề tài ưu tiên đồ thị đúng hơn đồ thị đầy đủ.
+
+Chưa đo chi phí. Mục đích thực tế của critic là ngăn agent làm sai trước khi tốn công vô ích. Đề tài chưa đo critic tiết kiệm được bao nhiêu lời gọi hay bao nhiêu chi phí, vì việc đó cần chạy agent có gắn critic. Đề tài cũng chưa ghi lại chi phí bằng tiền của từng mô hình.
+
+\newpage
+
+% =====================================================================
+\section{Kết luận và hướng phát triển}
+\label{sec:conclusion}
+% =====================================================================
+
+\subsection{Kết luận}
+
+Đề tài nghiên cứu việc đặt hai cổng kiểm tra trước hai hành động của một agent đi trên đồ thị tri thức dùng chung: cổng đi trước mỗi bước đi theo cạnh, và cổng ghi trước mỗi lần ghi cạnh mới. Đề tài xây dựng đủ hệ thống, cho agent trả lời 200 câu hỏi HotpotQA, lưu mọi tình huống ở hai cổng, rồi chấm ba loại critic (luật, schema, LLM) trên các tình huống đó. Các giả thuyết được viết thành 11 dự đoán định lượng trước khi đo; 7 dự đoán đạt và 4 không đạt.
+
+Với câu hỏi 1, đáp án tự động cho bước đi chỉ đạt một phần. Quy tắc khớp với người ở mức vừa phải ($\kappa = 0{,}568$), dưới ngưỡng đặt trước, chủ yếu vì nó xét ``nằm trên đường'' bằng tên nút. Nhãn theo kết quả cũng không cứu được, vì mô hình đã biết sẵn phần lớn đáp án.
+
+Với câu hỏi 2, đáp án tự động cho phép ghi đáng tin ở các mục sai nhưng chưa đáng tin ở các mục đúng. Mục đúng của Re-DocRED được chọn theo một định nghĩa rộng hơn định nghĩa ``có căn cứ'' của đề tài.
+
+Với câu hỏi 3, critic LLM phân biệt bước đi tốt và xấu tốt hơn rõ rệt so với critic luật (macro-F1 0,68 so với 0,39), và kết quả lặp lại ở ba họ mô hình. Tuy vậy, dùng nó để chặn vẫn được ước lượng làm giảm tỉ lệ trả lời đúng.
+
+Với câu hỏi 4, critic LLM lọc phép ghi thiếu căn cứ tốt hơn hẳn critic luật và critic schema, nhất là ở các lỗi khó mà câu văn nhắc đủ hai tên. Trên phép ghi thật, nó nâng tỉ lệ có căn cứ của các cạnh được ghi từ 56\% lên 89\%, đổi lại chặn nhầm hơn một nửa số phép ghi đúng.
+
+Gộp lại, đề tài cho thấy critic LLM là người gác cổng tốt cho việc ghi vào đồ thị, nhưng ở việc đi trên đồ thị thì nên làm người gợi ý hơn là người chặn. Đề tài cũng cho thấy phần khó nhất của bài toán không nằm ở critic mà nằm ở đáp án: không có đáp án sẵn cho từng quyết định, và các cách sinh đáp án tự động đều có giới hạn mà chỉ nhãn người mới phát hiện được.
+
+\subsection{Hướng phát triển}
+
+
+Gắn critic vào cổng ghi của agent đang chạy. Đây là bước tự nhiên nhất, vì cổng ghi là nơi critic có cơ sở để có lợi. Thí nghiệm cần so agent có và không có critic ở cổng ghi, trên một chuỗi câu hỏi đủ dài để các câu sau thật sự dùng lại cạnh của câu trước. Khi đó đo được ba điều mà đánh giá offline chưa đo được: độ sạch của đồ thị theo thời gian, tác hại thật của một cạnh sai tới các câu hỏi sau (tức là giá trị của $W$), và chi phí mà critic tiết kiệm hay tốn thêm.
+
+Đổi cách dùng critic ở cổng đi. Thay vì chặn, critic có thể xếp hạng các cạnh, cảnh báo, hoặc chỉ chặn khi rất chắc chắn. Mỗi cách đều đo được bằng cùng bộ tình huống đã có.
+
+Làm lại phép đo theo kết quả. Dùng câu hỏi mà mô hình không trả lời được từ trí nhớ, ví dụ bằng cách đổi tên thực thể trong văn bản, và so với mốc ``đi tiếp nhưng không qua cạnh này'' thay cho ``dừng ngay''.
+
+Thêm người gán nhãn. Một người thứ hai gán độc lập một phần tập kiểm tra và bảng Re-DocRED, chỉ dựa trên bản hướng dẫn và không có trợ lý AI, là cách trực tiếp nhất để kiểm tra độ tin cậy của nhãn người.
+
+Đặt cổng ghi ở bước trích xuất. Đồ thị có 11.514 cạnh do bước trích xuất ghi vào, trong khi agent chỉ ghi 32 cạnh. Bước trích xuất hiện không qua cổng nào; chỉ có một dấu hiệu thô là 1.193 cạnh có tên đầu hoặc tên đuôi không xuất hiện trong câu nguồn. Giao diện cổng ghi dùng được ngay cho bước này, và số bộ ba lớn hơn hàng trăm lần sẽ giải quyết luôn vấn đề cỡ mẫu.
+
+Thử critic rẻ hơn cho cổng ghi. Các mô hình kiểm tra mệnh đề được huấn luyện riêng như MiniCheck~\cite{tang2024minicheck} có chi phí thấp hơn LLM lớn nhiều lần. Nếu đạt độ chính xác gần bằng trên bộ tình huống hiện có, chúng phù hợp hơn cho một cổng phải chạy ở mọi phép ghi.
+
+\newpage
+
+% =====================================================================
+\section*{Mã nguồn và dữ liệu}
+\addcontentsline{toc}{section}{Mã nguồn và dữ liệu}
+% =====================================================================
+
+Toàn bộ mã nguồn, dữ liệu đã dựng, nhật ký của agent, nhãn người, các dự đoán đặt trước và script sinh bảng kết quả của báo cáo này nằm tại:
+\begin{center}
+\url{https://github.com/DuongXD-27/dual-critic-graph}
+\end{center}
+Repository gồm thư viện \code{dcg/} (đồ thị, agent, hai cổng và các critic), thư mục \code{scripts/} (dựng đồ thị, chạy agent, dựng dữ liệu chấm, gán nhãn, chạy critic, đối chiếu dự đoán), tệp định nghĩa 96 quan hệ \code{data/manual/relations.json}, và tệp dự đoán \code{data/manual/predictions.json}. Các bảng ở Chương~5 được sinh bằng \code{scripts/report\_results.py} từ tệp kết quả, nên có thể tạo lại mà không cần gọi LLM.
+
+\newpage
+% =====================================================================
+%  TÀI LIỆU THAM KHẢO
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+
+\begin{thebibliography}{99}
+
+\bibitem{adam2024traceable}
+D.~Adam and T.~Kliegr.
+\newblock ``Traceable LLM-based Validation of Statements in Knowledge Graphs.''
+\newblock \emph{arXiv:2409.07507}, 2024.
+
+
+\bibitem{cohen1960kappa}
+J.~Cohen.
+\newblock ``A Coefficient of Agreement for Nominal Scales.''
+\newblock \emph{Educational and Psychological Measurement}, 20(1), 1960.
+
+
+\bibitem{dash2026mpbench}
+P.~Dash, T.~Ge, A.~Jain, T.~Shah, and Z.~Shang.
+\newblock ``From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks in LLM Agents.''
+\newblock \emph{arXiv:2606.04329}, 2026.
+
+
+\bibitem{edge2024graphrag}
+D.~Edge et al.
+\newblock ``From Local to Global: A Graph RAG Approach to Query-Focused Summarization.''
+\newblock \emph{arXiv:2404.16130}, 2024.
+
+
+\bibitem{fu2026evorag}
+Z.~Fu et al.
+\newblock ``EvoRAG: Making Knowledge Graph-based RAG Automatically Evolve through Feedback-driven Backpropagation.''
+\newblock \emph{arXiv:2604.15676}, 2026.
+
+
+\bibitem{heng2026re2docred}
+C.~K. Heng, S.~W. Tong, and J.~W.~W. Sheng.
+\newblock ``Re2-DocRED: Revisiting Revisited-DocRED for Joint Entity and Relation Extraction.''
+\newblock \emph{Proceedings of EACL (Volume 1: Long Papers)}, pp.~4585--4621, 2026.
+
+\bibitem{kamoi2024selfcorrection}
+R.~Kamoi et al.
+\newblock ``When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs.''
+\newblock \emph{Transactions of the Association for Computational Linguistics}, 2024.
+
+
+\bibitem{kwon2026safe}
+D.~Kwon, S.~Yoon, and S.~Hwang.
+\newblock ``SAFE: An LLM-as-Verifier Framework for Evidence-Grounded Multi-Hop Reasoning.''
+\newblock \emph{arXiv:2604.01993}, 2026.
+
+
+\bibitem{landis1977kappa}
+J.~R. Landis and G.~G. Koch.
+\newblock ``The Measurement of Observer Agreement for Categorical Data.''
+\newblock \emph{Biometrics}, 33(1), 1977.
+
+
+\bibitem{langchain2024graphtransformer}
+LangChain.
+\newblock ``LLMGraphTransformer.'' Thư viện \texttt{langchain-experimental}.
+\newblock Tài liệu API, \url{https://reference.langchain.com/v0.3/python/experimental/graph_transformers/langchain_experimental.graph_transformers.llm.LLMGraphTransformer.html}. Truy cập 11/2026.
+
+\bibitem{lau2026catrag}
+K.~H. Lau et al.
+\newblock ``Breaking the Static Graph: Context-Aware Traversal for Robust Retrieval-Augmented Generation.''
+\newblock \emph{Findings of ACL}, 2026. arXiv:2602.01965.
+
+
+\bibitem{lewis2020rag}
+P.~Lewis et al.
+\newblock ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.''
+\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+
+\bibitem{liu2025hoprag}
+H.~Liu et al.
+\newblock ``HopRAG: Multi-Hop Reasoning for Logic-Aware Retrieval-Augmented Generation.''
+\newblock \emph{Findings of ACL}, 2025. arXiv:2502.12442.
+
+
+\bibitem{llamaindex2024schema}
+LlamaIndex.
+\newblock ``Property Graph Index: SchemaLLMPathExtractor.''
+\newblock Tài liệu, \url{https://developers.llamaindex.ai/python/framework/module_guides/indexing/lpg_index_guide/}. Truy cập 11/2026.
+
+\bibitem{luo2026shadowmerge}
+Y.~Luo et al.
+\newblock ``ShadowMerge: A Novel Poisoning Attack on Graph-Based Agent Memory via Relation-Channel Conflicts.''
+\newblock \emph{arXiv:2605.09033}, 2026.
+
+
+\bibitem{ma2025tog2}
+S.~Ma et al.
+\newblock ``Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation.''
+\newblock \emph{International Conference on Learning Representations (ICLR)}, 2025. arXiv:2407.10805.
+
+\bibitem{li2011offline}
+L.~Li, W.~Chu, J.~Langford, X.~Wang.
+\newblock ``Unbiased Offline Evaluation of Contextual-bandit-based News Article Recommendation Algorithms.''
+\newblock \emph{Proceedings of the 4th ACM International Conference on Web Search and Data Mining (WSDM)}, 2011.
+
+\bibitem{rasmussen2025zep}
+P.~Rasmussen et al.
+\newblock ``Zep: A Temporal Knowledge Graph Architecture for Agent Memory.''
+\newblock \emph{arXiv:2501.13956}, 2025.
+
+\bibitem{regino2025curators}
+A.~G. Regino and J.~C. dos Reis.
+\newblock ``Can LLMs be Knowledge Graph Curators for Validating Triple Insertions?''
+\newblock \emph{Proceedings of the Workshop on Generative AI and Knowledge Graphs (GenAIK)}, pp.~87--99, 2025.
+
+
+\bibitem{safavi2020codex}
+T.~Safavi and D.~Koutra.
+\newblock ``CoDEx: A Comprehensive Knowledge Graph Completion Benchmark.''
+\newblock \emph{Proceedings of EMNLP}, 2020.
+
+
+\bibitem{sun2024tog}
+J.~Sun et al.
+\newblock ``Think-on-Graph: Deep and Responsible Reasoning of Large Language Model on Knowledge Graph.''
+\newblock \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+
+\bibitem{tan2022redocred}
+Q.~Tan et al.
+\newblock ``Revisiting DocRED -- Addressing the False Negative Problem in Relation Extraction.''
+\newblock \emph{Proceedings of EMNLP}, 2022.
+
+
+\bibitem{yang2018hotpotqa}
+Z.~Yang et al.
+\newblock ``HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering.''
+\newblock \emph{Proceedings of EMNLP}, 2018.
+
+
+\bibitem{yao2019docred}
+Y.~Yao et al.
+\newblock ``DocRED: A Large-Scale Document-Level Relation Extraction Dataset.''
+\newblock \emph{Proceedings of ACL}, 2019.
+
+\bibitem{yao2023react}
+S.~Yao et al.
+\newblock ``ReAct: Synergizing Reasoning and Acting in Language Models.''
+\newblock \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+
+\bibitem{zhang2024edc}
+B.~Zhang and H.~Soh.
+\newblock ``Extract, Define, Canonicalize: An LLM-based Framework for Knowledge Graph Construction.''
+\newblock \emph{Proceedings of EMNLP}, 2024.
+
+\bibitem{byrt1993pabak}
+T.~Byrt, J.~Bishop, and J.~B. Carlin.
+\newblock ``Bias, Prevalence and Kappa.''
+\newblock \emph{Journal of Clinical Epidemiology}, 46(5), 1993.
+
+\bibitem{gwet2008ac1}
+K.~L. Gwet.
+\newblock ``Computing Inter-Rater Reliability and Its Variance in the Presence of High Agreement.''
+\newblock \emph{British Journal of Mathematical and Statistical Psychology}, 61(1), 2008.
+
+\bibitem{lightman2024verify}
+H.~Lightman et al.
+\newblock ``Let's Verify Step by Step.''
+\newblock \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem{tang2024minicheck}
+L.~Tang, P.~Laban, and G.~Durrett.
+\newblock ``MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents.''
+\newblock \emph{Proceedings of EMNLP}, 2024.
+
+\bibitem{wang2024mathshepherd}
+P.~Wang et al.
+\newblock ``Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations.''
+\newblock \emph{Proceedings of ACL}, 2024.
+
+\bibitem{yue2023attrscore}
+X.~Yue et al.
+\newblock ``Automatic Evaluation of Attribution by Large Language Models.''
+\newblock \emph{Findings of EMNLP}, 2023.
+
+\bibitem{zhang2026amac}
+G.~Zhang et al.
+\newblock ``Adaptive Memory Admission Control for LLM Agents.''
+\newblock \emph{ICLR 2026 Workshop MemAgent}, 2026. arXiv:2603.04549.
+
+\bibitem{zhang2026consistencygate}
+Y.~Zhang and S.~Li.
+\newblock ``ConsistencyGate: Preventing Memory Contamination in LLM Agents via Self-Consistency Admission Control.''
+\newblock \emph{arXiv:2607.22962}, 2026.
+
+\bibitem{rashkin2023ais}
+H.~Rashkin et al.
+\newblock ``Measuring Attribution in Natural Language Generation Models.''
+\newblock \emph{Computational Linguistics}, 49(4):777--840, 2023.
+
+\bibitem{efron1993bootstrap}
+B.~Efron, R.~J.~Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, 1993.
+
+\bibitem{mcnemar1947}
+Q.~McNemar.
+\newblock ``Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages.''
+\newblock \emph{Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem{wilson1927}
+E.~B.~Wilson.
+\newblock ``Probable Inference, the Law of Succession, and Statistical Inference.''
+\newblock \emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\end{thebibliography}
+
+\end{document}

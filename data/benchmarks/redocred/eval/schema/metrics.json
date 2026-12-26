@@ -1,0 +1,144 @@
+{
+  "gates": "schema",
+  "name": "schema",
+  "construction": {
+    "n_items": 300,
+    "n_labeled": 300,
+    "pred": {
+      "REJECT": 66,
+      "ACCEPT": 234
+    },
+    "reason_codes": {
+      "NOT_STATED": 52,
+      "WRONG_RELATION": 4,
+      "SUPPORTED": 234,
+      "NOT_ENTITY": 10
+    },
+    "parse_errors": 0,
+    "vs_human": {
+      "n": 300,
+      "accuracy": 0.54,
+      "macro_f1": 0.534,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.419,
+          "recall": 0.98,
+          "f1": 0.587,
+          "support": 100
+        },
+        "REJECT": {
+          "precision": 0.97,
+          "recall": 0.32,
+          "f1": 0.481,
+          "support": 200
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 98,
+        "gold=ACCEPT / pred=REJECT": 2,
+        "gold=REJECT / pred=ACCEPT": 136,
+        "gold=REJECT / pred=REJECT": 64
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.54,
+          0.483,
+          0.597
+        ],
+        "macro_f1": [
+          0.534,
+          0.476,
+          0.591
+        ]
+      }
+    },
+    "reject_rate_by_human_label": {
+      "SUPPORTED": "2/100",
+      "UNSUPPORTED": "25/50",
+      "WRONG": "39/150"
+    },
+    "correct_by_cell": {
+      "NOT_STATED/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "25/25"
+      },
+      "NOT_STATED/hard": {
+        "correct": "0/25",
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.133
+        ],
+        "reason_code_match": "0/25"
+      },
+      "SUPPORTED/-": {
+        "correct": "98/100",
+        "rate": 0.98,
+        "ci95": [
+          0.93,
+          0.994
+        ],
+        "reason_code_match": "98/100"
+      },
+      "WRONG_DIRECTION/easy": {
+        "correct": "6/25",
+        "rate": 0.24,
+        "ci95": [
+          0.115,
+          0.434
+        ],
+        "reason_code_match": "0/25"
+      },
+      "WRONG_DIRECTION/hard": {
+        "correct": "0/25",
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.133
+        ],
+        "reason_code_match": "0/25"
+      },
+      "WRONG_ENTITY/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "0/25"
+      },
+      "WRONG_ENTITY/hard": {
+        "correct": "0/25",
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.133
+        ],
+        "reason_code_match": "0/25"
+      },
+      "WRONG_RELATION/easy": {
+        "correct": "7/25",
+        "rate": 0.28,
+        "ci95": [
+          0.143,
+          0.476
+        ],
+        "reason_code_match": "4/25"
+      },
+      "WRONG_RELATION/hard": {
+        "correct": "1/25",
+        "rate": 0.04,
+        "ci95": [
+          0.007,
+          0.195
+        ],
+        "reason_code_match": "0/25"
+      }
+    }
+  }
+}

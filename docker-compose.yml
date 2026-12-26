@@ -1,0 +1,46 @@
+name: dual-critic-graph
+
+# Chạy toàn bộ hệ thống:   docker compose up --build
+#   http://localhost:8000        giao diện + http://localhost:8000/docs (tài liệu API)
+#   http://localhost:7474        Neo4j Browser (đăng nhập neo4j / NEO4J_PASSWORD trong .env)
+# Chỉ chạy CSDL đồ thị (để chạy script từ máy, vd. run_agent.py):   docker compose up -d neo4j
+services:
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7474:7474"               # Neo4j Browser
+      - "7687:7687"               # Bolt: script trên máy dùng DCG_GRAPH_DB=neo4j://localhost:7687
+    environment:
+      - NEO4J_AUTH=neo4j/${NEO4J_PASSWORD:?đặt NEO4J_PASSWORD (ít nhất 8 ký tự) trong .env}
+      - NEO4J_server_memory_heap_max__size=1G
+      - NEO4J_server_memory_pagecache_size=512M
+    volumes:
+      - neo4j-data:/data          # dữ liệu Neo4j giữ qua các lần khởi động lại
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' || exit 1"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+  app:
+    build: .
+    image: dual-critic-graph:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data          # dữ liệu của repo: benchmark, lượt chạy, nhãn, SQLite (data/app/)
+    env_file:
+      - path: .env                # OPENCODE_API_KEY, NEO4J_PASSWORD, ...
+        required: false
+    environment:
+      - DCG_DEFAULT_RUN=${DCG_DEFAULT_RUN:-shared-v2}
+      - DCG_GRAPH_DB=neo4j://neo4j:7687   # trong mạng docker, Neo4j tên là "neo4j" (ghi đè giá trị trong .env)
+    depends_on:
+      neo4j:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  neo4j-data:

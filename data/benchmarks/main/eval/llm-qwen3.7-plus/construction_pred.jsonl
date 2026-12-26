@@ -1,0 +1,32 @@
+{"id": "c-000", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states he is an 'Argentine footballer', supporting his citizenship of Argentina.", "parse_error": false}
+{"id": "c-001", "pred": "REJECT", "reason_code": "NO_EVIDENCE", "reason": "The evidence does not mention Free Range Films or state it is the production company.", "parse_error": false}
+{"id": "c-003", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Kevin Loader is a co-owner of Free Range Films.", "parse_error": false}
+{"id": "c-005", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Kevin Loader runs the production company Free Range Films, making it his employer.", "parse_error": false}
+{"id": "c-006", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence states he is team president, not head of government.", "parse_error": false}
+{"id": "c-007", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Lari White was a winner on \"You Can Be a Star\", meaning she participated in it.", "parse_error": false}
+{"id": "c-008", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Viglen provides IT products and services, matching the relation.", "parse_error": false}
+{"id": "c-009", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Tyler Bunch acted in Red Dead Redemption.", "parse_error": false}
+{"id": "c-010", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions Saint Peter's College, not The Collegiate School of St Peter, requiring extra inference.", "parse_error": false}
+{"id": "c-011", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Jay Lender was a writer for SpongeBob SquarePants.", "parse_error": false}
+{"id": "c-012", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Micah Wright was a writer for SpongeBob SquarePants.", "parse_error": false}
+{"id": "c-013", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Lord Combermere was the last governor of Sheerness.", "parse_error": false}
+{"id": "c-014", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions shooting above 50-40-90, but does not explicitly state membership in the 50-40-90 club.", "parse_error": false}
+{"id": "c-015", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The species is a child of the genus, not the parent taxon.", "parse_error": false}
+{"id": "c-016", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions the species but does not state its parent taxon.", "parse_error": false}
+{"id": "c-020", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Musschenbroek invented the Tribometer, supporting the creator relation and direction.", "parse_error": false}
+{"id": "c-021", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Against Me! is based in Gainesville, confirming the location.", "parse_error": false}
+{"id": "c-023", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states he was drafted by the Chicago Bulls, confirming he was a member of the team.", "parse_error": false}
+{"id": "c-024", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Canobie Lake is located in the town of Salem, New Hampshire.", "parse_error": false}
+{"id": "c-025", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states that 'Shukratara' is a song by Arun Date, supporting the notable work relation.", "parse_error": false}
+{"id": "c-027", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states Boght Corners is in Colonie, not Albany County, requiring extra inference.", "parse_error": false}
+{"id": "c-029", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states Latham is in Colonie, not Albany County.", "parse_error": false}
+{"id": "c-030", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states it was recorded at the Westgate Las Vegas Resort & Casino.", "parse_error": false}
+{"id": "c-031", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states the play portrays the life of A. E. Housman, making him a character.", "parse_error": false}
+{"id": "c-032", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions the story in the collection's paragraph but does not explicitly state the part-of relation.", "parse_error": false}
+{"id": "c-033", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "William Randolph Hearst is a person, not an organization as required by P108.", "parse_error": false}
+{"id": "c-034", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the floor sessions are held in Saint Paul, confirming its location.", "parse_error": false}
+{"id": "c-037", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The head is a song, but P1441 is for characters or fictional entities.", "parse_error": false}
+{"id": "c-038", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions 'American', requiring extra inference to conclude 'United States'.", "parse_error": false}
+{"id": "c-039", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Hoffmann masterminded the defeat at Tannenberg, confirming his participation in the battle.", "parse_error": false}
+{"id": "c-041", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Shirley Breeden won her term by upsetting incumbent Joe Heck, meaning she replaced him.", "parse_error": false}
+{"id": "c-042", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Brown University is a private research university.", "parse_error": false}

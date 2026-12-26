@@ -1,0 +1,57 @@
+{
+  "labeled": 50,
+  "agree_gate_level": 45,
+  "label_error_rate": 0.1,
+  "agree_ci95": [
+    0.786,
+    0.957
+  ],
+  "by_cell": {
+    "NOT_STATED/easy": "5/5",
+    "NOT_STATED/hard": "6/6",
+    "SUPPORTED/-": "3/8",
+    "WRONG_DIRECTION/easy": "5/5",
+    "WRONG_DIRECTION/hard": "5/5",
+    "WRONG_ENTITY/easy": "6/6",
+    "WRONG_ENTITY/hard": "5/5",
+    "WRONG_RELATION/easy": "5/5",
+    "WRONG_RELATION/hard": "5/5"
+  },
+  "disagreements": [
+    {
+      "id": "x-147",
+      "cell": "SUPPORTED/-",
+      "built": "SUPPORTED",
+      "human": "UNSUPPORTED",
+      "note": null
+    },
+    {
+      "id": "x-189",
+      "cell": "SUPPORTED/-",
+      "built": "SUPPORTED",
+      "human": "WRONG",
+      "note": null
+    },
+    {
+      "id": "x-036",
+      "cell": "SUPPORTED/-",
+      "built": "SUPPORTED",
+      "human": "UNSUPPORTED",
+      "note": "câu bị cắt đầu"
+    },
+    {
+      "id": "x-067",
+      "cell": "SUPPORTED/-",
+      "built": "SUPPORTED",
+      "human": "UNSUPPORTED",
+      "note": null
+    },
+    {
+      "id": "x-084",
+      "cell": "SUPPORTED/-",
+      "built": "SUPPORTED",
+      "human": "UNSUPPORTED",
+      "note": null
+    }
+  ]
+}

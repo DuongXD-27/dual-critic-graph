@@ -1,0 +1,70 @@
+{
+  "corpus": {
+    "questions": 200,
+    "types": {
+      "bridge": 149,
+      "comparison": 51
+    },
+    "paragraphs_total": 1994,
+    "paragraphs_unique": 1839,
+    "titles_shared_by_2plus_questions": 137,
+    "questions_whose_evidence_paragraph_is_in_another_question": 98,
+    "selection": "cluster",
+    "seed": 0,
+    "title_conflicts": []
+  },
+  "prompt_version": "extract-shared",
+  "llm": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "temperature": 0.0
+  },
+  "per_call": 1,
+  "workers": 8,
+  "requests": 1839,
+  "paragraph_skipped_then_retried": 0,
+  "llm_stats": {
+    "calls": 1839,
+    "cache_hits": 0,
+    "prompt_tokens": 4670479,
+    "completion_tokens": 7257194
+  },
+  "nodes": 9599,
+  "edges": 11514,
+  "raw_triples": 11900,
+  "dropped": 15,
+  "suspect": 1193,
+  "parse_errors": 0,
+  "linking": {
+    "exact_title": 9562,
+    "not_a_title": 13909,
+    "current_title": 65,
+    "unique_stripped_title": 232,
+    "ambiguous": 22
+  },
+  "mean_sf_coverage": 0.839,
+  "top10_node_degree": [
+    269,
+    181,
+    55,
+    54,
+    48,
+    42,
+    39,
+    37,
+    36,
+    33
+  ],
+  "top10_hubs": [
+    "United States",
+    "film",
+    "song",
+    "album",
+    "Bobby Mehta",
+    "single",
+    "studio album",
+    "book",
+    "Canada",
+    "The Simpsons"
+  ]
+}

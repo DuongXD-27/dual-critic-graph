@@ -1,0 +1,21 @@
+{
+  "build_version": "redocred-ctrl-2026-12",
+  "source": "data/raw/re-docred/data/test_revised.json",
+  "checked_against": "data/raw/re2-docred-main/dataset/re2docred_test_re.json",
+  "seed": 0,
+  "docs": 500,
+  "positive_candidates": 3086,
+  "cells": {
+    "NOT_STATED/easy": 25,
+    "NOT_STATED/hard": 25,
+    "SUPPORTED": 100,
+    "WRONG_DIRECTION/easy": 25,
+    "WRONG_DIRECTION/hard": 25,
+    "WRONG_ENTITY/easy": 25,
+    "WRONG_ENTITY/hard": 25,
+    "WRONG_RELATION/easy": 25,
+    "WRONG_RELATION/hard": 25
+  },
+  "n": 300,
+  "per_doc_cap": 3
+}

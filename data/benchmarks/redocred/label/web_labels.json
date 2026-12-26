@@ -1,0 +1,254 @@
+{
+ "audit": {
+  "x-107": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-223": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-087": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "x-227": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "x-014": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-025": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-184": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_ENTITY",
+   "ghi_chu": ""
+  },
+  "x-066": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "x-281": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "x-230": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-159": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-228": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "x-071": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-156": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-147": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "x-008": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "x-274": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-271": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "x-252": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "x-203": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-037": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-189": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-015": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_ENTITY",
+   "ghi_chu": ""
+  },
+  "x-282": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "x-068": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-181": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-205": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-104": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "x-105": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "x-188": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "x-295": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-033": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_ENTITY",
+   "ghi_chu": ""
+  },
+  "x-092": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-005": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_ENTITY",
+   "ghi_chu": ""
+  },
+  "x-036": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": "câu bị cắt đầu"
+  },
+  "x-001": {
+   "nhan": "WRONG",
+   "loai_loi": "NOT_ENTITY",
+   "ghi_chu": ""
+  },
+  "x-099": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_ENTITY",
+   "ghi_chu": ""
+  },
+  "x-185": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-193": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "x-294": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-067": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "x-279": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-084": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "x-164": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-192": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "x-138": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-041": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_ENTITY",
+   "ghi_chu": ""
+  },
+  "x-233": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_ENTITY",
+   "ghi_chu": ""
+  },
+  "x-297": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "x-197": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  }
+ }
+}

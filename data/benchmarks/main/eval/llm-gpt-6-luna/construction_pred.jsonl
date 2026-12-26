@@ -1,0 +1,32 @@
+{"id": "c-000", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "“Argentine footballer” does not explicitly state that he is a citizen of Argentina.", "parse_error": false}
+{"id": "c-001", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence identifies the film but does not state that Free Range Films produced it.", "parse_error": false}
+{"id": "c-003", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence identifies Kevin Loader as a co-owner of Free Range Films.", "parse_error": false}
+{"id": "c-005", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says he co-owns and runs the company, not that it employs him.", "parse_error": false}
+{"id": "c-006", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence identifies Mike Holmgren as team president, not as the organization's head of government.", "parse_error": false}
+{"id": "c-007", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence says Lari White was a winner on the talent competition, explicitly establishing participation.", "parse_error": false}
+{"id": "c-008", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says Viglen provides IT products and services, not that it produces them.", "parse_error": false}
+{"id": "c-009", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says he appeared in the video game, not that he was a cast member in a film, TV show, or play.", "parse_error": false}
+{"id": "c-010", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence names Saint Peter's College, but does not state that it is The Collegiate School of St Peter.", "parse_error": false}
+{"id": "c-011", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly identifies Jay Lender as a writer for SpongeBob SquarePants.", "parse_error": false}
+{"id": "c-012", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says Micah Wright was a writer for the show, not specifically its screenplay or script writer.", "parse_error": false}
+{"id": "c-013", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence names only Lord Combermere, not Stapleton Cotton, 1st Viscount Combermere.", "parse_error": false}
+{"id": "c-014", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states he shot above 50–40–90, not that he was a member of the 50–40–90 club.", "parse_error": false}
+{"id": "c-015", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence identifies Chamelaucium uncinatum as a species of the genus Chamelaucium; P171 points from species to higher taxon.", "parse_error": false}
+{"id": "c-016", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The sentence identifies Chamelaucium uncinatum as a species but does not explicitly state Chamelaucium as its parent taxon.", "parse_error": false}
+{"id": "c-020", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says Musschenbroek invented the tribometer, not that he created it under P170.", "parse_error": false}
+{"id": "c-021", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly describes Against Me! as Gainesville-based.", "parse_error": false}
+{"id": "c-023", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says the Chicago Bulls drafted him, not that he played for or was a member of the team.", "parse_error": false}
+{"id": "c-024", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence says Canobie Lake is in the towns of Salem and Windham in southern New Hampshire.", "parse_error": false}
+{"id": "c-025", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says the song is by Date and popular, but does not state it is a work he is known for.", "parse_error": false}
+{"id": "c-027", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states Colonie, not Albany County; the relationship between them is not provided.", "parse_error": false}
+{"id": "c-029", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states Latham is located in Colonie, not Albany County.", "parse_error": false}
+{"id": "c-030", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states that “For Adults Only” was recorded at the Westgate Las Vegas Resort & Casino.", "parse_error": false}
+{"id": "c-031", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says the play portrays Housman's life, not that he appears as a character.", "parse_error": false}
+{"id": "c-032", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states an award connection, not that the story is part of The Wind's Twelve Quarters.", "parse_error": false}
+{"id": "c-033", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "William Randolph Hearst is a person, not an organization as required for P108.", "parse_error": false}
+{"id": "c-034", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence places floor sessions in Saint Paul, not the House itself.", "parse_error": false}
+{"id": "c-037", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says the song was released for a Drive re-release, not that it appears in the film.", "parse_error": false}
+{"id": "c-038", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "“American” describes the film, but the evidence does not explicitly identify the United States as its country of origin.", "parse_error": false}
+{"id": "c-039", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence says Hoffmann masterminded a defeat at Tannenberg, not explicitly that he took part in the battle.", "parse_error": false}
+{"id": "c-041", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The sentence says she upset Joe Heck in an election, but does not state that she replaced him.", "parse_error": false}
+{"id": "c-042", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly identifies Brown University as a private research university.", "parse_error": false}

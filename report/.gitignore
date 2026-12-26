@@ -1,0 +1,11 @@
+# Tệp sinh ra khi biên dịch LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.xdv
+*.synctex.gz
+*.bbl
+*.blg

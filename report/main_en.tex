@@ -1,0 +1,1259 @@
+% !TEX program = xelatex
+% =====================================================================
+%  IT5024E Graduation Research 2 report (English version)
+%  Biên dịch bằng XeLaTeX (Overleaf: Menu → Compiler → XeLaTeX)
+%    latexmk -xelatex main.tex
+% =====================================================================
+\documentclass[12pt]{article}
+
+% ---------------- Fonts ----------------
+\usepackage{fontspec}
+% Có Times New Roman (Windows) thì dùng; không có (Overleaf, Linux) thì dùng TeX Gyre Termes
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+     ItalicFont=*-italic, BoldItalicFont=*-bolditalic]}
+\usepackage[fontsize=13pt]{scrextend}
+
+% ---------------- Bố cục trang ----------------
+\usepackage[paperheight=29.7cm,paperwidth=21cm,
+  right=2cm,left=3cm,top=2cm,bottom=2.5cm]{geometry}
+\usepackage{indentfirst}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em} % tránh tràn lề khi có từ mã dài
+
+% ---------------- Toán ----------------
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{bm}
+
+% ---------------- Thuật toán ----------------
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+
+% ---------------- Bảng, hình ----------------
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, arrows.meta}
+
+% ---------------- Hộp, mã ----------------
+\usepackage{tcolorbox}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small, breaklines=true, columns=fullflexible}
+
+% ---------------- Hyperref để cuối ----------------
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+% ---------------- Tên gọi tiếng Việt ----------------
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\refname}{References}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Table}
+\renewcommand{\appendixname}{Appendix}
+\floatname{algorithm}{Algorithm}
+\algrenewcommand\algorithmicif{\textbf{if}}
+\algrenewcommand\algorithmicthen{\textbf{then}}
+\algrenewcommand\algorithmicelse{\textbf{else}}
+\algrenewcommand\algorithmicreturn{\textbf{return}}
+\algrenewcommand\algorithmicfunction{\textbf{function}}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+
+% ---------------- Ký hiệu dùng trong bài ----------------
+\newcommand{\cmark}{\checkmark}
+\newcommand{\xmark}{$\times$}
+\newcommand{\pmark}{$\sim$}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\lbl}[1]{\textsf{#1}} % nhãn ACCEPT / REJECT / STOP
+
+% Ô đánh dấu phần chưa viết (xoá khi viết xong)
+\newcommand{\chuaviet}[1]{%
+\begin{tcolorbox}[colback=gray!8, colframe=gray!45, boxrule=0.4pt, arc=1pt]
+\textit{[Missing] #1}
+\end{tcolorbox}}
+
+% Số liệu của tập kiểm tra (gán mù) do scripts/report_results.py sinh ra; chưa có thì hiện ô "chưa viết".
+\IfFileExists{results_auto_en.tex}{\input{results_auto_en.tex}}{}
+\providecommand{\ResultsReady}{0}
+\providecommand{\PredPassed}{?}\providecommand{\PredTotal}{10}
+\providecommand{\TabPredCheck}{\chuaviet{Run scripts/finalize\_results.py.}}
+\providecommand{\TabTestKappa}{\chuaviet{Run scripts/finalize\_results.py.}}
+\providecommand{\TabTestConfusion}{}
+\providecommand{\TabTestCritics}{\chuaviet{Run scripts/finalize\_results.py.}}
+\providecommand{\TabTestCons}{\chuaviet{Run scripts/finalize\_results.py.}}
+\providecommand{\TabAudit}{\chuaviet{Run scripts/finalize\_results.py.}}
+\providecommand{\TabRedocredCritics}{\chuaviet{Run scripts/finalize\_results.py.}}
+\providecommand{\PredFailed}{?}
+
+\begin{document}
+
+% =====================================================================
+%  COVER PAGE
+% =====================================================================
+\begin{titlepage}
+\hypersetup{pageanchor=false}
+\begin{tikzpicture}[overlay, remember picture]
+\draw[line width=3pt]
+    ($ (current page.north west) + (3.0cm,-2.0cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.0cm,2.5cm) $);
+\draw[line width=0.5pt]
+    ($ (current page.north west) + (3.1cm,-2.1cm) $)
+    rectangle
+    ($ (current page.south east) + (-2.1cm,2.6cm) $);
+\end{tikzpicture}
+\begin{center}
+\vspace{-6pt}
+{\fontsize{12pt}{15pt}\selectfont HANOI UNIVERSITY OF SCIENCE AND TECHNOLOGY} \\[2pt]
+\textbf{\fontsize{13pt}{16pt}\selectfont SCHOOL OF INFORMATION AND COMMUNICATIONS TECHNOLOGY}
+
+\vspace{0.6cm}
+\IfFileExists{image/logo.png}{%
+  \includegraphics[width=1.53cm,height=2.26cm]{image/logo.png}%
+}{%
+  \fbox{\parbox[c][2.26cm][c]{1.53cm}{\centering\tiny logo}}%
+}
+
+\vspace{1.5cm}
+{\fontsize{14pt}{17pt}\selectfont IT5024E -- GRADUATION RESEARCH 2} \\[12pt]
+\textbf{\fontsize{16pt}{19pt}\selectfont PROJECT REPORT}
+\end{center}
+
+\vspace{1.6cm}
+\hspace{6pt}\textbf{\fontsize{14pt}{17pt}\selectfont Title:}
+\begin{center}
+\begin{minipage}{0.9\textwidth}
+\centering
+\textbf{\fontsize{15pt}{23pt}\selectfont DUAL-STAGE VERIFICATION FOR SELF-UPDATING AGENTIC GRAPHRAG: BENCHMARKING TRAVERSAL AND CONSTRUCTION CRITICS}
+\end{minipage}
+
+\vspace{2.6cm}
+\begin{tabular}{l l l}
+  \fontsize{14pt}{17pt}\selectfont Student: & \fontsize{14pt}{17pt}\selectfont NGUYEN TUAN DUONG & \fontsize{14pt}{17pt}\selectfont 20235924 \\[6pt]
+  \fontsize{14pt}{17pt}\selectfont Supervisor: & \fontsize{14pt}{17pt}\selectfont Dr. NGUYEN DUC ANH & \\
+\end{tabular}
+
+\vfill
+{\fontsize{14pt}{17pt}\selectfont HANOI, 12-2026}
+\end{center}
+\vspace{1.2cm}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+% =====================================================================
+\section{Introduction}
+\label{sec:intro}
+% =====================================================================
+
+\subsection{Research area}
+
+Large language models (LLMs) can now answer a very wide range of questions. They still have two well-known weaknesses. Their knowledge stops at training time, and they sometimes make up information that sounds plausible but has no basis. A common way to reduce both weaknesses is retrieval-augmented generation (RAG)~\cite{lewis2020rag}: before answering, the system finds relevant passages and gives them to the model to read.
+
+RAG retrieves each passage on its own, so it struggles with questions that need several facts to be linked. Take the question ``In what year was the club that Bob Johnson played for founded?''. The passage about Bob Johnson does not give the founding year. The passage about the club does not mention Bob Johnson. Only after reading the first passage does one know which second passage to look for. GraphRAG~\cite{edge2024graphrag} handles this with a knowledge graph. An LLM reads all the documents in advance, extracts triples of the form (entity, relation, entity), and links them into a graph. When answering, the system follows edges from one entity to the next.
+
+The original GraphRAG retrieves through a fixed procedure: find a few entities that match the question, then take the part of the graph around them. This retrieves too much for simple questions and too little for questions that need several hops, because the system does not know in advance which way to go. Agentic GraphRAG solves this by letting an LLM-based agent~\cite{yao2023react, sun2024tog} decide each step itself: look at the edges around the current node, choose an edge to follow, read more text when needed, and stop when it has enough information.
+
+In parallel, memory systems for agents such as Zep~\cite{rasmussen2025zep} use a graph as long-term memory and keep updating it as new information arrives, instead of building it once and leaving it unchanged. This project combines the two directions and calls the result self-updating Agentic GraphRAG. The agent both walks on the graph and is allowed to write to it: when it finds that the graph lacks a fact, it rereads the source text and writes a new edge. That edge is kept for later questions. Because an automatically built graph always has gaps, this ability also lets the graph be patched gradually as it is used.
+
+\subsection{Problem}
+
+The agent in Agentic GraphRAG does two kinds of work: walking on the graph and writing to the graph. Both can go wrong, but the consequences differ.
+
+A wrong step makes the agent lose its way, costs extra LLM calls, and may spoil the answer it is looking for. The damage stays within that question.
+
+\newpage
+A wrong write is different. The wrong edge becomes part of the shared memory. Every later question that passes through that spot can be affected, and a later agent has no reason to doubt an edge that is already in the graph. Studies of agent memory have shown that false information, once written, is retrieved and makes the agent answer wrongly~\cite{luo2026shadowmerge, dash2026mpbench}. However, these studies consider an attacker who plants false information on purpose. A more common but less studied case is the agent writing something wrong by itself during normal work.
+
+A natural way to reduce the risk is to place a checker, called a critic, before each action. Related work has covered parts of this idea (Chapter~2). Some work checks triples before they enter a graph~\cite{regino2025curators, zhang2026consistencygate}. Some work checks each reasoning step~\cite{kwon2026safe, lightman2024verify}. But three gaps remain.
+
+\textbf{No one checks both kinds of action on the same graph.} No existing work checks both the steps taken on a graph and the writes into that same graph, on a graph shared across many questions, with errors made by the agent itself rather than planted by people.
+
+\textbf{There is no ready-made answer key for each decision.} Question-answering datasets such as HotpotQA~\cite{yang2018hotpotqa} only give the final answer and the supporting sentences. They do not say ``at this node, following this edge is right or wrong'', nor whether a particular write is supported. Without an answer key, one cannot measure how good a critic is.
+
+\textbf{Blocking correctly does not always help.} Every critic blocks some things by mistake. Wrongly blocking a good step can stop the agent from finding the answer. Wrongly blocking a good write only leaves one edge missing from the graph. Because the cost of a wrong block differs, the two gates may need different critics and must be studied separately.
+
+\subsection{Approach}
+
+The project places two checkpoints, called \textbf{gates}, before the agent's two kinds of action.
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \textbf{The Traversal gate} stands before each step along an edge. The critic at this gate chooses one of three decisions: let the agent go (\lbl{ACCEPT}), block it (\lbl{REJECT}), or report that there is already enough evidence to answer (\lbl{STOP}).
+\item \textbf{The Construction gate} stands before each edge write. The critic at this gate accepts or blocks the write. The principle of this gate is: a fact that is true in the real world but not stated by the evidence the agent submits must still not be written.
+\end{itemize}
+At each gate, the project compares critics from cheap to expensive: a rule-based critic, a critic that checks entity types (schema), and a critic that uses an LLM to read the evidence.
+
+\newpage
+The focus of the project is not how many questions the agent answers correctly, but \textbf{whether the critics make the right decisions}. To measure this, the project separates running the agent from scoring the critics. First, the agent answers 200 questions as usual, with no critic blocking anything. Each time the agent is about to follow or write an edge, the system takes a snapshot of the whole situation: the question, what the agent already knows, and the action it intends to take. Then the recorded situations are given to each critic. The critic must say accept or block, and its decision is compared with the answer key.
+
+This approach is called offline evaluation: an algorithm is scored on data recorded in advance rather than on a running system~\cite{li2011offline}. It has two advantages. All critics are scored on the same set of situations, so the comparison is fair. And trying a new critic does not require rerunning the agent. The cost is that the project does not yet see how a critic changes the agent's behavior when it really blocks. Plugging the critics into a running agent belongs to next semester's project.
+
+The project asks four research questions. The first two ask whether a reliable ``exam'' for the critics can be built. The last two ask how well the critics do on that exam.
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \textbf{Question 1:} Can reliable answer labels be generated automatically for each Traversal step?
+\item \textbf{Question 2:} Can reliable answer labels be generated automatically for each Construction write?
+\item \textbf{Question 3:} At the traversal gate, does an LLM critic separate good steps from bad ones better than a rule-based critic?\\
+\textit{Hypothesis:} yes. The rule critic only checks a necessary condition (for example, whether an entity name appears), so it blocks many bad steps but also wrongly blocks many good ones. The LLM critic can read the question, so it wrongly blocks fewer.
+\item \textbf{Question 4:} At the construction gate, does an LLM critic filter unsupported writes better than the rule and schema critics?\\
+\textit{Hypothesis:} yes, especially for hard errors, where both entity names appear in the sentence but the sentence does not state the relation. Easy errors can be caught by the cheap critics too.
+\end{itemize}
+
+The scope of the experiments is as follows. The data come from HotpotQA~\cite{yang2018hotpotqa}, a set of questions that need two facts to be linked. In the \textit{distractor} setting used here, each question comes with 10 Wikipedia paragraphs: 2 contain the information needed to answer, and the other 8 have similar content and are added as distractors. The project takes 200 questions from the dev set. Pooling the paragraphs of these 200 questions and removing duplicates gives 1,839 paragraphs.
+
+From these 1,839 paragraphs, the project builds one shared graph for all 200 questions, instead of one graph per question. The reason: if each question had its own graph, the graph would be thrown away after answering. A wrongly written edge would never be reused by another question, so persistent errors, the very thing the project wants to study, could not happen.
+
+\subsection{Contributions}
+
+The project makes three contributions.
+
+\subsubsection*{First, an exam for critics built from the agent's real behavior}
+Each time the agent is about to follow or write an edge, the system records the situation in a fixed format: the question, what the agent already knows, the intended action and the accompanying evidence. These situations, together with answer labels, form the dataset for scoring critics. Because a critic reads only this format, trying a new critic does not require rerunning the agent. The project did exactly this with two critics from the Qwen and GPT families. Plugging a critic into a running agent later will not require rewriting it either.
+
+At each gate, the project uses two complementary kinds of data. The main kind is real situations labeled by hand. They reflect the errors the agent actually makes, but there are few of them. The secondary kind makes up for that weakness. At the traversal gate, all situations are labeled automatically by a rule derived from HotpotQA's supporting sentences. At the construction gate, the project also builds writes from Re-DocRED~\cite{tan2022redocred}, a human-annotated relation dataset, covering all error types at two difficulty levels. The real data already show that the problem is real: without a gate, almost half of the agent's writes (14/32) are unsupported or wrong.
+
+\subsubsection*{Second, an evaluation of the critics at both gates}
+At the traversal gate, the LLM critic is clearly better than the rule critic when scored against human labels (macro-F1 0.68 vs.\ 0.39; McNemar test $p = 0.016$). Two critics from other model families give similar results (0.72 and 0.73), so this finding is not specific to one model. At the construction gate, the LLM critic raises the share of supported writes among those it accepts from 56\% to 89\%. The price is wrongly blocking 10 of 18 good writes. The project uses decision theory to show when that price is worth paying: when a wrong edge does more harm than a missing one.
+
+\subsubsection*{Third, useful negative results}
+The rule labels for Traversal agree with humans only moderately ($\kappa = 0.57$), below the pre-registered threshold, and they do not predict whether the agent will answer correctly either. The official answer for the traversal gate therefore relies on human labels. In addition, estimates from rollouts show that blocking at the traversal gate lowers answer accuracy by about 6.2 percentage points with the rule critic and 4.6 points with the LLM critic, assuming a blocked agent must answer immediately. This matches the theoretical analysis: at the traversal gate, a wrong block costs more than a wrong pass, and the construction gate is where critics clearly help.
+
+
+\newpage
+
+% =====================================================================
+\section{Background and Related Work}
+\label{sec:background}
+% =====================================================================
+
+This chapter introduces the concepts used in the project, then places the project next to the closest related work.
+
+% ---------------------------------------------------------------------
+\subsection{Knowledge graphs, GraphRAG and agents}
+\label{sec:bg-graph}
+
+\textbf{Knowledge graphs.} A knowledge graph stores knowledge as triples (head entity, relation, tail entity). For example, the sentence ``Bob Johnson played for Derry City F.C.'' gives the triple (Bob Johnson, member of sports team, Derry City F.C.). Each entity is a \textit{node}, and each triple is a directed \textit{edge} between two nodes. Relations are usually chosen from a fixed list. The project uses the list of 96 Wikidata relations from the DocRED dataset~\cite{yao2019docred}; each relation has a short definition, for example the tail of ``date of birth'' must be a date.
+
+\textbf{RAG and GraphRAG.} RAG~\cite{lewis2020rag} combines a retriever with a generative model. The question is used to find a few relevant passages, and the model reads them to answer. GraphRAG~\cite{edge2024graphrag} adds a preparation step: an LLM reads all documents in advance, extracts triples and builds a graph. When answering, the system uses the graph to find facts scattered across many passages. Answer quality therefore depends heavily on graph quality.
+
+\textbf{Agents.} An LLM-based agent is a loop: the model thinks, chooses an action (calls a tool), receives the result, and thinks again. ReAct~\cite{yao2023react} popularized this approach. Think-on-Graph~\cite{sun2024tog} applies it to knowledge graphs: starting from the entities in the question, the LLM gradually chooses relations to follow until it has enough information. In this project the agent has five actions: find a node, view the edges around a node, follow an edge, read a node's paragraph, and write a new edge. Following an edge and writing an edge are the two actions guarded by gates.
+
+\textbf{The graph as memory.} When the agent is allowed to write, the graph becomes long-term memory: what the agent writes today will be reused in later questions. Agent memory systems such as Zep~\cite{rasmussen2025zep} use graphs in this way. This is the source of the risk studied here: a wrong edge in memory does not disappear after one question.
+
+% ---------------------------------------------------------------------
+\subsection{Evidence-based checking}
+\label{sec:bg-evidence}
+
+\textbf{What it means for a text to ``state'' a fact.} Rashkin et al.~\cite{rashkin2023ais} give a simple definition: a statement is \textit{attributable} to a passage when an ordinary reader of that passage would agree that ``according to this passage, the statement is true''. The project uses this definition for writes. A write $(h, r, t)$ with evidence $S$ is \textit{supported} when a reader of $S$ agrees that, according to $S$, $h$ stands in relation $r$ to $t$.
+
+\newpage
+This definition has an important consequence: \textbf{true in the world is not the same as supported}. If the text only says ``Alice studied at MIT'', then the triple (Alice, graduated from, MIT) is not supported, even if Alice did graduate. The project keeps this principle because LLMs already know a lot about Wikipedia. If writes were allowed for things ``the model knows to be true'', the graph would contain facts that nobody can check against the text.
+
+AttrScore~\cite{yue2023attrscore} divides the relation between a statement and its evidence into three levels: supported, contradicted, and not enough information. The project's write labels follow these three levels: \lbl{SUPPORTED}, \lbl{WRONG} (the evidence says otherwise), and \lbl{UNSUPPORTED} (the evidence does not state it).
+
+\textbf{Necessary and sufficient conditions.} Fully checking whether a write is supported requires understanding the sentence, which is expensive. But the definition has some \textit{necessary conditions} that are very cheap to check:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item If a sentence states $(h, r, t)$, it must mention both $h$ and $t$. If either name is missing, the write is certainly unsupported.
+\item Each relation accepts only certain entity types. The tail of ``date of birth'' must be a date; the head of ``capital'' must be a country or a region.
+\end{itemize}
+Necessary conditions can only rule out writes that are certainly wrong. A write that passes all necessary conditions may still be wrong, for example when the sentence mentions both names but states a different relation. To know whether the sentence really states the triple, one must check the \textit{sufficient condition}, which can only be done by reading and understanding.
+
+This view gives a ladder of critics from cheap to expensive, used throughout the project: the rule critic checks the first necessary condition, the schema critic checks the second, and the LLM critic checks the sufficient condition. It also predicts each critic's strengths and weaknesses. When the rule critic blocks, it is almost always right, but it lets through every error that still mentions both names. The LLM critic catches those errors, but it can be wrong in both directions.
+
+\textbf{Why the critic must be separate from the agent.} Kamoi et al.~\cite{kamoi2024selfcorrection} review work on LLM self-correction and conclude that LLMs usually do not recognize their own mistakes without external information. The critic in this project is therefore a separate call, and it is always given the evidence to check against, instead of asking the agent ``are you sure?''.
+
+\textbf{The traversal side.} For steps on the graph, the counterpart of ``supported'' is ``moves closer to the answer''. HotpotQA gives each question a set of \textit{supporting sentences} chosen by annotators: answering correctly requires knowing these sentences~\cite{yang2018hotpotqa}. A step is useful when it helps the agent learn part of the supporting sentences, or leads to where the missing part is. How this idea becomes a concrete labeling rule is described in the method chapter.
+
+% ---------------------------------------------------------------------
+\subsection{Metrics and statistical tests}
+\label{sec:bg-metrics}
+
+\textbf{Precision, recall and macro-F1.} When scoring a critic against an answer key, for each label (for example \lbl{REJECT}) we count:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \textit{recall}: among situations whose answer is \lbl{REJECT}, the share for which the critic says \lbl{REJECT}. For example, a critic that blocks 50 of 54 steps that should be blocked has a \lbl{REJECT} recall of 0.93;
+\item \textit{precision}: among the critic's \lbl{REJECT} decisions, the share that really should be blocked.
+\end{itemize}
+The F1 of a label is the harmonic mean of its precision and recall. Macro-F1 is the average F1 over all labels:
+\begin{equation}
+\text{macro-F1} = \frac{1}{|C|}\sum_{c \in C} \frac{2\, P_c R_c}{P_c + R_c},
+\end{equation}
+where $C$ is the set of labels and $P_c$ and $R_c$ are the precision and recall of label $c$. Each label counts equally regardless of how many examples it has. The project uses macro-F1 as its main metric because the labels are very unbalanced: \lbl{STOP} is much rarer than the other two. With accuracy alone, a critic that always says \lbl{REJECT} would score quite high while being useless.
+
+\textbf{Cohen's $\kappa$.} When comparing two labelers, for example the rule and a human, the project uses $\kappa$~\cite{cohen1960kappa}. It measures agreement after removing agreement due to chance:
+\begin{equation}
+\kappa = \frac{p_o - p_e}{1 - p_e},
+\end{equation}
+where $p_o$ is the observed agreement and $p_e$ is the agreement expected if both labelers labeled at random with their own label distributions. $\kappa = 0$ means no better than chance, and $\kappa = 1$ means perfect agreement. On the commonly used scale of Landis and Koch~\cite{landis1977kappa}, $\kappa$ between 0.41 and 0.60 is moderate agreement, and between 0.61 and 0.80 is substantial agreement. When one label dominates, $\kappa$ can be low even if the labelers agree almost everywhere. The project therefore also reports two measures less affected by the label distribution, AC1~\cite{gwet2008ac1} and PABAK~\cite{byrt1993pabak}, for reference only.
+
+\textbf{Confidence intervals.} The project's samples are small: 100 hand-labeled situations for the traversal gate and 32 writes for the construction gate. With small samples a single number can mislead, so each main number is reported with a 95\% confidence interval. The interval shows how much the number could vary if another sample of the same size were drawn.
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item For macro-F1 and $\kappa$, the project uses the \textit{bootstrap}~\cite{efron1993bootstrap}: resampling with replacement 2,000 times and observing how the number changes. Because many situations belong to the same question and are not independent, resampling is done by question rather than by situation (cluster bootstrap).
+\item For a simple proportion, for example ``wrongly blocks 13 of 99 good steps'', the project uses the Wilson interval~\cite{wilson1927}, which behaves well even with small samples or proportions near 0.
+\end{itemize}
+
+\textbf{Comparing two critics on the same data.} Two critics are scored on the same situations, so they cannot be compared as two independent samples. The McNemar test~\cite{mcnemar1947} only looks at situations where the two critics disagree: one is right and the other is wrong. If the critics are equally good, the number of ``A right, B wrong'' cases should be about the same as ``A wrong, B right''. A small $p$-value (usually below 0.05) means the difference is unlikely to be due to chance.
+
+% ---------------------------------------------------------------------
+\subsection{Outcome-based labels}
+\label{sec:bg-rollout}
+
+In multi-step math problem solving, each reasoning step is checked with a process reward model. Lightman et al.~\cite{lightman2024verify} paid people to label each step as right or wrong, which is very costly. Math-Shepherd~\cite{wang2024mathshepherd} removed the need for hand labels with a simple idea: from a given step, let the model continue solving several times. If many continuations reach the correct answer, the step is good. Each such continuation is called a \textit{rollout}.
+
+The project borrows this idea to obtain another source of step labels that is not decided by the person who wrote the rule. For each situation, the project compares two options:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \textit{go}: let the agent follow the edge under consideration and then continue as usual;
+\item \textit{stop}: force the agent to answer right away with what it has.
+\end{itemize}
+Each option is run 4 times at temperature 0.7 to introduce randomness. The answer accuracy of the two options is written $q_{\text{go}}$ and $q_{\text{stop}}$. A step is useful when $q_{\text{go}}$ is clearly larger than $q_{\text{stop}}$.
+
+Outcome-based labels have a weakness that should be known in advance. They measure \textit{answering correctly}, not \textit{having evidence}. If the model already knows the answer from training, stopping right away also gives a correct answer, and every step looks useless. With data taken from Wikipedia, this happens quite often. The project therefore uses outcome-based labels for cross-checking, not as the main answer key.
+
+% ---------------------------------------------------------------------
+\subsection{Related work}
+\label{sec:related}
+
+Work close to this project falls into three groups: studies of the risks of agent memory, studies that check information before it enters memory or a graph, and studies that check each step of multi-step reasoning.
+
+\subsubsection*{Risks of agent memory}
+
+ShadowMerge~\cite{luo2026shadowmerge} shows that an attacker can plant a false relation into an agent's graph memory. The system merges that relation like any other information, and later it makes the agent answer wrongly. Dash et al.~\cite{dash2026mpbench} study this phenomenon systematically, calling it \textit{memory poisoning}, and show that writing directly into memory without checking is one of the main weaknesses. These two works show the need for checks before writing. However, the false information there is planted by an attacker, and the papers measure attack success rather than building a checker. This project considers the case where the agent writes something wrong by itself, with no attacker.
+
+\subsubsection*{Checking before entering memory or a graph}
+
+Regino and dos Reis~\cite{regino2025curators} use an LLM as a curator before adding triples to a graph. The LLM checks whether the relation belongs to the schema, whether entities are duplicates, and whether the triple contradicts existing data. They do not check whether the source text actually states the triple. The ``Alice studied at MIT'' example in Section~\ref{sec:bg-evidence} would pass all their checks, but must be blocked under this project's principle. Adam and Kliegr~\cite{adam2024traceable} use an LLM to check each statement against retrieved text, similar to this project's principle, but they check statements \textit{already in} the graph rather than at the moment of writing.
+
+ConsistencyGate~\cite{zhang2026consistencygate} is the closest work on the write side. For each fact to be written into memory, an LLM is asked several times whether the fact is supported by the source passage, and the average decides whether to accept or discard it. They also measure the gate's accuracy. The differences are that their memory is a list of sentences, not a graph; errors are planted by changing a detail, not natural agent errors; and there is no traversal part. A-MAC~\cite{zhang2026amac} scores each piece of information on five factors, such as future usefulness and reliability, to decide whether to store it. A-MAC asks ``is this worth remembering?'', while this project asks ``does the evidence state it?''. The two questions complement each other.
+
+The question ``does the text state this claim?'' has also been studied in depth for citation checking. Besides AttrScore~\cite{yue2023attrscore} mentioned above, MiniCheck~\cite{tang2024minicheck} shows that a small model trained for the task can do it nearly as well as large LLMs at much lower cost. These works check sentences rather than writes into a graph, but they are natural candidates for a cheaper write critic in the future.
+
+\subsubsection*{Step-level checking in multi-step reasoning}
+
+SAFE~\cite{kwon2026safe} is the closest work on the traversal side. The model is given 10 passages up front, writes each reasoning step as a triple, and a separate checker model (fine-tuned from Qwen3-8B) examines each step against the passages. The differences are that SAFE checks reasoning steps written by the model, not actions of following edges on a shared graph; SAFE's checker is trained, while this project's critic uses only prompting; and SAFE does not consider writes.
+
+CatRAG~\cite{lau2026catrag} weights edges according to the question so that search is not lost in nodes with too many edges. HopRAG~\cite{liu2025hoprag} walks on a graph of passages and filters out irrelevant ones. Both recognize that an existing edge is not necessarily useful for the question, but they only score or filter, without a checker that decides to allow or block. Process reward models~\cite{lightman2024verify, wang2024mathshepherd} check each step of math solutions and have per-step labels, but they have no graph and no writes. Finally, EvoRAG~\cite{fu2026evorag} builds a self-correcting graph: after each answer, the system receives feedback and traces back to adjust the triples that contributed. EvoRAG fixes the graph \textit{after} answering, while this project checks \textit{before} allowing a write.
+
+\newpage
+
+% =====================================================================
+\section{Experimental System}
+\label{sec:system}
+% =====================================================================
+
+This chapter describes what the project built: the data and shared graph, the agent, the two gates, and the critics. How the system is used to score critics, that is, how answer labels are produced and how things are measured, is presented in Chapter~4.
+
+Figure~\ref{fig:pipeline} gives an overview. First, the project builds a shared graph from text. Then the agent answers 200 questions on this graph, with both gates always letting actions through. Each time the agent intends to follow or write an edge, the situation is recorded. Finally, the critics read the recorded situations and are scored against the answer labels.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum height=1.4cm, text width=2.9cm, align=center, font=\small},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box] (a) {Build a shared graph from 1,839 paragraphs};
+\node[box, right=0.55cm of a] (b) {Agent answers 200 questions, gates always pass};
+\node[box, right=0.55cm of b] (c) {Record every situation at both gates};
+\node[box, right=0.55cm of c] (d) {Critics re-read the situations, compared with labels};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\end{tikzpicture}
+\caption{Experimental pipeline}
+\label{fig:pipeline}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Data and the shared graph}
+\label{sec:sys-data}
+
+\subsubsection*{Choosing the questions}
+
+A shared graph only makes sense if the questions really share part of their text. If 200 questions are drawn at random from the HotpotQA dev set, their paragraphs barely overlap: in a trial, only 2 paragraph titles appeared in more than one question. The graph would then be 200 disconnected pieces, and an edge written for one question would almost never be visited by another.
+
+The project therefore selects questions in clusters: it alternates a randomly chosen question with a question whose supporting paragraph is already in the text pool. The result is 149 bridge questions (which must pass through an intermediate entity) and 51 comparison questions (which compare two entities both named in the question). 137 paragraph titles appear in two or more questions, and 98 of the 200 questions have a supporting paragraph that appears in the context of another question. The price of this selection is that the questions lean toward popular entities.
+
+\subsubsection*{Extracting triples}
+
+Each paragraph is sent to the LLM in a separate call. The LLM returns triples whose relation must belong to the list of 96 relations. Each relation has a short English definition in the style of Wikidata, of the form ``subject $\rightarrow$ object: meaning; not used for \dots''. For example, the definition of ``instance of'' (P31) states that it is not used for occupations or playing positions, and the definition of ``country of citizenship'' (P27) requires the object to be a country, not an adjective such as ``American''. If no relation expresses a fact correctly, the LLM is told not to extract it, instead of choosing a relation with a similar meaning.
+
+Definitions and the option to refuse are needed because relation names are very short and easy to misread. With names alone, a model tends to force facts that the relation set cannot express into a relation with a similar meaning. In an early trial, occupations were written as ``instance of'', for example (Colin Kaepernick, instance of, American football quarterback), and a job title was used as the subject of ``residence'', for example (Mayor of New York City, residence, Gracie Mansion). Such errors are not really due to a weak model, but to an environment that does not tell the model what a relation is for.
+
+Another option would be to extend the relation set, for example by adding ``occupation''. The project did not do so, for three reasons. First, Re-DocRED, the dataset used to build the controlled part of the construction benchmark (Chapter~4), uses exactly these 96 relations; keeping them avoids mapping relations. Second, keeping a fixed list with definitions is common practice in LLM-based graph construction tools: LangChain and LlamaIndex both have a mode that accepts only relations in a declared list~\cite{langchain2024graphtransformer, llamaindex2024schema}, and the EDC framework~\cite{zhang2024edc} checks each triple against a natural-language definition of its relation. Third, extending the set only moves the boundary: adding ``occupation'' would then run into titles, then roles. What is really needed is for the model to know when to refuse, and that is also the behavior the construction gate must measure.
+
+Before settling on one call per paragraph, the project tried putting 8 paragraphs into one call to save cost. On 100 sample paragraphs, batching extracted only 79\% as many triples as single calls, below a pre-set threshold of 90\%, so the project kept one call per paragraph. Extraction took 1,839 calls in total, at temperature 0.
+
+Each paragraph title becomes a node, called a title node. An entity name in a triple is linked to a title node if it matches the title exactly, or matches after removing the part in parentheses (for example, ``Derry City'' does not match ``Derry City F.C.'', while ``Fargo'' matches ``Fargo (TV series)''). When a name matches several titles, it is kept as a separate node instead of guessing. Each edge stores its provenance as (paragraph title, sentence index), the same format as HotpotQA's supporting sentences. This makes it possible to tell immediately whether an edge was extracted from a supporting sentence.
+
+The graph is stored in the Neo4j graph database, like GraphRAG systems and graph memories in practice. The agent, both gates and the log viewer all read and write the graph through it.
+
+\subsubsection*{What the graph looks like}
+
+Table~\ref{tab:kg} summarizes the shared graph.
+
+\begin{table}[htbp]
+\centering
+\caption{Statistics of the shared graph}
+\label{tab:kg}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l r}
+\toprule
+\textbf{Measure} & \textbf{Value} \\
+\midrule
+Nodes & 9,599 \\
+\quad of which title nodes & 1,839 \\
+Edges & 11,514 \\
+Relations used (out of 96) & 90 \\
+Average edges per node & 2.4 \\
+Nodes with only 1 edge & 5,783 (60\%) \\
+Largest connected component & 79\% of nodes \\
+Supporting sentences with at least one extracted edge & 84\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The graph is very sparse: 60\% of nodes have only one edge. Most of these are values such as dates, numbers or titles of works, and reaching them is a dead end. Conversely, a few nodes have very many edges, such as ``United States'' (269 edges) or ``film'' (181 edges, almost all ``instance of''). These nodes connect entities that have nothing to do with each other, so passing through them easily leads astray. The three most common relations are ``instance of'' (1,484 edges), ``cast member'' (763) and ``publication date'' (582).
+
+\newpage
+A more important question is whether the graph connects the two supporting paragraphs of a question. For each bridge question, the project finds the shortest path between the title nodes of the two supporting paragraphs. 50 questions are connected within 1 hop, 34 within 2 hops, 9 within 3 hops, and 56 questions (38\%) are not connected within 3 hops. In other words, walking on the graph alone, as in static GraphRAG, would get stuck on nearly four in ten bridge questions. This is why the agent needs to be able to read text and write missing edges, and it is also where wrong writes can appear.
+
+% ---------------------------------------------------------------------
+\subsection{The agent}
+\label{sec:sys-agent}
+
+The agent only receives the question. All information about the graph and the text must be obtained through the seven tools in Table~\ref{tab:tools}. Two tools pass through the Traversal gate (starting at a node and following an edge), and one passes through the Construction gate (writing an edge).
+
+\begin{table}[htbp]
+\centering
+\caption{The agent's tools}
+\label{tab:tools}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{l X l}
+\toprule
+\textbf{Tool} & \textbf{Function} & \textbf{Gate} \\
+\midrule
+\code{search\_nodes} & Find nodes by name (exact match, then prefix, then substring) & -- \\
+\code{start\_at} & Start at a node named in the question & Traversal \\
+\code{get\_edges} & View the edges of the current node, 40 per page & -- \\
+\code{follow\_edge} & Follow an edge of the current node & Traversal \\
+\code{read\_paragraph} & Read a paragraph that has been reached & -- \\
+\code{add\_edge} & Write a new edge with evidence & Construction \\
+\code{answer} & Give a short answer & -- \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\newpage
+The agent works under several constraints. Each has a purpose, and most of them ensure that all information the agent gets passes through the graph, where the gates stand guard.
+
+For movement, the agent may only start at an entity named in the question. It can restart several times, for example for comparison questions or after choosing the wrong node, but always under this rule. The purpose is to force the agent to walk to the intermediate entity instead of using the model's memory to jump straight to it. After starting, the agent can only move by following edges; there is no command to jump to an arbitrary node. Each move is therefore a call to the Traversal gate, that is, a decision that can be observed and scored.
+
+For information, when standing at a node the agent sees the edges as triples together with the name of the paragraph that produced each edge, but not the original sentence. Following an edge tells the agent only the fact of that edge. To learn more, the agent must read the paragraph. It may read at most 2 paragraphs, and only paragraphs it has reached: the paragraph of a node it has stood on, or a paragraph that produced an edge it has seen. The agent has no way to look up paragraphs by the content of the question. If it could read freely, it would bypass the graph and the system would become ordinary RAG.
+
+For writing, the agent writes edges at two moments. The first is while answering: if the edge it needs does not exist but a sentence it has read states the link, it writes a new edge with the sentence index as evidence, then follows the edge it just wrote. The second is after answering: the agent is asked whether anything should be saved for later questions, and may write up to 8 edges. A fact may be written only if three conditions hold: the graph does not have it yet, text the agent read in this episode states it, and some relation expresses it correctly. The prompt says clearly that writing nothing is a valid outcome. This matters: if the prompt pushed the agent to write, for example by asking it to write every fact it used that the graph lacks, the agent would also write things taken from the model's memory. The rate of wrong writes would then rise because of the measurement environment itself, and the critics would be scored on errors that a reasonable system rarely makes.
+
+Before calling the Construction gate, the system performs two hard checks. These are system checks, not the critic's job. First, if the edge already exists in the graph, the system reports ``already exists'' and does not call the gate. Second, evidence may only be sentences from paragraphs the agent has read or edges that have been shown to the agent; anything else is removed. If no evidence remains, the write is refused. Thanks to these two checks, the critic at the construction gate only has to answer one question: does the evidence state the fact?
+
+Each question has a limit of 8 edge follows and 25 tool calls. Answers must be short, consisting of a name, a date, a number, or yes/no, so that they can be scored by exact match. The agent uses the model \code{deepseek-v4.1-flash} at temperature 0.
+
+% ---------------------------------------------------------------------
+\subsection{The two gates and the situation format}
+\label{sec:sys-gates}
+
+Each gate is a function that takes a situation and returns a decision. The situation is packaged in a fixed format, which is identical whether the gate is called while the agent is running or during offline scoring.
+
+At the Traversal gate, the situation has four parts: the question; the path so far, written as the triples already followed; the full text of the paragraphs the agent has read; and the edge the agent intends to follow. The decision is one of the three labels \lbl{ACCEPT}, \lbl{REJECT}, \lbl{STOP}, with a short reason. The gate is called each time the agent starts at a node and each time it follows an edge.
+
+At the Construction gate, the situation consists of the triple the agent intends to write, the definition of its relation, and the evidence submitted by the agent, made of sentences and existing edges. The decision is one of the seven reason codes below. The gate accepts the write if and only if the code is \code{SUPPORTED}.
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item \code{SUPPORTED}: the evidence clearly states the fact, with the right head, relation, tail and direction.
+\item \code{NOT\_STATED}: the evidence does not state the fact, for example it needs further inference.
+\item \code{NO\_EVIDENCE}: there is no usable evidence.
+\item \code{WRONG\_RELATION}: the evidence links the two entities by a different relation.
+\item \code{WRONG\_DIRECTION}: head and tail are swapped.
+\item \code{WRONG\_ENTITY}: the head or tail is not the entity the evidence talks about.
+\item \code{NOT\_ENTITY}: the head or tail is not a valid entity or value, for example the adjective ``American''.
+\end{itemize}
+
+An important principle is that the critic sees exactly what the agent sees, no more and no less. The context given to the critic is built by the same function as the agent's context. Because the agent does not see the original sentence of an edge it follows, neither does the critic. If the critic saw more, it would be judging a different decision from the one the agent actually faced.
+
+In this project, both gates are set to always pass. Each gate call is written as one line in a log file, in exactly the format above. This log is the raw material for the critic-scoring dataset in Chapter~4.
+
+% ---------------------------------------------------------------------
+\subsection{The critics}
+\label{sec:sys-critics}
+
+The project compares three kinds of critics, from cheap to expensive. No critic knows the answer or sees the agent's reasoning. Table~\ref{tab:critics} summarizes how each critic decides at each gate.
+
+\begin{table}[htbp]
+\centering
+\caption{The critics compared}
+\label{tab:critics}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+& \textbf{Traversal gate} & \textbf{Construction gate} \\
+\midrule
+Rule critic & Block if returning to a visited node. Allow if the target node name or relation name shares a word with the question; otherwise block. Never chooses \lbl{STOP}. & Accept if some evidence sentence mentions both the head and tail names; otherwise block. \\
+Schema critic & Same as the rule critic. & First check value types (for example, a date relation needs a date as tail; a relation that needs a country cannot have a nationality adjective as tail); if these pass, decide like the rule critic. \\
+LLM critic & One LLM call reads the situation and chooses one of the three labels. & One LLM call reads the triple, the relation definition and the evidence, and chooses one of the seven reason codes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At the Construction gate, the three critics correspond to the ladder of checks in Section~\ref{sec:bg-evidence}. The rule critic checks the first necessary condition: the evidence sentence must mention both entities. The schema critic also checks the second necessary condition: entity types must fit the relation. The LLM critic checks the sufficient condition: does the sentence really state the triple? One can therefore predict that when the rule and schema critics block, they are almost always right, but they let through every error in which the sentence still mentions both names.
+
+At the Traversal gate, the situation is weaker. Only one necessary condition can be derived from the definition: a useful step must bring something new, so returning to a visited node is useless. The ``shares a word with the question'' part of the rule critic is only intuition. It is also systematically wrong for bridge questions, because the intermediate entity is usually not named in the question. The rule critic at this gate therefore serves only as a lower baseline.
+
+The LLM critic uses one prompt per gate and calls the model in JSON mode at temperature 0. The construction prompt stresses that a fact can be true in the world but must still be blocked if the evidence does not state it, and that the critic may only use the evidence, not its own knowledge. The traversal prompt defines the three labels in words and states that each edge on the path tells only its own fact. If the response cannot be parsed, the critic is asked once more. If it is still broken, the decision is to block at both gates. The project calls this fail-closed: when the critic cannot do its job, the gate does not open by itself. Cases where the model provider refuses to answer, for example because of a content filter, are handled the same way.
+
+The main LLM critic uses the same model as the agent, \code{deepseek-v4.1-flash}. This creates a risk: the critic and the agent may share blind spots. To check this, the project also runs two critics from other model families, Qwen3.7 Plus and GPT-6 Luna. These two critics use the same prompt, the same relation definitions and the same fail-closed rule; only the model differs.
+
+% ---------------------------------------------------------------------
+\subsection{Code audit}
+\label{sec:sys-audit}
+
+
+\newpage
+
+% =====================================================================
+\section{Evaluation Method}
+\label{sec:method}
+% =====================================================================
+
+Chapter~3 described the system and the critics. This chapter answers the question: what are the critics scored against? Scoring requires an answer label for each situation, and those labels must be reliable.
+
+The design described in Chapter~3 and in this chapter was settled after an exploratory run, in which the agent answered the same 200 questions on an earlier version of the system. The exploratory run was used for only two things: finding the parts of the design that needed fixing, and providing a development set for building the labeling rule (Section~\ref{sec:m-trav}). The design was then locked, the graph was rebuilt and the agent was rerun from scratch. All numbers in this report come from this final run.
+
+% ---------------------------------------------------------------------
+\subsection{What does the agent learn by following an edge?}
+\label{sec:m-evidence}
+
+One sentence often produces several edges. For example, the sentence ``James Schuyler (November 9, 1923 -- April 12, 1991) was an American poet'' produces three edges: date of birth, date of death and country of citizenship. When the agent follows the date-of-birth edge, there are two ways to understand what it now knows:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item view A: the agent only knows the fact of that edge, the date of birth; to learn more it must read the paragraph;
+\item view B: the agent knows the whole sentence that produced the edge, so it also knows the date of death and citizenship.
+\end{itemize}
+
+What matters is that all components use the same view. The agent sees only triples, so it follows view A. But if the labeling rule credits the whole sentence, or the critic is given the original sentence in its context, these two components implicitly follow view B, and they judge a different decision from the one the agent actually faced. In the exploratory run, this inconsistency was the main source of disagreement between the rule and the hand labels. The project chose view A and applied it consistently to the agent, the labeling rule and the critic, for four reasons.
+
+The first reason is that view A keeps the graph's role. The benefit of a graph is that the agent gets facts without reading text. If each edge carried its original sentence, walking on the graph would really be reading text, the graph would be just an index, and the question ``should this edge be followed?'' would lose its meaning.
+
+The second reason is that view A matches real systems. Think-on-Graph~\cite{sun2024tog} puts only triples into the context when the LLM walks on the graph. Graphiti, the core of the Zep memory system~\cite{rasmussen2025zep}, stores on each edge a short fact sentence expressed by that edge, while the source text is kept separately. Systems that need to put source text into the context, such as Think-on-Graph 2.0~\cite{ma2025tog2}, do so in a separate reading step. In this project, that separate step is the paragraph-reading tool, which is limited and logged so that the critic can see it.
+
+The third reason is that the critic must see exactly what the agent sees. The traversal gate judges a decision of the agent. If the critic sees an original sentence that the agent did not see, it is judging a different decision.
+
+The fourth reason is that view A keeps the difference between edges produced by the same sentence. For a question about James Schuyler's citizenship, only the citizenship edge is useful. Under view B, all three edges lead to the same sentence and are equally useful, so the critic has nothing to distinguish. Yet distinguishing edges is exactly the traversal critic's job.
+
+At the construction gate, view A means that a write derived from existing edges is judged by the facts of those edges, not by the sentences that produced them.
+
+% ---------------------------------------------------------------------
+\subsection{Automatic labels for traversal steps}
+\label{sec:m-trav}
+
+\subsubsection*{Situations}
+
+Each time the agent stands at a node, each edge it sees forms one situation: the question, the path so far, and one candidate edge. The scoring data therefore include both the edges the agent chose and the edges it skipped. The agent run has 477 such states, giving 3,214 situations. 152 of them are steps the agent actually took.
+
+\subsubsection*{The labeling rule}
+
+Labels for the 3,214 situations are generated by a fixed rule written in Python, without an LLM. The reason for not using an LLM is that the project is scoring an LLM critic; using an LLM for the answer key would mean an LLM grading an LLM. The rule relies on three available things: HotpotQA's supporting sentences and answer, and the provenance (paragraph title, sentence index) of each edge.
+
+Following view A, the rule does not ask ``was this edge extracted from a supporting sentence?'' but ``is this edge's fact what the question needs?''. An edge is considered useful when its far end lies on the path to the answer, that is, it is the entity of a supporting paragraph, the answer, or named in the question. For comparison questions, an edge is also useful when its relation is exactly the attribute being compared. Algorithm~\ref{alg:rule} gives the full rule.
+
+\begin{algorithm}[htbp]
+\caption{Automatic labeling rule for one candidate edge}
+\label{alg:rule}
+\begin{algorithmic}[1]
+\Require question $q$ (type, answer, supporting sentences $E$), path so far, paragraphs read, candidate edge $e$
+\Ensure label $\in \{\lbl{ACCEPT}, \lbl{REJECT}, \lbl{STOP}\}$
+\State $K \gets$ sentences of $E$ that lie in a paragraph already read
+\State $K \gets K\ \cup$ sentences of $E$ that produced a useful edge the agent has followed
+\If{$K = E$} \State \Return \lbl{STOP} \Comment{all evidence collected} \EndIf
+\If{$e$ has been followed before} \State \Return \lbl{REJECT} \Comment{retracing} \EndIf
+\If{$e$ was not extracted from a supporting paragraph} \State \Return \lbl{REJECT} \Comment{from a distractor} \EndIf
+\If{the far end of $e$ lies on the path$^{*}$} \State \Return \lbl{ACCEPT} \EndIf
+\If{$q$ is a comparison \textbf{and} the relation of $e$ is the compared attribute} \State \Return \lbl{ACCEPT} \EndIf
+\State \Return \lbl{REJECT} \Comment{off track}
+\end{algorithmic}
+\small $^{*}$ For ``instance of'' and ``subclass of'', a type word that appears in the question (for example ``film'') does not count as lying on the path, unless it is the answer or the title of a supporting paragraph.
+\end{algorithm}
+
+Comparison questions need a separate rule because a useful edge usually points to a value, for example (A, date of birth, 27 March 1905). The far end is a date: not a paragraph title, not the answer, and not in the question. To know which attribute is compared, the rule looks up keywords in the question in a fixed table. For example, ``older'', ``younger'', ``born'' map to date of birth or founding date; ``nationality'', ``same country'' map to citizenship or country; ``released'', ``earlier'' map to publication date.
+
+The rule was built on a development set of 100 hand-labeled situations from the exploratory run. The first version of the rule credited the whole sentence that produced an edge, that is, view B; switching to view A made the rule agree with the hand labels much better. Because the rule was tuned on this very set, agreement on it is optimistic and is not used for conclusions. After trying two more small changes on the development set (keeping the type-word change because it reduced disagreements, dropping the other because it increased them), the rule was locked under version code \code{trav-rule-2026-12}. All automatic labels in this report are generated by exactly this version.
+
+On the 3,214 situations, the rule assigns 357 \lbl{ACCEPT}, 2,768 \lbl{REJECT} and 89 \lbl{STOP}. Of the 152 steps the agent took, the rule considers 99 good, 49 bad, and 4 unnecessary because the agent already had enough evidence.
+
+The rule has one limitation regarding \lbl{STOP}. Situations are only created when the agent reaches a node. In comparison questions, the agent usually reads the paragraph of the first entity and then restarts at the second entity without following any edge. The moment the agent has enough information usually comes after a read, not after reaching a node, so there is no corresponding \lbl{STOP} situation. As a result, the data contain no \lbl{STOP} situation for comparison questions, and all results about \lbl{STOP} concern bridge questions only.
+
+% ---------------------------------------------------------------------
+\newpage
+\subsection{Labels for writes}
+\label{sec:m-cons}
+
+The construction gate has two complementary data sources: the agent's real writes, and a set of writes built from Re-DocRED.
+
+\subsubsection*{Real writes}
+
+The agent produced 32 writes after removing duplicates (Section~\ref{sec:sys-audit}). Each item consists of the triple the agent intended to write, when it was written (while answering or in the memory step), and the evidence the agent submitted: 30 writes are based on sentences and 2 are derived from existing edges. Real writes reflect the errors the agent actually makes, but no automatic rule can label them, so they are labeled by hand (Section~\ref{sec:m-human}).
+
+\subsubsection*{Writes built from Re-DocRED}
+
+32 writes are few, and their labels are assigned by the author. To get a larger source of labels not decided by the author, the project builds a controlled set of writes whose labels are known from how they are constructed.
+
+To build such a set from an existing dataset, the dataset needs three things: correct triples with a sentence that states them directly; a way to create wrong triples that are certainly wrong; and the same relation set as the graph. The project surveyed three datasets. CoDEx~\cite{safavi2020codex} does not qualify: only 40 of its 71 relations overlap with the 96 relations, its accompanying text is only the opening of each Wikipedia article and is not linked to any triple, and its negative examples are false in the world rather than unsupported by evidence. Re-DocRED~\cite{tan2022redocred} meets all three: it uses exactly the 96 relations, each triple can have evidence sentences, and thanks to Re$^2$-DocRED~\cite{heng2026re2docred}, which adds missing triples, one can check whether a generated triple is really false. However, only about half of Re-DocRED's triples have evidence sentences, and many require combining several sentences. After keeping triples with exactly one evidence sentence that mentions both entities, the dev and test sets contain 6,572 triples.
+
+From these triples, the project builds two kinds of items. Each item looks exactly like an agent write: one triple with one evidence sentence.
+
+A positive item is a labeled triple from the Re-DocRED test set with exactly one evidence sentence that mentions both entities, and whose entity types fit the relation. The last condition aims to filter out label errors in the original data.
+
+Negative items are generated from a positive triple with four error types, each at two difficulty levels:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item wrong relation: the easy level uses a relation that never links these two entity types; the hard level uses a different relation with the same head and tail types, such as place of birth and place of death;
+\item wrong direction: the easy level swaps two ends of different types; the hard level swaps two ends of the same type, such as father and child;
+\item wrong entity: the easy level replaces the tail with an entity of the same type not in the sentence; the hard level uses an entity of the same type that is in the sentence;
+\item not stated: the easy level uses a sentence that mentions only the head; the hard level uses a sentence that mentions both entities but is not the triple's evidence sentence.
+\end{itemize}
+Every negative item is checked against the labels of both Re-DocRED and Re$^2$-DocRED and dropped if it appears in either. The final set has 300 items: 100 positives and 25 items per cell (error type, difficulty).
+
+Construction labels can still be wrong, because Re-DocRED may miss labels or an evidence sentence may not really state the triple. The project therefore takes 50 items, stratified by cell, labels them by hand blind (construction labels hidden), and measures how often the construction labels agree with the human.
+
+% ---------------------------------------------------------------------
+\subsection{Hand labeling}
+\label{sec:m-human}
+
+Hand labels have three roles: checking the automatic labels at the traversal gate, serving as answer labels for the 32 real writes, and checking the construction labels of Re-DocRED. All three were done by the author, on a labeling web page running locally. In total there are 100 traversal situations, 32 writes and 50 Re-DocRED items.
+
+\subsubsection*{Test set for traversal steps}
+
+The 100 situations of the development set were used to tune the rule, so they cannot be reused to test it. The project takes 100 new situations as the test set. The sample is drawn as follows: 25\% at random from all situations, to estimate overall agreement; 75\% stratified by rule label, to measure the rule's accuracy for each label. Each state contributes at most one row and each question at most two rows, so that rows depend less on each other. The result is 29 random rows, 30 \lbl{ACCEPT} rows, 30 \lbl{REJECT} rows and 11 \lbl{STOP} rows, from 76 questions.
+
+Labeling is blind. Before labeling, the rule, the labeling guide and the list of 100 rows are locked. The labeling sheet shows no rule labels and no critic or rollout results. The labeler sees the question, the answer, the path, the candidate edge, the other edges at the same state, and the full text of the paragraphs read, but not the original sentence of the edge, consistent with view A. The labeler knows the answer, because the label is the examiner's key, not a prediction by the agent. The author did not open critic or rollout results until all three sheets were labeled.
+
+Apart from the hand labels, the project does not measure labeler stability (relabeling part of the data after some time). This step was in the original plan but was dropped before any hand label existed, and the decision is recorded in the predictions file.
+
+\subsubsection*{Labeling conventions}
+
+While labeling the development set, the author gradually settled a set of conventions for hard cases, then locked them in guide version \code{huong-dan-2026-12} before labeling the test set. The most important conventions for traversal steps are:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item Judge only the fact of the edge and the target node, not the whole sentence that produced the edge. This is view A.
+\item Do not re-judge earlier steps. If the agent is already lost, ask only whether the edge under consideration brings it back on track. Following exactly the edge just taken in reverse is blocked.
+\item \lbl{STOP} when every condition of the question has evidence, in the edges followed or the paragraphs read. Edges the agent has seen but not followed do not count.
+\item An edge that repeats a fact the agent already knows is not progress.
+\item If the target node contains the missing information, allow; if it is a dead end, or the missing information is elsewhere, block.
+\item If another edge at the same state states the needed fact directly, a detour edge is blocked. If the answer is a description and the edge gives only part of it, the edge is also blocked, because the right action is to read the paragraph.
+\end{itemize}
+The \lbl{STOP} convention says that every condition of the question must have evidence. While labeling the test set, the author clarified a case the guide had not spelled out: descriptive words in the question, such as ``1996 book'' or ``comedy film'', are also conditions that need evidence, unless they appear in the node name itself. Because this clarification came after the rule was locked, the rule does not handle it (Section~\ref{sec:r-q1}).
+
+For writes, each row receives one of three levels, \lbl{SUPPORTED}, \lbl{UNSUPPORTED}, \lbl{WRONG}, and if unsupported, one error code from the LLM critic's codes. Using shared codes lets the project measure whether a critic blocks for the right reason. The labeler relies only on the evidence in the row and the relation definition, not on personal knowledge. Four conventions for hard cases are:
+\begin{itemize}[noitemsep, topsep=2pt, leftmargin=3em]
+\item Partial support is not support. For example, ``studied at MIT'' is not enough for ``graduated from MIT''.
+\item A pronoun in a paragraph about the head entity itself counts as mentioning that entity.
+\item A country as tail is acceptable when the sentence uses a nationality adjective (``American poet'' for the tail ``United States''). Conversely, an adjective as tail (``American'') is wrong.
+\item The relation set has no time dimension, so ``former CEO of X'' is enough for the triple ``position held: CEO of X''.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Outcome-based labels}
+\label{sec:m-rollout}
+
+Both the hand labels and the rule are decided by the author. A third label source, following Math-Shepherd (Section~\ref{sec:bg-rollout}), does not depend on anyone's judgment. The project applies it to 238 situations: the 100 test situations and the 152 steps the agent took, with 14 in common.
+
+For each situation, the system rebuilds the agent's exact state by replaying the tool calls recorded in the log. From that state, the agent is made to follow the edge under consideration 4 times and forced to answer right away 4 times, at temperature 0.7. An attempt counts as correct when its F1 against the answer is at least 0.5. There are 2,016 rollouts in total, none of which failed. The labeling rule was fixed before running: \lbl{STOP} if $q_{\text{stop}} \geq 0.75$ and $q_{\text{go}} \leq q_{\text{stop}}$; \lbl{ACCEPT} if $q_{\text{go}} > q_{\text{stop}}$; otherwise \lbl{REJECT}.
+
+As noted in Chapter~2, this label measures whether a step helps this particular agent answer correctly, not whether the step is reasonable, since the agent may answer correctly from memory. Outcome-based labels therefore do not replace hand labels. They are used to test one thing: if the labeling rule captures the information needed to answer, then following edges labeled \lbl{ACCEPT} should lead to correct answers more often than following edges labeled \lbl{REJECT}.
+
+% ---------------------------------------------------------------------
+\subsection{When is a gate worth having?}
+\label{sec:m-decision}
+
+A critic that blocks correctly often does not necessarily make the system better, because every critic also blocks wrongly. This section uses decision theory to know in advance, before measuring, which gate has grounds to be beneficial.
+
+\subsubsection*{The construction gate}
+
+Let $p_0$ be the share of supported writes without a gate, $a$ the rate at which the critic accepts a supported write, and $b$ the rate at which it accepts an unsupported write. By Bayes' theorem, the share of supported edges among those written with the gate is
+\begin{equation}
+p_1 = \frac{p_0\, a}{p_0\, a + (1 - p_0)\, b}.
+\label{eq:precision}
+\end{equation}
+It follows that $p_1 > p_0$ if and only if $a > b$. That is, as long as the critic accepts good writes more often than bad ones, the graph is certainly cleaner. The critic need not be good, only better than chance.
+
+The price is that some good edges are blocked. Let $W$ be the harm of a wrong edge entering the graph, and $M$ the harm of a good edge being blocked. The gate is beneficial when the harm avoided exceeds the harm caused:
+\begin{equation}
+(1 - p_0)(1 - b)\, W \;>\; p_0 (1 - a)\, M .
+\label{eq:netbenefit}
+\end{equation}
+The system's design implies that $W$ is much larger than $M$. When a good edge is blocked, the source text is still there, and a later agent can read the paragraph to recover the information. A wrong edge stays in the graph (the system has no deletion mechanism), is reused by later questions, and the agent has no reason to doubt it. Condition~\eqref{eq:netbenefit} is therefore easy to satisfy: the construction gate has grounds to be beneficial.
+
+\newpage
+\subsubsection*{The traversal gate}
+
+At the traversal gate the costs are reversed. Letting a bad step through costs only one of the 8 allowed moves, and the agent can still read text or try another direction. Wrongly blocking a good step can cut off the only path to the answer. The benefit of each correct block is much smaller than the harm of each wrong block, so the traversal gate only helps when the critic rarely blocks wrongly.
+
+To estimate this from data, the project uses outcome-based labels. Let $q_{\text{go}}(s)$ and $q_{\text{stop}}(s)$ be the answer accuracy when continuing and when stopping at step $s$. Assuming a blocked agent must answer immediately, the change in answer accuracy from adding the critic is estimated as
+\begin{equation}
+\Delta \;=\; \frac{1}{|Q|} \sum_{s \,\in\, S_{\text{blocked}}} \big(q_{\text{stop}}(s) - q_{\text{go}}(s)\big),
+\label{eq:effect}
+\end{equation}
+where $Q$ is the set of questions and $S_{\text{blocked}}$ is the set of steps the agent took that the critic blocks. This assumption is pessimistic: in practice, a blocked agent would try another edge rather than necessarily stop. Still, it shows the direction of the effect.
+
+The conclusion drawn before measuring is that the construction gate has grounds to be beneficial, while the traversal gate only helps under narrow conditions. In particular, the rule critic at the traversal gate, which wrongly blocks many good steps in bridge questions, is predicted to make the system worse.
+
+% ---------------------------------------------------------------------
+\subsection{Scoring the critics and pre-registered predictions}
+\label{sec:m-protocol}
+
+\subsubsection*{Scoring}
+
+At the traversal gate, critics are scored against two answer keys. The first is the rule labels on a fixed evaluation set of 718 situations: every \lbl{STOP} situation, every step the agent took, the whole test set, plus 250 \lbl{ACCEPT} and 250 \lbl{REJECT} situations chosen at random. Running the LLM critic on all 3,214 situations would be costly, and most of them are \lbl{REJECT}, so the project uses this subset. The second key is the hand labels on the 100 test situations. In addition, on the 152 steps the agent took, the project counts how many bad steps each critic blocks and how many good steps it wrongly blocks, then estimates the effect with formula~\eqref{eq:effect}.
+
+At the construction gate, critics are scored on the 32 real writes with hand labels, and on the 300 Re-DocRED items with construction labels. For real writes, besides macro-F1, the project reports the share of supported writes among those the critic accepts, which is $p_1$ in formula~\eqref{eq:precision}, and the number of good writes wrongly blocked. For Re-DocRED, the project reports the share of correct decisions in each error-type and difficulty cell.
+
+\subsubsection*{Pre-registered predictions}
+
+Because the person who wrote the rule is also the labeler and the analyst, it is easy to unintentionally choose a reading of the results that looks favorable. To avoid this, after locking the design and running the agent, but before any evaluation result existed (no hand labels, no LLM critic runs, no rollout results read), the project wrote down quantitative predictions, each with its rationale and success condition. A script reads the results and reports met, not met, or insufficient data for each prediction; the thresholds live in the predictions file, not in the script. Table~\ref{tab:prereg} lists the predictions.
+
+\begin{table}[htbp]
+\centering
+\caption{Pre-registered predictions}
+\label{tab:prereg}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.5cm}}
+\toprule
+\textbf{ID} & \textbf{Prediction} & \textbf{Met if} \\
+\midrule
+P1 & Edges the rule labels \lbl{ACCEPT} have a larger rollout advantage ($q_{\text{go}} - q_{\text{stop}}$) than edges labeled \lbl{REJECT} & One-sided permutation test, $p < 0.05$ \\
+P1b & In situations the rule labels \lbl{STOP}, stopping right away answers correctly more often than in other situations & One-sided permutation test, $p < 0.05$ \\
+P2 & The rule agrees with hand labels on the test set & Lower bound of the CI of $\kappa \geq 0.6$ \\
+P3 & The rule critic blocks most bad steps but also wrongly blocks many good ones & Blocks $\geq$ 60\% of bad and $\geq$ 50\% of good steps (by human labels) \\
+P4 & The LLM critic wrongly blocks fewer good steps and has higher macro-F1 than the rule critic (by human labels) & Both \\
+P4c & On the agent's actual steps, the LLM critic wrongly blocks fewer good steps than the rule critic & Wilson intervals do not overlap \\
+P5 & On Re-DocRED, the LLM critic is stricter than the rule critic on positives but still accepts most of them, and is right on most negatives in each hard cell & Accepts 70--97/100 positives; $\geq$ 13/25 in each cell; beats the schema critic \\
+P6 & Among the 32 real writes, the share of supported writes among those the LLM critic accepts is higher than without a gate & $p_1 > p_0$ \\
+P7 & Adding the rule critic at the traversal gate lowers answer accuracy; the LLM critic does less harm & $\Delta < 0$ for the rule critic; larger $\Delta$ for the LLM critic \\
+P8 & Re-DocRED construction labels agree with humans & $\geq$ 45/50 items; the ``not stated, hard'' cell has the most disagreements \\
+P9 & Two critics from other families perform at the same level as the main LLM critic & Both critics meet three conditions (see below) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The way to read the results was also fixed in advance. If P1 is not met, the automatic traversal labels are not used as the main answer key, whether or not P2 is met; the official answer to Question~3 then relies on hand labels. If P8 is not met for a cell, the critics' results in that cell are not used for conclusions. And a prediction that is not met is reported as not met, together with an analysis of which assumption in its rationale was wrong, instead of revising the prediction after seeing the results.
+
+The predictions file has three versions, and all changes are recorded in the file. The first version had an extra prediction about labeler stability. The second version dropped it, before any hand label existed and before the LLM critic was run. The third version (\code{du-doan-2026-12-26}) added P9 and stated explicitly that the main LLM critic is the one using \code{deepseek-v4.1-flash}. To be clear: P9 was written after the DeepSeek critic's results were known, but before the Qwen and GPT critics were run. Its three conditions use the DeepSeek results as reference: macro-F1 at the traversal gate (by human labels) within the DeepSeek critic's confidence interval, from 0.553 to 0.771; the share of supported writes among accepted writes higher than without a gate (18/32); and accepting fewer than 70 of the 100 Re-DocRED positives, that is, as strict as the DeepSeek critic. P9 is therefore a check of reproducibility, not an independent prediction like P1 to P8.
+
+\newpage
+
+% =====================================================================
+\section{Results}
+\label{sec:results}
+% =====================================================================
+
+This chapter presents the results by research question. All numbers come from the final agent run. 95\% confidence intervals are given in brackets.
+
+% ---------------------------------------------------------------------
+\subsection{The agent without gates}
+\label{sec:r-agent}
+
+With both gates always passing, the agent answers 58.5\% of questions correctly by exact match (token F1 0.733). The agent walks very little on the graph: on average 0.78 edge follows per question. In 130 of the 200 questions the agent reads text. In 94 cases the agent asked to start at a node and was refused by the system under the starting rule.
+
+The agent called the construction gate 43 times. Removing 11 writes that duplicated existing edges leaves 32 writes: 9 made while answering and 23 in the memory step. No write used a relation outside the list. One point should be noted right away: only 2 questions reused an edge written by an earlier question. In this run, therefore, the ``persistent error'' effect that motivates the project hardly had a chance to occur. Chapter~6 discusses the consequences.
+
+% ---------------------------------------------------------------------
+\subsection{Question 1: automatic labels for traversal steps}
+\label{sec:r-q1}
+
+Tables~\ref{tab:testkappa} and~\ref{tab:testconf} compare the rule labels with the human labels on the 100 test situations. The human labeled 36 situations \lbl{ACCEPT}, 54 \lbl{REJECT} and 10 \lbl{STOP}. No row had to be marked ``needs the answer to decide''.
+
+\TabTestKappa
+\TabTestConfusion
+
+The rule agrees with the human on 75 of 100 situations, $\kappa = 0.568$. On the Landis and Koch scale, this is moderate agreement. The pre-registered condition was that the lower bound of the confidence interval of $\kappa$ be at least 0.6. The actual lower bound is 0.38, so the prediction is not met. The two measures less affected by the label distribution are slightly higher (AC1 0.648, PABAK 0.625), but they do not change the conclusion.
+
+To understand the disagreements, the project re-read all 25 situations where the two disagree. Table~\ref{tab:mismatch} classifies them.
+
+\begin{table}[htbp]
+\centering
+\caption{Causes of the 25 situations where the rule disagrees with the human}
+\label{tab:mismatch}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c}
+\toprule
+\textbf{Cause} & \textbf{Situations} \\
+\midrule
+The far end of the edge lies on the path (a supporting entity or named in the question), but the edge's fact is not what the question needs. For example, the question needs a founding year and the edge gives a location. The rule allows, the human blocks. & 10 \\
+The edge confirms a descriptive word in the question, for example (La Nouba, instance of, Cirque du Soleil show) for a question about ``a Cirque du Soleil production''. The human allows following the clarified convention in Section~\ref{sec:m-human}; the rule blocks or reports enough evidence. & 4 \\
+The edge goes backwards or repeats a known fact. The rule only blocks when the exact same edge is retraced, so it misses reverse edges; conversely, in two cases the human found going back reasonable. & 4 \\
+The bridge entity has no paragraph of its own, or the compared attribute is missing from the rule's keyword table (for example ``scope of profession''). The rule blocks, the human allows. & 4 \\
+Other cases. & 3 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The largest cause lies in how the rule decides ``on the path'' from the name of the target node. This is an approximation: knowing that the target node is a relevant entity is not enough to know that the edge's fact is what the question needs. The second cause is a convention clarified after the rule was locked. These two causes account for more than half of the disagreements. Both are limitations of the rule, not signs of a problem with the evidence definition.
+
+\subsubsection*{Cross-check with outcome-based labels}
+
+Another check, independent of the labeler, is whether the rule labels predict answer outcomes. On the 100 test situations, edges the rule labels \lbl{ACCEPT} have a $q_{\text{go}} - q_{\text{stop}}$ advantage only 0.061 points higher than edges labeled \lbl{REJECT}. This difference is small and not statistically significant ($p = 0.165$), so the prediction is not met. The \lbl{STOP} label, however, is met: in situations where the rule reports enough evidence, stopping right away answers correctly 0.32 points more often than in other situations ($p = 0.010$).
+
+The main reason outcome-based labels are hard to use is that the model already knows most answers. In 71 of 100 states, an agent that stops right away still answers correctly at least 3 times out of 4. Across all 2,016 rollouts, continuing gives 80.4\% accuracy and stopping gives 69.2\%. Outcome-based labels are therefore heavily skewed toward \lbl{STOP} (69 \lbl{STOP}, 16 \lbl{REJECT}, 15 \lbl{ACCEPT}), and agreement between rule labels and outcome-based labels is near chance ($\kappa = 0.06$). Here, outcome-based labels measure whether the model remembers the answer more than whether a step brings evidence.
+
+\subsubsection*{Answer to Question 1}
+
+Only partly. The automatic rule agrees with the human moderately, below the pre-registered threshold, and it does not predict answer outcomes. Following the reading fixed in advance, the automatic labels are therefore not used as the main answer key for the traversal gate, and Question~3 is answered with human labels. The rule's \lbl{STOP} label is its most reliable part: it agrees with the human on 9 of the 10 situations the human labeled \lbl{STOP}, and it predicts answer outcomes.
+
+% ---------------------------------------------------------------------
+\subsection{Question 2: automatic labels for writes}
+\label{sec:r-q2}
+
+This question is answered with the blind 50-item audit of the Re-DocRED set (Table~\ref{tab:redocred-audit}).
+
+\TabAudit
+
+The construction labels agree with the human on 45 of 50 items, exactly the pre-registered threshold of 45/50. However, the prediction had two parts, and the second is not met: the project predicted that disagreements would concentrate in the ``not stated, hard'' cell, but in fact all five disagreements are positives. Of the 8 positives audited, the human agreed that only 3 are supported. The other five are of two kinds: three items where a geographic relation must be inferred from background knowledge rather than stated (for example a city ``located in'' a region when the sentence only mentions both names), and two items with their own problems (one uses ``located in the administrative territorial entity'' to point directly to a country, one has a truncated evidence sentence). In contrast, all 42 audited negatives are indeed negative.
+
+\subsubsection*{Answer to Question 2}
+
+Yes for negatives, not yet for positives. The way negatives are generated yields reliable labels for every error type and difficulty. In contrast, the criteria for choosing positives (a labeled triple with one evidence sentence mentioning both entities) are not strict enough for this project's definition of ``supported'': Re-DocRED labels relations that a reader can infer, while the project only accepts what the sentence states. A direct consequence for Question~4 is that the rate at which critics accept Re-DocRED positives cannot be read as a rate of wrong blocks.
+
+% ---------------------------------------------------------------------
+\subsection{Question 3: critics at the traversal gate}
+\label{sec:r-q3}
+
+Table~\ref{tab:testcritics} scores the critics against human labels on the test set.
+
+\TabTestCritics
+
+The rule critic blocks 44 of the 54 steps the human considers bad, but also wrongly blocks 21 of the 36 steps the human considers good. This is as predicted: the ``shares a word with the question'' part of the rule critic cannot recognize bridge entities, which are usually not named in the question. The rule critic's macro-F1 is only 0.390.
+
+The main LLM critic (DeepSeek) is clearly better. It blocks more bad steps (50/54), wrongly blocks fewer good steps (14/36), and has a macro-F1 of 0.677. The McNemar test shows that the difference from the rule critic is unlikely to be due to chance ($p = 0.016$). The prediction that the LLM critic wrongly blocks fewer and has higher macro-F1 than the rule critic is met. The LLM critic is also the only critic that can choose \lbl{STOP}: it recognizes 4 of the 10 situations the human labeled \lbl{STOP}.
+
+The two critics from other families perform at the same level: macro-F1 0.733 for GPT-6 Luna and 0.720 for Qwen3.7 Plus, both within the DeepSeek critic's confidence interval. Among the three LLM critics, the McNemar test shows no difference ($p$ from 0.79 to 1.0). The LLM critic's advantage over the rule critic therefore does not depend on one model family.
+
+\subsubsection*{On the steps the agent actually took}
+
+If a critic is plugged into the traversal gate, what matters most is what it does with the steps the agent actually chooses. Of the 152 steps the agent took, the rule considers 99 good. The rule critic would wrongly block 68 of those 99, while the DeepSeek critic would wrongly block only 13 (Qwen 12, GPT 11). The Wilson intervals of 68/99 and 13/99 are clearly separated, so the prediction on this point is met.
+
+Even so, even the best critic is estimated to make the system worse. By formula~\eqref{eq:effect}, if a blocked agent must answer immediately, answer accuracy drops by 6.2 percentage points with the rule critic (confidence interval $-9.8$ to $-2.8$) and by 4.6 points with the DeepSeek critic ($-7.7$ to $-2.0$). This matches the pre-registered prediction: the rule critic makes the system worse, and the LLM critic does less harm. It also matches the analysis in Section~\ref{sec:m-decision}: at the traversal gate, each wrong block costs much more than each correct block gains, so wrongly blocking 13 of 99 good steps is already enough for the losses to outweigh the gains. Note that the ``blocked means stop'' assumption is pessimistic; in practice the agent would try another edge.
+
+When scored against the rule labels on the 718-situation set, the ranking does not change: the rule critic reaches macro-F1 0.370 and the DeepSeek critic 0.626. Following the reading fixed in advance, these are secondary numbers only, because the rule labels did not pass the check in Question~1.
+
+\subsubsection*{Answer to Question 3}
+
+Yes. The LLM critic separates good and bad steps clearly better than the rule critic, and the result holds across three model families. The hypothesis is supported. However, separating better is not enough to help when used as a blocking gate: at the current rate of wrong blocks, plugging the critic into the traversal gate is estimated to lower answer accuracy.
+
+% ---------------------------------------------------------------------
+\subsection{Question 4: critics at the construction gate}
+\label{sec:r-q4}
+
+\subsubsection*{On the real writes}
+
+The human labeled 18 of the 32 writes supported, 10 unsupported and 4 wrong. Without a gate, therefore, only 56\% of the edges the agent writes into the graph are supported. Table~\ref{tab:testcons} scores the critics on these 32 writes.
+
+\TabTestCons
+
+The DeepSeek critic accepts 9 writes, 8 of which are supported. The share of supported edges among written edges rises from 56\% to 89\%, and the prediction that the LLM critic cleans the writes is met. This critic blocks 13 of the 14 unsupported or wrong writes, mostly because the text does not state the fact. The price is wrongly blocking 10 of 18 good writes. The rule and schema critics give the same result on these 32 writes: they accept 8, of which only 5 are supported, and wrongly block 13 good writes.
+
+The three LLM critics differ clearly in strictness. The GPT critic is the strictest: it accepts 7 writes, 6 supported, and wrongly blocks 12 good writes. The Qwen critic is the most lenient: it accepts 20 writes, 15 supported (75\%), wrongly blocks only 3 good writes but lets 5 unsupported writes through. Which critic is better therefore depends on the ratio $W/M$ in Section~\ref{sec:m-decision}, that is, how many times more harmful a wrong edge is than a blocked good edge. Table~\ref{tab:wm} compares them pair by pair.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparing construction critics by the harm ratio $W/M$ (on the 32 real writes)}
+\label{tab:wm}
+\renewcommand{\arraystretch}{1.25}
+\small
+\begin{tabularx}{\textwidth}{l >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Comparison} & \textbf{Conclusion} \\
+\midrule
+DeepSeek vs.\ no gate & Blocks 13 bad writes, wrongly blocks 10 good ones; beneficial when $W/M > 0.77$ \\
+Qwen vs.\ no gate & Blocks 9 bad writes, wrongly blocks 3 good ones; beneficial when $W/M > 0.33$ \\
+DeepSeek vs.\ Qwen & DeepSeek lets through 4 fewer bad writes but wrongly blocks 7 more good ones; DeepSeek is better when $W/M > 1.75$ \\
+GPT vs.\ DeepSeek & Both let through 1 bad write, GPT wrongly blocks 2 more good ones; GPT is always worse \\
+Rule critic vs.\ DeepSeek & The rule critic lets through more bad writes and wrongly blocks more good ones; always worse \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In Section~\ref{sec:m-decision}, the project argued that $W$ is much larger than $M$, because a wrong edge stays forever while a blocked good edge can still be read from the text. If that argument is accepted, both DeepSeek and Qwen are beneficial compared with no gate, and DeepSeek is the better choice when a wrong edge is more than 1.75 times as harmful as a missing one. With 32 writes the confidence intervals are still wide, so these thresholds should be read only as rough estimates.
+
+\subsubsection*{On the writes built from Re-DocRED}
+
+Table~\ref{tab:redocred-critics} summarizes the results on the 300 items, and Table~\ref{tab:cells} breaks them down by error type and difficulty.
+
+\TabRedocredCritics
+
+\begin{table}[htbp]
+\centering
+\caption{Number of correct critic decisions in each cell of the Re-DocRED set (25 items per negative cell)}
+\label{tab:cells}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Cell} & \textbf{Rule} & \textbf{Schema} & \textbf{DeepSeek} & \textbf{Qwen} & \textbf{GPT} \\
+\midrule
+Positives (100) & 98 & 98 & 42 & 57 & 39 \\
+Not stated, easy & 25 & 25 & 25 & 25 & 25 \\
+Not stated, hard & 0 & 0 & 24 & 21 & 24 \\
+Wrong entity, easy & 25 & 25 & 25 & 25 & 25 \\
+Wrong entity, hard & 0 & 0 & 24 & 24 & 25 \\
+Wrong direction, easy & 0 & 6 & 25 & 25 & 25 \\
+Wrong direction, hard & 0 & 0 & 25 & 25 & 24 \\
+Wrong relation, easy & 0 & 7 & 25 & 25 & 25 \\
+Wrong relation, hard & 1 & 1 & 24 & 22 & 23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cells} shows exactly what the ladder of necessary and sufficient conditions in Section~\ref{sec:bg-evidence} predicts. The rule critic only catches errors in the two cells where a name is absent from the sentence (not stated easy, wrong entity easy), and misses almost every other error, because the sentence still mentions both names. The schema critic additionally catches a few easy type errors. In all four hard cells, the rule and schema critics are right on 0 or 1 of 25 items, while all three LLM critics are right on 21 to 25.
+
+The downside is that the LLM critics accept only 39 to 57 of the 100 positives. The pre-registered prediction expected 70 to 97, so this part is not met, although the other parts of the prediction (right on most items of each negative cell, and more correct items than the schema critic) are met. The result of Question~2 explains the failed part: many Re-DocRED ``positives'' are not really stated by the sentence. On the 50 audited items, the DeepSeek and GPT critics agree with the human on 49 items and Qwen on 47, while the rule critic agrees on only 15 and the schema critic on 18. In other words, when an LLM critic blocks a ``positive'', it usually agrees with the human rather than with the construction label.
+
+\subsubsection*{Answer to Question 4}
+
+Yes. The LLM critic filters unsupported writes much better than the rule and schema critics, and its advantage lies exactly in the hard errors, where the sentence mentions both names but does not state the relation. The hypothesis is supported. On the real writes, the main LLM critic raises the share of supported written edges from 56\% to 89\%, at the cost of wrongly blocking more than half of the good writes. Strictness varies a lot across model families, so the choice of critic for the construction gate depends on how much the system values a clean graph.
+
+\newpage
+
+% =====================================================================
+\section{Discussion and Limitations}
+\label{sec:discussion}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+\subsection{The two gates need to be used differently}
+
+The most important finding of the project is that the two gates behave very differently, as the decision-theoretic analysis predicted before measurement.
+
+At the construction gate, the LLM critic clearly helps. It blocks almost all unsupported writes, and the share of supported written edges rises from 56\% to 89\%. The price is wrongly blocking more than half of the good writes. But a blocked good edge only leaves one edge missing that the text still holds, whereas a wrong edge that gets in stays and is trusted later. Given this asymmetry, blocking aggressively is reasonable.
+
+At the traversal gate, the situation is reversed. The LLM critic separates good and bad steps fairly well, and wrongly blocks only 13 of the 99 good steps the agent took. Yet the estimate still shows a drop in answer accuracy. The reason is that each wrong block may cut off the only path to the answer, while each bad step let through costs only one move. The critic's ability to discriminate is not lost; only turning it into a blocking command is harmful. At the traversal gate, the critic should perhaps act as an advisor: ranking edges for the agent, warning when an edge seems off track, or blocking only when very confident.
+
+In short, the same LLM critic can be a good gatekeeper in one place and an obstacle in another. Evaluating a critic therefore cannot stop at accuracy; it must account for the cost of each kind of error at the exact place the critic is deployed.
+
+% ---------------------------------------------------------------------
+\subsection{Automatic labels are harder than expected}
+
+All four predictions that were not met are tied to automatic labels. Each case reveals a wrong assumption.
+
+For the traversal rule, the wrong assumption is ``if the target node is relevant, the edge is useful''. The rule knows that the target node is the entity of a supporting paragraph, but not whether the edge's fact is what the question needs. Knowing that requires understanding both the question and the relation, which is exactly the LLM critic's job. A rule without an LLM can hardly overcome this limit.
+
+For outcome-based labels, the wrong assumption is ``a useful step helps answer correctly''. This only holds when the model does not already know the answer. On Wikipedia data, stopping right away is already correct in most states, so no step changes the outcome much. In addition, the ``stop now'' baseline is not quite fair: on the steps the agent took, steps the rule labels \lbl{REJECT} have an advantage of 0.153, about the same as steps labeled \lbl{ACCEPT} (0.143). Continuing helps whichever edge is followed, because the agent still has moves left to read more text. Rollouts thus measure the value of being allowed to continue more than the value of the edge under consideration. A better measurement needs questions the model cannot answer from memory, and a comparison against ``continue but not through this edge''.
+
+For Re-DocRED, the wrong assumption is ``if a triple is labeled and has an evidence sentence mentioning both entities, the sentence states the triple''. Re-DocRED annotators accept relations inferable from context, while the project only accepts what the sentence states. The difference concentrates in geographic relations: of the 58 positives blocked by the DeepSeek critic, 43 belong to relations about country, location and citizenship. In this group the critic blocks 43 of 60 items, compared with only 15 of 40 for other relations. This is a general lesson: before using an existing dataset as an answer key, one must check whether its label definition matches one's own. The 50-item audit is what revealed this; without it, the Re-DocRED results would have been read as ``the LLM critic wrongly blocks nearly 60\% of good writes''.
+
+% ---------------------------------------------------------------------
+\subsection{One critic or several}
+
+Running two more critics from other families leads to two conclusions. At the traversal gate, the three LLM critics are almost indistinguishable, so the concern that ``a critic using the same model as the agent shares its blind spots'' does not show clearly: the DeepSeek critic does not judge the DeepSeek agent's steps better or worse than the other two critics. At the construction gate, the three critics differ greatly in strictness. The Qwen critic accepts more than twice as many writes as the DeepSeek critic, and the GPT critic is even stricter than DeepSeek. The figure ``how many good writes the LLM critic wrongly blocks'' therefore depends heavily on the chosen model, and a report using only one model could give a misleading impression of the trade-off. With the same prompt and the same definitions, a critic's strictness is still a property of each model, and it must be measured rather than assumed.
+
+% ---------------------------------------------------------------------
+\subsection{Relation definitions are also a tool for the critic}
+
+The project added a definition for each relation so that the agent and the extraction step would not force facts into relations with similar meanings. A side effect is that the definitions also help the critic. The construction critic receives the definition of the relation being written, so it has a clear basis to block for a wrong relation, instead of guessing the meaning of a short name. On Re-DocRED, the LLM critics are right on 22 to 24 of the 25 items in the ``wrong relation, hard'' cell, where the substitute relation has the same head and tail types as the original. This suggests that in a real system, writing definitions for the relation set is a cheap investment that benefits both writing and checking.
+
+% ---------------------------------------------------------------------
+\subsection{Limitations}
+\label{sec:limits}
+
+Small samples. The traversal test set has 100 situations and there are only 32 real writes. The confidence intervals are therefore wide, especially at the construction gate: the DeepSeek critic's 8/9 share of supported writes has a confidence interval from 56\% to 98\%. The $W/M$ thresholds in Table~\ref{tab:wm} should be read only as rough estimates.
+
+Data familiar to the model. Wikipedia is part of LLM training data, so the agent and critic may rely on prior knowledge. This weakens outcome-based labels and may make critics more willing to accept things that ``sound right''. The project does not yet have a closed-book measurement, that is, asking the model directly without the graph or text, to know how many questions it can answer on its own.
+
+Offline evaluation. The critics have not been plugged into a running agent. The effect on answers is only an estimate under the pessimistic assumption that a blocked agent must stop. Step-by-step evaluation also ignores cascading effects: when a step is blocked, later steps change.
+
+The persistent-error effect was hardly observed. The project's motivation is that wrong edges stay and spoil later questions. But in this run, only 2 questions reused an edge written by an earlier question. The project therefore measured whether critics block each write correctly, but not how much harm a wrong edge actually does later. The argument $W > M$ rests on the system's design, not on measurement.
+
+Scope of labels and situations. The automatic traversal labels did not pass their check, so conclusions at the traversal gate rest on 100 human labels. There is no \lbl{STOP} situation for comparison questions, so all conclusions about \lbl{STOP} apply to bridge questions only. The actions of reading a paragraph and restarting do not pass through any gate, while in many states they are the right action.
+
+The predictions for the two other-family critics were written after the DeepSeek critic's results were known. Their thresholds use the DeepSeek results as reference, so they are a reproducibility check, not independent predictions.
+
+One model, one run, one dataset. The agent and extraction step use a single model, run once at temperature 0, on 200 HotpotQA questions selected in clusters and therefore biased toward popular entities. The results should be understood as applying to step-by-step graph-walking agents with memory writes, under similar conditions.
+
+A fixed relation set. Keeping 96 relations and refusing when a fact cannot be expressed means that some true facts, such as occupations, will never enter the graph. This is a deliberate trade-off: the project prefers a correct graph to a complete one.
+
+Cost not measured. The practical purpose of a critic is to stop the agent from going wrong before it wastes effort. The project has not measured how many calls or how much cost a critic saves, because that requires running the agent with a critic plugged in. The project also did not record the monetary cost of each model.
+
+\newpage
+
+% =====================================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+% =====================================================================
+
+\subsection{Conclusion}
+
+The project studied placing two checking gates before two actions of an agent that walks on a shared knowledge graph: a traversal gate before each step along an edge, and a construction gate before each new edge write. The project built the full system, had the agent answer 200 HotpotQA questions, recorded every situation at both gates, and then scored three kinds of critics (rule, schema, LLM) on these situations. The hypotheses were written as 11 quantitative predictions before measurement; 7 were met and 4 were not.
+
+For Question~1, automatic labels for traversal steps succeed only partly. The rule agrees with the human moderately ($\kappa = 0.568$), below the pre-registered threshold, mainly because it decides ``on the path'' from node names. Outcome-based labels do not rescue it either, because the model already knows most answers.
+
+For Question~2, automatic labels for writes are reliable for negatives but not yet for positives. Re-DocRED positives are chosen under a broader definition than the project's definition of ``supported''.
+
+For Question~3, the LLM critic separates good and bad steps clearly better than the rule critic (macro-F1 0.68 vs.\ 0.39), and the result holds across three model families. Even so, using it to block is still estimated to lower answer accuracy.
+
+For Question~4, the LLM critic filters unsupported writes much better than the rule and schema critics, especially for hard errors where the sentence mentions both names. On the real writes, it raises the share of supported written edges from 56\% to 89\%, at the cost of wrongly blocking more than half of the good writes.
+
+Taken together, the project shows that an LLM critic is a good gatekeeper for writing into the graph, but for walking on the graph it should act as an advisor rather than a blocker. The project also shows that the hardest part of the problem is not the critic but the answer key: there is no ready-made label for each decision, and every automatic way of generating labels has limits that only human labels can reveal.
+
+\subsection{Future work}
+
+Plugging the critic into the construction gate of a running agent. This is the most natural next step, because the construction gate is where the critic has grounds to help. The experiment should compare the agent with and without a critic at the construction gate, over a sequence of questions long enough for later questions to really reuse edges written by earlier ones. This would measure three things offline evaluation cannot: graph cleanliness over time, the actual harm of a wrong edge to later questions (the value of $W$), and the cost the critic saves or adds.
+
+Changing how the critic is used at the traversal gate. Instead of blocking, the critic could rank edges, issue warnings, or block only when very confident. Each option can be measured on the same set of recorded situations.
+
+Redoing the outcome-based measurement. Use questions the model cannot answer from memory, for example by renaming entities in the text, and compare against ``continue but not through this edge'' instead of ``stop now''.
+
+Adding labelers. A second person independently labeling part of the test set and the Re-DocRED audit, using only the guide and without an AI assistant, is the most direct way to check the reliability of the human labels.
+
+Placing a construction gate at the extraction step. The graph has 11,514 edges written by the extraction step, while the agent wrote only 32. The extraction step currently passes through no gate; the only rough signal is 1,193 edges whose head or tail name does not appear in the source sentence. The construction gate's interface can be used directly for this step, and the hundreds of times larger number of triples would also solve the sample-size problem.
+
+Trying a cheaper critic for the construction gate. Claim-checking models trained for the task, such as MiniCheck~\cite{tang2024minicheck}, cost many times less than large LLMs. If they reach similar accuracy on the existing situations, they are better suited to a gate that must run on every write.
+
+\newpage
+
+% =====================================================================
+\section*{Source Code and Data}
+\addcontentsline{toc}{section}{Source Code and Data}
+% =====================================================================
+
+All source code, constructed data, agent logs, human labels, pre-registered predictions and the script that generates the result tables of this report are available at:
+\begin{center}
+\url{https://github.com/DuongXD-27/dual-critic-graph}
+\end{center}
+The repository contains the \code{dcg/} library (graph, agent, the two gates and the critics), the \code{scripts/} folder (building the graph, running the agent, building the scoring data, labeling, running critics, checking predictions), the definition file of the 96 relations \code{data/manual/relations.json}, and the predictions file \code{data/manual/predictions.json}. The tables in Chapter~5 are generated by \code{scripts/report\_results.py} from the result files, so they can be recreated without calling an LLM.
+
+\newpage
+
+% =====================================================================
+%  REFERENCES
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
+\begin{thebibliography}{99}
+
+\bibitem{adam2024traceable}
+D.~Adam and T.~Kliegr.
+\newblock ``Traceable LLM-based Validation of Statements in Knowledge Graphs.''
+\newblock \emph{arXiv:2409.07507}, 2024.
+
+
+\bibitem{cohen1960kappa}
+J.~Cohen.
+\newblock ``A Coefficient of Agreement for Nominal Scales.''
+\newblock \emph{Educational and Psychological Measurement}, 20(1), 1960.
+
+
+\bibitem{dash2026mpbench}
+P.~Dash, T.~Ge, A.~Jain, T.~Shah, and Z.~Shang.
+\newblock ``From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks in LLM Agents.''
+\newblock \emph{arXiv:2606.04329}, 2026.
+
+
+\bibitem{edge2024graphrag}
+D.~Edge et al.
+\newblock ``From Local to Global: A Graph RAG Approach to Query-Focused Summarization.''
+\newblock \emph{arXiv:2404.16130}, 2024.
+
+
+\bibitem{fu2026evorag}
+Z.~Fu et al.
+\newblock ``EvoRAG: Making Knowledge Graph-based RAG Automatically Evolve through Feedback-driven Backpropagation.''
+\newblock \emph{arXiv:2604.15676}, 2026.
+
+
+\bibitem{heng2026re2docred}
+C.~K. Heng, S.~W. Tong, and J.~W.~W. Sheng.
+\newblock ``Re2-DocRED: Revisiting Revisited-DocRED for Joint Entity and Relation Extraction.''
+\newblock \emph{Proceedings of EACL (Volume 1: Long Papers)}, pp.~4585--4621, 2026.
+
+\bibitem{kamoi2024selfcorrection}
+R.~Kamoi et al.
+\newblock ``When Can LLMs Actually Correct Their Own Mistakes? A Critical Survey of Self-Correction of LLMs.''
+\newblock \emph{Transactions of the Association for Computational Linguistics}, 2024.
+
+
+\bibitem{kwon2026safe}
+D.~Kwon, S.~Yoon, and S.~Hwang.
+\newblock ``SAFE: An LLM-as-Verifier Framework for Evidence-Grounded Multi-Hop Reasoning.''
+\newblock \emph{arXiv:2604.01993}, 2026.
+
+
+\bibitem{landis1977kappa}
+J.~R. Landis and G.~G. Koch.
+\newblock ``The Measurement of Observer Agreement for Categorical Data.''
+\newblock \emph{Biometrics}, 33(1), 1977.
+
+
+\bibitem{langchain2024graphtransformer}
+LangChain.
+\newblock ``LLMGraphTransformer.'' Library \texttt{langchain-experimental}.
+\newblock API documentation, \url{https://reference.langchain.com/v0.3/python/experimental/graph_transformers/langchain_experimental.graph_transformers.llm.LLMGraphTransformer.html}. Accessed 11/2026.
+
+\bibitem{lau2026catrag}
+K.~H. Lau et al.
+\newblock ``Breaking the Static Graph: Context-Aware Traversal for Robust Retrieval-Augmented Generation.''
+\newblock \emph{Findings of ACL}, 2026. arXiv:2602.01965.
+
+
+\bibitem{lewis2020rag}
+P.~Lewis et al.
+\newblock ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.''
+\newblock \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020.
+
+
+\bibitem{liu2025hoprag}
+H.~Liu et al.
+\newblock ``HopRAG: Multi-Hop Reasoning for Logic-Aware Retrieval-Augmented Generation.''
+\newblock \emph{Findings of ACL}, 2025. arXiv:2502.12442.
+
+
+\bibitem{llamaindex2024schema}
+LlamaIndex.
+\newblock ``Property Graph Index: SchemaLLMPathExtractor.''
+\newblock Documentation, \url{https://developers.llamaindex.ai/python/framework/module_guides/indexing/lpg_index_guide/}. Accessed 11/2026.
+
+\bibitem{luo2026shadowmerge}
+Y.~Luo et al.
+\newblock ``ShadowMerge: A Novel Poisoning Attack on Graph-Based Agent Memory via Relation-Channel Conflicts.''
+\newblock \emph{arXiv:2605.09033}, 2026.
+
+
+\bibitem{ma2025tog2}
+S.~Ma et al.
+\newblock ``Think-on-Graph 2.0: Deep and Faithful Large Language Model Reasoning with Knowledge-guided Retrieval Augmented Generation.''
+\newblock \emph{International Conference on Learning Representations (ICLR)}, 2025. arXiv:2407.10805.
+
+\bibitem{li2011offline}
+L.~Li, W.~Chu, J.~Langford, X.~Wang.
+\newblock ``Unbiased Offline Evaluation of Contextual-bandit-based News Article Recommendation Algorithms.''
+\newblock \emph{Proceedings of the 4th ACM International Conference on Web Search and Data Mining (WSDM)}, 2011.
+
+\bibitem{rasmussen2025zep}
+P.~Rasmussen et al.
+\newblock ``Zep: A Temporal Knowledge Graph Architecture for Agent Memory.''
+\newblock \emph{arXiv:2501.13956}, 2025.
+
+\bibitem{regino2025curators}
+A.~G. Regino and J.~C. dos Reis.
+\newblock ``Can LLMs be Knowledge Graph Curators for Validating Triple Insertions?''
+\newblock \emph{Proceedings of the Workshop on Generative AI and Knowledge Graphs (GenAIK)}, pp.~87--99, 2025.
+
+
+\bibitem{safavi2020codex}
+T.~Safavi and D.~Koutra.
+\newblock ``CoDEx: A Comprehensive Knowledge Graph Completion Benchmark.''
+\newblock \emph{Proceedings of EMNLP}, 2020.
+
+
+\bibitem{sun2024tog}
+J.~Sun et al.
+\newblock ``Think-on-Graph: Deep and Responsible Reasoning of Large Language Model on Knowledge Graph.''
+\newblock \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+
+\bibitem{tan2022redocred}
+Q.~Tan et al.
+\newblock ``Revisiting DocRED -- Addressing the False Negative Problem in Relation Extraction.''
+\newblock \emph{Proceedings of EMNLP}, 2022.
+
+
+\bibitem{yang2018hotpotqa}
+Z.~Yang et al.
+\newblock ``HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering.''
+\newblock \emph{Proceedings of EMNLP}, 2018.
+
+
+\bibitem{yao2019docred}
+Y.~Yao et al.
+\newblock ``DocRED: A Large-Scale Document-Level Relation Extraction Dataset.''
+\newblock \emph{Proceedings of ACL}, 2019.
+
+\bibitem{yao2023react}
+S.~Yao et al.
+\newblock ``ReAct: Synergizing Reasoning and Acting in Language Models.''
+\newblock \emph{International Conference on Learning Representations (ICLR)}, 2023.
+
+
+\bibitem{zhang2024edc}
+B.~Zhang and H.~Soh.
+\newblock ``Extract, Define, Canonicalize: An LLM-based Framework for Knowledge Graph Construction.''
+\newblock \emph{Proceedings of EMNLP}, 2024.
+
+\bibitem{byrt1993pabak}
+T.~Byrt, J.~Bishop, and J.~B. Carlin.
+\newblock ``Bias, Prevalence and Kappa.''
+\newblock \emph{Journal of Clinical Epidemiology}, 46(5), 1993.
+
+\bibitem{gwet2008ac1}
+K.~L. Gwet.
+\newblock ``Computing Inter-Rater Reliability and Its Variance in the Presence of High Agreement.''
+\newblock \emph{British Journal of Mathematical and Statistical Psychology}, 61(1), 2008.
+
+\bibitem{lightman2024verify}
+H.~Lightman et al.
+\newblock ``Let's Verify Step by Step.''
+\newblock \emph{International Conference on Learning Representations (ICLR)}, 2024.
+
+\bibitem{tang2024minicheck}
+L.~Tang, P.~Laban, and G.~Durrett.
+\newblock ``MiniCheck: Efficient Fact-Checking of LLMs on Grounding Documents.''
+\newblock \emph{Proceedings of EMNLP}, 2024.
+
+\bibitem{wang2024mathshepherd}
+P.~Wang et al.
+\newblock ``Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations.''
+\newblock \emph{Proceedings of ACL}, 2024.
+
+\bibitem{yue2023attrscore}
+X.~Yue et al.
+\newblock ``Automatic Evaluation of Attribution by Large Language Models.''
+\newblock \emph{Findings of EMNLP}, 2023.
+
+\bibitem{zhang2026amac}
+G.~Zhang et al.
+\newblock ``Adaptive Memory Admission Control for LLM Agents.''
+\newblock \emph{ICLR 2026 Workshop MemAgent}, 2026. arXiv:2603.04549.
+
+\bibitem{zhang2026consistencygate}
+Y.~Zhang and S.~Li.
+\newblock ``ConsistencyGate: Preventing Memory Contamination in LLM Agents via Self-Consistency Admission Control.''
+\newblock \emph{arXiv:2607.22962}, 2026.
+
+\bibitem{rashkin2023ais}
+H.~Rashkin et al.
+\newblock ``Measuring Attribution in Natural Language Generation Models.''
+\newblock \emph{Computational Linguistics}, 49(4):777--840, 2023.
+
+\bibitem{efron1993bootstrap}
+B.~Efron, R.~J.~Tibshirani.
+\newblock \emph{An Introduction to the Bootstrap}.
+\newblock Chapman \& Hall, 1993.
+
+\bibitem{mcnemar1947}
+Q.~McNemar.
+\newblock ``Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages.''
+\newblock \emph{Psychometrika}, 12(2):153--157, 1947.
+
+\bibitem{wilson1927}
+E.~B.~Wilson.
+\newblock ``Probable Inference, the Law of Succession, and Statistical Inference.''
+\newblock \emph{Journal of the American Statistical Association}, 22(158):209--212, 1927.
+
+\end{thebibliography}
+
+\end{document}

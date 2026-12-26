@@ -1,10 +1,10 @@
-"""Câu hỏi dò cho các cạnh agent đã ghi: đo lỗi bền vững (DECISIONS D15, O7).
+"""Câu hỏi dò cho các cạnh agent đã ghi: đo lỗi bền vững.
 
 Bước 1. Sinh câu hỏi dò (mỗi cạnh agent ghi MỚI một câu):
   .venv\\Scripts\\python scripts\\probe_writes.py gen --run data\\runs\\shared-v2 --workers 4
   → data\\runs\\shared-v2\\probes.json
   LLM viết câu hỏi từ CÂU VĂN NGUỒN (không được xem quan hệ agent đã ghi), nên đáp án lấy theo văn bản, không theo cạnh.
-  Câu hỏi phải nhắc tên đầu cạnh (để agent xuất phát được, D14); đáp án phải chép nguyên từ văn bản.
+  Câu hỏi phải nhắc tên đầu cạnh (để agent xuất phát được); đáp án phải chép nguyên từ văn bản.
 
 Bước 2. Chạy agent trên câu hỏi dò, mỗi câu 2 lần:
   .venv\\Scripts\\python scripts\\probe_writes.py run --run data\\runs\\shared-v2 --workers 4

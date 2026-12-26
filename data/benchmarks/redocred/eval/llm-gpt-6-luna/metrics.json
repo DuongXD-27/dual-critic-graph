@@ -1,0 +1,158 @@
+{
+  "gates": "llm",
+  "name": "llm-gpt-6-luna",
+  "construction": {
+    "n_items": 300,
+    "n_labeled": 300,
+    "pred": {
+      "REJECT": 257,
+      "ACCEPT": 43
+    },
+    "reason_codes": {
+      "NOT_STATED": 112,
+      "NOT_ENTITY": 19,
+      "SUPPORTED": 43,
+      "WRONG_DIRECTION": 34,
+      "WRONG_RELATION": 83,
+      "WRONG_ENTITY": 7,
+      "NO_EVIDENCE": 2
+    },
+    "parse_errors": 0,
+    "vs_human": {
+      "n": 300,
+      "accuracy": 0.783,
+      "macro_f1": 0.702,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.907,
+          "recall": 0.39,
+          "f1": 0.545,
+          "support": 100
+        },
+        "REJECT": {
+          "precision": 0.763,
+          "recall": 0.98,
+          "f1": 0.858,
+          "support": 200
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 39,
+        "gold=ACCEPT / pred=REJECT": 61,
+        "gold=REJECT / pred=ACCEPT": 4,
+        "gold=REJECT / pred=REJECT": 196
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.783,
+          0.734,
+          0.83
+        ],
+        "macro_f1": [
+          0.702,
+          0.638,
+          0.762
+        ]
+      }
+    },
+    "reject_rate_by_human_label": {
+      "SUPPORTED": "61/100",
+      "UNSUPPORTED": "49/50",
+      "WRONG": "147/150"
+    },
+    "correct_by_cell": {
+      "NOT_STATED/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "21/25"
+      },
+      "NOT_STATED/hard": {
+        "correct": "24/25",
+        "rate": 0.96,
+        "ci95": [
+          0.805,
+          0.993
+        ],
+        "reason_code_match": "10/25"
+      },
+      "SUPPORTED/-": {
+        "correct": "39/100",
+        "rate": 0.39,
+        "ci95": [
+          0.3,
+          0.488
+        ],
+        "reason_code_match": "39/100"
+      },
+      "WRONG_DIRECTION/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "18/25"
+      },
+      "WRONG_DIRECTION/hard": {
+        "correct": "24/25",
+        "rate": 0.96,
+        "ci95": [
+          0.805,
+          0.993
+        ],
+        "reason_code_match": "13/25"
+      },
+      "WRONG_ENTITY/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "4/25"
+      },
+      "WRONG_ENTITY/hard": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "0/25"
+      },
+      "WRONG_RELATION/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "17/25"
+      },
+      "WRONG_RELATION/hard": {
+        "correct": "23/25",
+        "rate": 0.92,
+        "ci95": [
+          0.75,
+          0.978
+        ],
+        "reason_code_match": "15/25"
+      }
+    }
+  },
+  "llm": {
+    "model": "gpt-6-luna",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "temperature": 0.0
+  },
+  "llm_stats": {
+    "calls": 300,
+    "cache_hits": 0,
+    "prompt_tokens": 117971,
+    "completion_tokens": 45288
+  }
+}

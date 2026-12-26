@@ -1,0 +1,33 @@
+{
+  "copied_from_vi": 100,
+  "traversal_kappa": {
+    "labeled": 100,
+    "of": 100,
+    "kappa": 0.568,
+    "agreement": 0.75,
+    "confusion": {
+      "quy_tac=ACCEPT / nguoi=ACCEPT": 26,
+      "quy_tac=ACCEPT / nguoi=REJECT": 13,
+      "quy_tac=REJECT / nguoi=ACCEPT": 9,
+      "quy_tac=REJECT / nguoi=REJECT": 40,
+      "quy_tac=REJECT / nguoi=STOP": 1,
+      "quy_tac=STOP / nguoi=ACCEPT": 1,
+      "quy_tac=STOP / nguoi=REJECT": 1,
+      "quy_tac=STOP / nguoi=STOP": 9
+    },
+    "invalid_labels": [],
+    "kappa_go_vs_no": 0.51
+  },
+  "construction_copied_from_vi": 32,
+  "construction": {
+    "labeled": 32,
+    "of": 43,
+    "labels": {
+      "SUPPORTED": 18,
+      "UNSUPPORTED": 10,
+      "WRONG": 4
+    },
+    "invalid_labels": [],
+    "missing_or_inconsistent_reason_code": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "deepseek-v4.1-flash": {
+    "items": {
+      "traversal": 718,
+      "construction_main": 32,
+      "redocred": 300,
+      "missing_items": 0
+    },
+    "calls": 1050,
+    "prompt_chars": 1571059,
+    "output_chars": 129538,
+    "approx_prompt_tokens": 392765,
+    "approx_output_tokens": 32384,
+    "avg_output_chars": 123,
+    "active_minutes": 98,
+    "calls_per_active_minute": 10.7
+  },
+  "gpt-6-luna": {
+    "items": {
+      "traversal": 718,
+      "construction_main": 32,
+      "redocred": 300,
+      "missing_items": 0
+    },
+    "calls": 1050,
+    "prompt_chars": 1571059,
+    "output_chars": 134811,
+    "approx_prompt_tokens": 392765,
+    "approx_output_tokens": 33703,
+    "avg_output_chars": 128,
+    "active_minutes": 20,
+    "calls_per_active_minute": 52.5
+  },
+  "qwen3.7-plus": {
+    "items": {
+      "traversal": 718,
+      "construction_main": 32,
+      "redocred": 300,
+      "missing_items": 0
+    },
+    "calls": 1050,
+    "prompt_chars": 1571059,
+    "output_chars": 129620,
+    "approx_prompt_tokens": 392765,
+    "approx_output_tokens": 32405,
+    "avg_output_chars": 123,
+    "active_minutes": 44,
+    "calls_per_active_minute": 23.9
+  }
+}

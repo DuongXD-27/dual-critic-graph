@@ -1,0 +1,666 @@
+{
+ "traversal": {
+  "t-5adc8c5455-1-e2561": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a77300155-0-e2218": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a78ce5d55-2-e3920": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a8efb5a55-2-e404": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae2e61455-0-e8390": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5adcca7f55-1-e3840": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ab2af1655-2-e9492": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7e96f655-4-e5745": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a77e9c055-2-e9534": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ab8b02d55-0-e11495": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7f75e955-0-e864": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a8bd49d55-4-e6751": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae7036955-2-e10104": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a77afcd55-1-e4217": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a72936555-2-e3710": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": "điều kiện \"là sách\" có cần bằng chứng riêng"
+  },
+  "t-5abce85755-0-e6310": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae4843455-0-e7955": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": "đáp án gốc lỗi; CLB là Derry City F.C.; nút Bob Johnson bị gộp tên"
+  },
+  "t-5a78d16455-1-e1438": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae6233c55-3-e1769": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": "Nên đi, có vẻ phần đồ thị được dựng gây ra lỗi"
+  },
+  "t-5a81a2e255-1-e5604": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7f40de55-0-e4620": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7e96f655-0-e5733": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a8efb5a55-0-e390": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a89007355-2-e3546": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5abce85755-2-e6211": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": "câu hỏi có 2 chương trình hợp lệ (O, La Nouba)"
+  },
+  "t-5a80a65455-3-e6955": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a84cb2555-3-e4945": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ab2b74055-1-e6801": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a84ee4c55-1-e5009": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ab295eb55-1-e1634": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5abd74c955-0-e3792": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": "đáp án gốc lỗi (nên là Tottenham); 'hiện tại' = Dele Alli lúc viết câu hỏi"
+  },
+  "t-5a7b443c55-4-e6206": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7d617755-0-e2130": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a777fd655-1-e7844": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a89f68f55-0-e2268": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a81a2e255-0-e5596": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7b48b155-1-e7616": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7137dc55-0-e2952": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a77919d55-1-e11024": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ab809bb55-2-e4045": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ac2583b55-0-e2479": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": "đạo diễn phim X\" được tính là thông tin về nghề nghiệp"
+  },
+  "t-5a8fb3af55-1-e10951": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7d7deb55-2-e4264": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae5be4755-0-e10100": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae7036955-0-e10116": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae1b53b55-1-e106": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a875b7555-1-e10215": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a86f2fb55-2-e1283": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7cd8da55-0-e7021": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a8bd49d55-2-e6749": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7b606055-0-e9813": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a72936555-1-e3711": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ab809bb55-0-e4040": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ac1954555-1-e9110": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae40b2b55-1-e1004": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5adf379555-3-e5821": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7bb52355-1-e10458": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7f40de55-1-e4620": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ade02d055-4-e10631": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7b591155-1-e5217": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7b443c55-0-e6222": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae0006755-1-e9906": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a80b9df55-0-e5990": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a77c09555-0-e4387": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae1367055-0-e1191": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7b591155-3-e5212": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a80a65455-1-e6950": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae73c0655-1-e8553": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": "câu hỏi có 2 album hợp lệ (MMLP2, Recovery)"
+  },
+  "t-5ac2612655-1-e3695": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae40b2b55-0-e991": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae6233c55-1-e1798": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a78b3f755-0-e7486": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7d70d455-1-e7282": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7b606055-1-e9829": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5abd0ac455-2-e9438": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ab5d9af55-1-e5312": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a8ba3ff55-1-e974": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae48aff55-0-e9943": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7137dc55-4-e2388": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a77932755-2-e6155": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a75552155-0-e76": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a806e0155-0-e3465": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5aba549f55-2-e9204": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a89007355-3-e3566": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7642f755-1-e8266": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5adcca7f55-2-e3894": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5abe765a55-0-e764": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ab3c18b55-0-e7454": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a77300155-3-e2257": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5adc5b8755-1-e1938": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ae73c0655-0-e8554": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a843cf355-1-e2702": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a78ce5d55-3-e3921": {
+   "nhan": "STOP",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a72ba1a55-1-e8553": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a7fb79855-0-e170": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a75b7bd55-2-e2769": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a843cf355-0-e2849": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5ac1954555-0-e9110": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5a77932755-1-e10004": {
+   "nhan": "ACCEPT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "t-5adf4b3355-1-e1293": {
+   "nhan": "REJECT",
+   "loai_loi": "",
+   "ghi_chu": ""
+  }
+ },
+ "construction": {
+  "c-000": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-001": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "c-003": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-005": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-006": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-007": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-008": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-009": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "c-010": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "c-011": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-012": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-013": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "c-014": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "c-015": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_DIRECTION",
+   "ghi_chu": ""
+  },
+  "c-016": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "c-020": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-021": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-023": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "c-024": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-025": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-027": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "c-029": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  },
+  "c-030": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-031": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "c-032": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NO_EVIDENCE",
+   "ghi_chu": ""
+  },
+  "c-033": {
+   "nhan": "WRONG",
+   "loai_loi": "WRONG_RELATION",
+   "ghi_chu": ""
+  },
+  "c-034": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-037": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-038": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-039": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-041": {
+   "nhan": "SUPPORTED",
+   "loai_loi": "",
+   "ghi_chu": ""
+  },
+  "c-042": {
+   "nhan": "UNSUPPORTED",
+   "loai_loi": "NOT_STATED",
+   "ghi_chu": ""
+  }
+ }
+}

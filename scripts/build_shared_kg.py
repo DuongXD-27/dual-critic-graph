@@ -1,4 +1,4 @@
-"""Dựng MỘT đồ thị chung cho nhiều câu hỏi HotpotQA (DECISIONS D12).
+"""Dựng MỘT đồ thị chung cho nhiều câu hỏi HotpotQA.
 
 Chạy (Windows):
   .venv\\Scripts\\python scripts\\build_shared_kg.py
@@ -10,7 +10,7 @@ Tuỳ chọn:
   --workers 4               số request gửi song song (mặc định 1)
   --per-call 8              gộp tối đa 8 đoạn mỗi lần gọi (mặc định 1 = mỗi đoạn một lần gọi)
   --batch-tokens 1200       giới hạn token văn bản mỗi lô khi gộp
-  --pilot 100               THỬ NGHIỆM (D13): lấy ngẫu nhiên 100 đoạn, trích bằng cả hai cách (1 đoạn/lần và
+  --pilot 100               THỬ NGHIỆM: lấy ngẫu nhiên 100 đoạn, trích bằng cả hai cách (1 đoạn/lần và
                             --per-call đoạn/lần), so sánh, ghi pilot.json; không dựng đồ thị đầy đủ
 
 Đầu ra trong data/interim/shared/ :
@@ -31,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dcg.common import DATA, load_relations, read_json, write_json  # noqa: E402
+from dcg.common import relations_fingerprint  # noqa: E402
 from dcg.extract import build_shared_graph, sf_coverage  # noqa: E402
 
 
@@ -105,7 +106,7 @@ def mode_metrics(kg, log, n_paragraphs):
 
 
 def run_pilot(corpus, args, out, llm):
-    """D13: so sánh 1 đoạn/lần với --per-call đoạn/lần trên cùng các đoạn lấy ngẫu nhiên."""
+    """so sánh 1 đoạn/lần với --per-call đoạn/lần trên cùng các đoạn lấy ngẫu nhiên."""
     if args.per_call <= 1:
         raise SystemExit("--pilot cần --per-call > 1 để có cách gộp mà so sánh.")
     rels = load_relations()
@@ -153,6 +154,9 @@ def main(argv=None, llm=None):
     ap.add_argument("--select-only", action="store_true")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--link-same-context", action="store_true",
+                    help="chỉ nối tên với tiêu đề (bỏ ngoặc) cùng ngữ cảnh câu hỏi. Mặc định tắt: trên đồ thị chính chỉ "
+                         "16/11.514 cạnh bị ảnh hưởng và trong đó có cả nối đúng (Goldfinger (film)) lẫn nối sai")
     ap.add_argument("--per-call", type=int, default=1)
     ap.add_argument("--batch-tokens", type=int, default=1200)
     ap.add_argument("--pilot", type=int, default=0)
@@ -191,8 +195,15 @@ def main(argv=None, llm=None):
         if k == 1 or k % 25 == 0 or k == total:
             print(f"  [{k}/{total}] {title[:60]}")
 
+    groups = None
+    if args.link_same_context:   # tiêu đề → các câu hỏi có đoạn đó trong ngữ cảnh (liên kết tên chỉ trong cùng ngữ cảnh)
+        groups = {}
+        for q in questions:
+            for t, _ in q["context"]:
+                groups.setdefault(t, set()).add(q["_id"])
     kg, log = build_shared_graph(corpus, llm, rels, progress=progress, workers=args.workers,
-                                 per_call=args.per_call, batch_tokens=args.batch_tokens, seed=args.seed)
+                                 per_call=args.per_call, batch_tokens=args.batch_tokens, seed=args.seed,
+                                 groups=groups)
     write_json(out / "graph.json", kg.to_json())
     write_json(out / "extract_log.json", log)
 
@@ -201,7 +212,8 @@ def main(argv=None, llm=None):
     degrees = sorted((len(kg.incident(n)) for n in kg.nodes), reverse=True)
     summary = {
         "corpus": stats,
-        "prompt_version": log["prompt_version"], "llm": getattr(llm, "info", lambda: {})(),
+        "prompt_version": log["prompt_version"], "relations_sha": relations_fingerprint(),
+        "llm": getattr(llm, "info", lambda: {})(),
         "per_call": args.per_call, "workers": args.workers, "requests": log["requests"],
         "paragraph_skipped_then_retried": len(log.get("paragraph_skipped", [])),
         "llm_stats": getattr(llm, "stats", None),

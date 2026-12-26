@@ -1,0 +1,13 @@
+{
+  "rule_version": "outcome-rule-2026-12",
+  "k": 4,
+  "temperature": 0.7,
+  "success_f1": 0.5,
+  "stop_q": 0.75,
+  "ids": "chosen",
+  "llm": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "temperature": 0.7
+  }
+}

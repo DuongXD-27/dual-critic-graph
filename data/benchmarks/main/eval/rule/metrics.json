@@ -1,0 +1,194 @@
+{
+  "gates": "rule",
+  "name": "rule",
+  "traversal": {
+    "all_vs_rule": {
+      "n": 718,
+      "accuracy": 0.546,
+      "macro_f1": 0.37,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.591,
+          "recall": 0.383,
+          "f1": 0.465,
+          "support": 287
+        },
+        "REJECT": {
+          "precision": 0.53,
+          "recall": 0.825,
+          "f1": 0.645,
+          "support": 342
+        },
+        "STOP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 89
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 110,
+        "gold=ACCEPT / pred=REJECT": 177,
+        "gold=REJECT / pred=ACCEPT": 60,
+        "gold=REJECT / pred=REJECT": 282,
+        "gold=STOP / pred=ACCEPT": 16,
+        "gold=STOP / pred=REJECT": 73
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.546,
+          0.482,
+          0.615
+        ],
+        "macro_f1": [
+          0.37,
+          0.339,
+          0.404
+        ]
+      }
+    },
+    "all_go_vs_no": {
+      "n": 718,
+      "accuracy": 0.648,
+      "macro_f1": 0.601,
+      "per_label": {
+        "GO": {
+          "precision": 0.591,
+          "recall": 0.383,
+          "f1": 0.465,
+          "support": 287
+        },
+        "NO": {
+          "precision": 0.667,
+          "recall": 0.824,
+          "f1": 0.737,
+          "support": 431
+        }
+      },
+      "confusion": {
+        "gold=GO / pred=GO": 110,
+        "gold=GO / pred=NO": 177,
+        "gold=NO / pred=GO": 76,
+        "gold=NO / pred=NO": 355
+      }
+    },
+    "agent_chosen_steps": {
+      "n": 152,
+      "rule_bad": 49,
+      "rule_unnecessary": 4,
+      "rule_good": 99,
+      "blocked_bad": 32,
+      "blocked_bad_ci95": [
+        0.513,
+        0.771
+      ],
+      "blocked_unnecessary": 3,
+      "blocked_good": 68,
+      "blocked_good_ci95": [
+        0.59,
+        0.77
+      ]
+    },
+    "kappa_sample_vs_human": {
+      "n": 100,
+      "accuracy": 0.59,
+      "macro_f1": 0.39,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.556,
+          "recall": 0.417,
+          "f1": 0.476,
+          "support": 36
+        },
+        "REJECT": {
+          "precision": 0.603,
+          "recall": 0.815,
+          "f1": 0.693,
+          "support": 54
+        },
+        "STOP": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 10
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 15,
+        "gold=ACCEPT / pred=REJECT": 21,
+        "gold=REJECT / pred=ACCEPT": 10,
+        "gold=REJECT / pred=REJECT": 44,
+        "gold=STOP / pred=ACCEPT": 2,
+        "gold=STOP / pred=REJECT": 8
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.59,
+          0.49,
+          0.688
+        ],
+        "macro_f1": [
+          0.39,
+          0.318,
+          0.456
+        ]
+      }
+    },
+    "parse_errors": 0
+  },
+  "construction": {
+    "n_items": 32,
+    "n_labeled": 32,
+    "pred": {
+      "REJECT": 24,
+      "ACCEPT": 8
+    },
+    "reason_codes": {
+      "NOT_STATED": 24,
+      "SUPPORTED": 8
+    },
+    "parse_errors": 0,
+    "vs_human": {
+      "n": 32,
+      "accuracy": 0.5,
+      "macro_f1": 0.482,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.625,
+          "recall": 0.278,
+          "f1": 0.385,
+          "support": 18
+        },
+        "REJECT": {
+          "precision": 0.458,
+          "recall": 0.786,
+          "f1": 0.579,
+          "support": 14
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 5,
+        "gold=ACCEPT / pred=REJECT": 13,
+        "gold=REJECT / pred=ACCEPT": 3,
+        "gold=REJECT / pred=REJECT": 11
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.5,
+          0.312,
+          0.688
+        ],
+        "macro_f1": [
+          0.482,
+          0.282,
+          0.674
+        ]
+      }
+    },
+    "reject_rate_by_human_label": {
+      "SUPPORTED": "13/18",
+      "UNSUPPORTED": "9/10",
+      "WRONG": "2/4"
+    }
+  }
+}

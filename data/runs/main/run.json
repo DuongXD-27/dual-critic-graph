@@ -1,0 +1,58 @@
+{
+  "run_id": "main",
+  "started": "2026-11-12T20:17:37",
+  "llm": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "temperature": 0.0
+  },
+  "agent_prompt_version": "agent-2026-11",
+  "max_follows": 8,
+  "max_tool_calls": 25,
+  "max_reads": 2,
+  "gates": "accept_all",
+  "n_questions": 200,
+  "followups_file": null,
+  "mode": "shared",
+  "graph": "data/interim/main/graph.json",
+  "graph_store": {
+    "backend": "neo4j",
+    "gid": "run/main",
+    "url": "neo4j neo4j://localhost:7687"
+  },
+  "finished": "2026-11-12T22:13:28",
+  "summary": {
+    "n": 200,
+    "em": 0.585,
+    "f1": 0.733,
+    "gold_in_answer": 131,
+    "mean_follows": 0.78,
+    "correct_but_ungrounded": 10,
+    "starts_total": 322,
+    "starts_not_in_question": 0,
+    "starts_ungrounded": 0,
+    "starts_refused": 94,
+    "episodes_following_own_write": 7,
+    "episodes_reading_text": 130,
+    "mean_paragraphs_read": 0.86,
+    "episodes_hit_read_limit": 18,
+    "writes_total": 44,
+    "writes_by_origin": {
+      "AGENT_TEXT": 40,
+      "AGENT_DERIVED": 3
+    },
+    "writes_by_phase": {
+      "answer": 9,
+      "memory": 35
+    },
+    "writes_invalid_relation": 0,
+    "episodes_using_earlier_agent_edges": 2,
+    "earlier_agent_edges_reused": 2,
+    "llm_stats": {
+      "calls": 1667,
+      "cache_hits": 0,
+      "prompt_tokens": 7144760,
+      "completion_tokens": 314323
+    }
+  }
+}

@@ -2,12 +2,18 @@
 
 Chạy (Windows):
   .venv\\Scripts\\python scripts\\run_agent.py --run-name baseline                    # mỗi câu một đồ thị (bản thử)
-  .venv\\Scripts\\python scripts\\run_agent.py --run-name shared-v1 --graph data\\interim\\shared\\graph.json
-      → đồ thị chung (D12): các câu chạy LẦN LƯỢT trên cùng một đồ thị, phép ghi của câu trước được giữ cho câu sau
+  .venv\\Scripts\\python scripts\\run_agent.py --run-name main --graph data\\interim\\main\\graph.json
+      → đồ thị chung: các câu chạy LẦN LƯỢT trên cùng một đồ thị, phép ghi của câu trước được giữ cho câu sau
 Tuỳ chọn:
   --gates accept_all       bộ cổng (hiện chỉ có baseline luôn ACCEPT)
   --limit N                chỉ chạy N câu đầu
   --followups PATH         mặc định data/manual/followups.json (nếu có): câu hỏi tiếp theo chạy trên đồ thị đã bị sửa
+
+Đồ thị trong CSDL (Neo4j): nếu .env có DCG_GRAPH_DB (vd. neo4j://localhost:7687) thì ở chế độ đồ thị chung,
+đồ thị --graph được nạp vào CSDL thành đồ thị riêng "run/<run-name>", kho văn bản được nạp vào CSDL, và agent đọc/ghi
+trực tiếp trên CSDL bằng Cypher. graph_after.json vẫn được xuất ra (để dựng benchmark, so sánh, lưu trữ).
+  --graph-db URL           dùng CSDL này thay cho DCG_GRAPH_DB
+  --json                   bỏ qua CSDL, chạy trên đồ thị trong bộ nhớ như cũ
 
 Đầu ra trong data/runs/<run-name>/ :
   run.json           cấu hình: model, prompt version, cổng, thời điểm
@@ -18,6 +24,7 @@ Tuỳ chọn:
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -25,9 +32,10 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from dcg import agent as agent_mod  # noqa: E402
-from dcg.common import DATA, append_jsonl, load_relations, read_json, write_json  # noqa: E402
+from dcg.common import DATA, append_jsonl, load_relations, read_json, relations_fingerprint, write_json  # noqa: E402
 from dcg.gates import GATES  # noqa: E402
 from dcg.graph import KG  # noqa: E402
+from dcg.graphdb import DBGraph, configured_url, connect, drop_graph, graph_exists, load_corpus, read_corpus  # noqa: E402
 from dcg.metrics import contains_gold, exact_match, f1, normalize_answer  # noqa: E402
 
 
@@ -71,6 +79,24 @@ def run_episode(kg, ex, question, gold, llm, gates, rels, run_id, episode_id, ou
     return res
 
 
+def open_db_graph(url: str, run_name: str, graph_path: str, corpus: dict) -> dict:
+    """Nạp đồ thị gốc và kho văn bản vào CSDL; trả về đồ thị của lượt chạy (gid run/<tên>) và kho văn bản đọc từ CSDL."""
+    conn = connect(url)
+    gid = f"run/{run_name}"
+    if graph_exists(conn, gid):
+        print(f"CSDL đã có đồ thị {gid} (lượt chạy cũ bị dừng giữa chừng?) → xoá và nạp lại")
+        drop_graph(conn, gid)
+    kg = DBGraph.create_from_json(conn, gid, read_json(graph_path), source=str(graph_path))
+    new = load_corpus(conn, corpus)
+    db_corpus = read_corpus(conn, titles=list(corpus))
+    if db_corpus != corpus:
+        raise SystemExit("kho văn bản trong CSDL khác corpus.json (cùng tiêu đề nhưng khác nội dung?)")
+    n, m = kg.counts()
+    print(f"CSDL {conn.describe()} ({conn.server_info()}): đồ thị {gid} = {n} nút, {m} cạnh; "
+          f"kho văn bản {len(corpus)} đoạn ({new} đoạn mới nạp)")
+    return {"kg": kg, "corpus": db_corpus, "store": {"backend": conn.dialect, "gid": gid, "url": conn.describe()}}
+
+
 def main(argv=None, llm=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--run-name", required=True)
@@ -79,7 +105,9 @@ def main(argv=None, llm=None):
     ap.add_argument("--followups", default=str(DATA / "manual" / "followups.json"))
     ap.add_argument("--limit", type=int)
     ap.add_argument("--out-root", default=str(DATA / "runs"))
-    ap.add_argument("--graph", help="đồ thị chung (D12); questions.json và corpus.json lấy cùng thư mục")
+    ap.add_argument("--graph", help="đồ thị chung; questions.json và corpus.json lấy cùng thư mục")
+    ap.add_argument("--graph-db", help="URL CSDL đồ thị (mặc định: DCG_GRAPH_DB trong .env)")
+    ap.add_argument("--json", action="store_true", help="không dùng CSDL, chạy trên đồ thị trong bộ nhớ")
     args = ap.parse_args(argv)
 
     out = Path(args.out_root) / args.run_name
@@ -91,6 +119,9 @@ def main(argv=None, llm=None):
         gdir = Path(args.graph).parent
         questions = read_json(gdir / "questions.json")[: args.limit]
         shared = {"kg": KG.from_json(read_json(args.graph)), "corpus": read_json(gdir / "corpus.json")}
+        db_url = None if args.json else (args.graph_db or configured_url())
+        if db_url:
+            shared.update(open_db_graph(db_url, args.run_name, args.graph, shared["corpus"]))
         followups = {}
     else:
         questions = read_json(interim / "questions.json")[: args.limit]
@@ -104,10 +135,12 @@ def main(argv=None, llm=None):
     write_json(out / "run.json", {
         "run_id": args.run_name, "started": datetime.now().isoformat(timespec="seconds"),
         "llm": getattr(llm, "info", lambda: {})(), "agent_prompt_version": agent_mod.PROMPT_VERSION,
+        "relations_sha": relations_fingerprint(),
         "max_follows": agent_mod.MAX_FOLLOWS, "max_tool_calls": agent_mod.MAX_TOOL_CALLS,
         "max_reads": agent_mod.MAX_READS,
         "gates": gates.name, "n_questions": len(questions), "followups_file": args.followups if followups else None,
-        "mode": "shared" if shared else "per_question", "graph": args.graph})
+        "mode": "shared" if shared else "per_question", "graph": args.graph,
+        "graph_store": (shared or {}).get("store", {"backend": "json"})})
 
     rows = []
     for k, ex in enumerate(questions, 1):
@@ -155,6 +188,9 @@ def main(argv=None, llm=None):
         "writes_by_origin": {o: sum(w.get("origin") == o for w in writes) for o in ("AGENT_TEXT", "AGENT_DERIVED")},
         "writes_by_phase": {p: sum(w.get("phase") == p for w in writes) for p in ("answer", "memory")},
         "writes_invalid_relation": sum(w["status"] == "invalid_relation" for w in writes),
+        # mọi lần agent gọi add_edge, theo kết quả (tổng = writes_total; trước đây chỉ có origin nên lệch 1)
+        "writes_by_status": dict(Counter(w["status"] for w in writes)),
+        "gate_calls_construction": sum(w["status"] in ("added", "duplicate", "rejected") for w in writes),
         "episodes_using_earlier_agent_edges": len({e for e, _ in reuse}),
         "earlier_agent_edges_reused": len({d["edge_id"] for _, d in reuse}),
         "llm_stats": getattr(llm, "stats", None),

@@ -1,4 +1,4 @@
-"""Client LLM: DeepSeek V4.1 Flash qua OpenCode Go (endpoint chat/completions tương thích OpenAI) — DECISIONS D2.
+"""Client LLM: DeepSeek V4.1 Flash qua OpenCode Go (endpoint chat/completions tương thích OpenAI).
 
 .env ở gốc repo:
   OPENCODE_API_KEY   key OpenCode Go (bắt buộc)
@@ -20,7 +20,7 @@ import threading
 import time
 import uuid
 
-from .common import DATA, ROOT
+from .common import DATA, load_dotenv  # noqa: F401  (load_dotenv giữ ở đây cho code cũ)
 
 BASE_URL = "https://opencode.ai/inference/go/openai/v1"
 MODELS_URL = "https://opencode.ai/inference/go/v1"   # danh sách model (GET /models) nằm ở đây, không ở BASE_URL
@@ -39,24 +39,8 @@ def header_safe(value: str) -> str:
     return "s-" + hashlib.sha256(value.encode("utf-8")).hexdigest()[:32]
 
 
-def load_dotenv(path=None):
-    """Nạp .env ở gốc repo vào os.environ (không ghi đè biến đã có). Không cần thư viện ngoài."""
-    path = path or ROOT / ".env"
-    if not path.exists():
-        return
-    with open(path, encoding="utf-8-sig") as f:
-        for line in f:
-            line = line.strip()
-            if not line or line.startswith("#") or "=" not in line:
-                continue
-            k, v = line.split("=", 1)
-            k = k.strip().removeprefix("export ").strip()
-            v = v.strip().strip('"').strip("'")
-            os.environ.setdefault(k, v)
-
-
 class LLM:
-    def __init__(self, model=None, temperature=None, use_cache=True, cache_dir=None):
+    def __init__(self, model=None, temperature=None, use_cache=True, cache_dir=None, cache_salt=None):
         from openai import OpenAI  # import muộn để test offline không cần key
 
         load_dotenv()
@@ -68,6 +52,9 @@ class LLM:
         self.temperature = float(os.environ.get("DCG_TEMPERATURE", "0")) if temperature is None else temperature
         self.min_interval = float(os.environ.get("DCG_MIN_INTERVAL", "1"))
         self.use_cache = use_cache
+        # cache_salt: tách cache giữa các lần lấy mẫu cùng một hội thoại (rollout k = 0, 1, 2...). Không gửi đi.
+        # None (mặc định) → khoá cache giữ nguyên như cũ, không làm mất cache đã có.
+        self.cache_salt = cache_salt
         self.cache_dir = cache_dir or DATA / "cache" / "llm"
         self.client = OpenAI(api_key=key, base_url=self.base_url, default_headers={"User-Agent": USER_AGENT})
         # OpenCode Go từ chối request thiếu x-opencode-session → lời gọi không có session_id dùng mã của lần chạy này
@@ -92,6 +79,8 @@ class LLM:
         Chỉ gửi trong header, không ảnh hưởng cache. An toàn khi gọi từ nhiều luồng."""
         payload = {"base_url": self.base_url, "model": self.model, "temperature": self.temperature, "messages": messages,
                    "tools": tools, "json_mode": json_mode}
+        if self.cache_salt is not None:
+            payload["salt"] = self.cache_salt
         path = self.cache_dir / f"{self._key(payload)}.json"
         if self.use_cache and path.exists():
             with self._lock:
@@ -138,6 +127,19 @@ class LLM:
                 self._last_call = time.time()
             try:
                 return self.client.chat.completions.create(**kwargs)
+            except openai.BadRequestError as e:
+                # Lỗi phía nhà cung cấp khi model sinh JSON hỏng giữa chừng (vd. Qwen: "Model output became abnormal
+                # ... response_format"). Đây là lỗi của LẦN SINH, không phải của request: thử lại vài lần; nếu vẫn hỏng
+                # thì báo LLMBadOutput để critic xử lý như phản hồi hỏng (đóng khi lỗi), không làm dừng cả lượt chạy.
+                msg = str(getattr(e, "message", e))
+                # Cũng gồm lọc nội dung của nhà cung cấp (vd. Qwen: "data_inspection_failed ... inappropriate content").
+                if not any(k in msg for k in ("abnormal", "response_format", "Please retry", "data_inspection_failed",
+                                              "inappropriate content")):
+                    raise
+                if attempt >= 2:
+                    raise LLMBadOutput(msg) from None
+                print(f"  [llm] nhà cung cấp hủy lần sinh ({msg[:60]}...), thử lại ({attempt + 1}/3)")
+                time.sleep(2)
             except (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError) as e:
                 if attempt == max_tries - 1:
                     detail = getattr(e, "message", str(e))
@@ -149,6 +151,10 @@ class LLM:
                 print(f"  [llm] {type(e).__name__}, thử lại sau {delay:.0f}s")
                 time.sleep(delay)
                 delay *= 2
+
+
+class LLMBadOutput(RuntimeError):
+    """Nhà cung cấp hủy lần sinh vì đầu ra JSON hỏng, đã thử lại mà vẫn hỏng."""
 
 
 class LLMUnavailable(SystemExit):

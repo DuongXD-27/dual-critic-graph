@@ -1,0 +1,174 @@
+% Tự sinh bởi scripts/report_results.py — đừng sửa tay, chạy lại script.
+\newcommand{\ResultsReady}{1}
+\newcommand{\StatusPOne}{\textbf{Không đạt}}
+\newcommand{\StatusPOneB}{\textbf{Đạt}}
+\newcommand{\StatusPTwo}{\textbf{Không đạt}}
+\newcommand{\StatusPThree}{\textbf{Đạt}}
+\newcommand{\StatusPFour}{\textbf{Đạt}}
+\newcommand{\StatusPFourC}{\textbf{Đạt}}
+\newcommand{\StatusPFive}{\textbf{Không đạt}}
+\newcommand{\StatusPSix}{\textbf{Đạt}}
+\newcommand{\StatusPSeven}{\textbf{Đạt}}
+\newcommand{\StatusPEight}{\textbf{Không đạt}}
+\newcommand{\StatusPNine}{\textbf{Đạt}}
+\newcommand{\PredPassed}{7}
+\newcommand{\PredFailed}{4}
+\newcommand{\PredTotal}{11}
+\newcommand{\TabPredCheck}{%
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu các dự đoán đặt trước (phiên bản \code{du-doan-2026-12-26}, sha1 \code{8483b31102d4})}
+\label{tab:predcheck}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.9cm} >{\raggedright\arraybackslash}p{5.4cm} l >{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+\textbf{Mã} & \textbf{Nội dung} & \textbf{Kết quả} & \textbf{Số liệu chính} \\
+\midrule
+P1 & Nhãn quy tắc cho bước đi dự đoán được kết quả trả lời & \textbf{Không đạt} & chênh 0{,}061, $p = 0{,}165$ \\
+P1b & Nhãn STOP của quy tắc dự đoán được kết quả trả lời & \textbf{Đạt} & chênh 0{,}32, $p = 0{,}010$ \\
+P2 & Quy tắc khớp với nhãn người trên tập kiểm tra & \textbf{Không đạt} & $\kappa$ = 0{,}568, KTC95 0{,}38--0{,}72 \\
+P3 & Critic luật chặn được bước sai nhưng chặn nhầm nhiều bước đúng & \textbf{Đạt} & chặn REJECT 44/54, chặn ACCEPT 21/36 \\
+P4 & Critic LLM chặn nhầm ít hơn và có macro-F1 cao hơn critic luật & \textbf{Đạt} & chặn nhầm ACCEPT: LLM 14/36, luật 21/36; macro-F1 0{,}677 so với 0{,}390 \\
+P4c & Trên các bước agent đã đi, critic LLM chặn nhầm ít hơn critic luật & \textbf{Đạt} & LLM 13/99, luật 68/99 \\
+P5 & Critic LLM trên bộ phép ghi dựng từ Re-DocRED & \textbf{Không đạt} & cho qua 42/100 mục đúng; các phần đạt: b, c, d \\
+P6 & Critic LLM làm sạch các phép ghi thật & \textbf{Đạt} & không cổng 18/32, có critic LLM 8/9 \\
+P7 & Tác động lên tỉ lệ trả lời đúng nếu đặt critic ở cổng đi & \textbf{Đạt} & luật $-$6{,}2, LLM $-$4{,}6 điểm phần trăm \\
+P8 & Nhãn dựng của bộ Re-DocRED khớp với người & \textbf{Không đạt} & khớp 45/50; lệch: mục đúng 5 \\
+P9 & Hai critic LLM khác họ cho kết quả cùng mức & \textbf{Đạt} & Qwen: F1 0{,}720, ghi 15/20, Re-DocRED 57/100; GPT: F1 0{,}733, ghi 6/7, Re-DocRED 39/100 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+\newcommand{\TestN}{100}
+\newcommand{\TestQuestions}{76}
+\newcommand{\TestNeedsAnswer}{0}
+\newcommand{\TestHumanAccept}{36}
+\newcommand{\TestHumanReject}{54}
+\newcommand{\TestHumanStop}{10}
+\newcommand{\TestKappa}{0{,}568}
+\newcommand{\TestKappaCI}{0{,}38--0{,}72}
+\newcommand{\TestKappaLow}{0{,}380}
+\newcommand{\TabTestKappa}{%
+\begin{table}[htbp]
+\centering
+\caption{Nhãn quy tắc đã khoá so với nhãn người trên tập kiểm tra (100 tình huống, 76 câu hỏi, gán mù)}
+\label{tab:testkappa}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l c}
+\toprule
+\textbf{Chỉ số} & \textbf{Giá trị} \\
+\midrule
+Tỉ lệ khớp & 0{,}75 \\
+$\kappa$ (3 nhãn) & \textbf{0{,}568} \\
+\quad KTC95 (bootstrap theo câu hỏi) & 0{,}38--0{,}72 \\
+$\kappa$ (đi / không đi) & 0{,}510 \\
+$\kappa$ (bỏ dòng cần đáp án) & 0{,}568 \\
+AC1 / PABAK & 0{,}648 / 0{,}625 \\
+Khớp riêng từng nhãn A / R / S & 0{,}69 / 0{,}77 / 0{,}86 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+\newcommand{\TabTestConfusion}{%
+\begin{table}[htbp]
+\centering
+\caption{Ma trận nhầm lẫn giữa nhãn người và nhãn quy tắc trên tập kiểm tra}
+\label{tab:testconf}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l c c c}
+\toprule
+\textbf{Người} $\backslash$ \textbf{Quy tắc} & \lbl{ACCEPT} & \lbl{REJECT} & \lbl{STOP} \\
+\midrule
+\lbl{ACCEPT} & 26 & 9 & 1 \\
+\lbl{REJECT} & 13 & 40 & 1 \\
+\lbl{STOP} & 0 & 1 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+\newcommand{\TabTestCritics}{%
+\begin{table}[htbp]
+\centering
+\caption{Các critic ở cổng đi, chấm bằng nhãn người trên tập kiểm tra (khoảng tin cậy 95\% trong ngoặc)}
+\label{tab:testcritics}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Critic} & \textbf{Accuracy} & \textbf{Macro-F1} & $\bm{\kappa}$ & \textbf{\begin{tabular}[c]{@{}c@{}}Chặn\\bước sai\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Chặn nhầm\\bước đúng\end{tabular}} \\
+\midrule
+Luật & 0{,}59 & 0{,}390 [0{,}32--0{,}46] & 0{,}194 & 44/54 & 21/36 \\
+LLM (DeepSeek) & 0{,}76 & 0{,}677 [0{,}55--0{,}77] & 0{,}550 & 50/54 & 14/36 \\
+LLM (GPT) & 0{,}77 & 0{,}733 [0{,}60--0{,}84] & 0{,}583 & 47/54 & 12/36 \\
+LLM (Qwen) & 0{,}75 & 0{,}720 [0{,}59--0{,}82] & 0{,}546 & 48/54 & 16/36 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{0.92\textwidth}{\footnotesize McNemar trên accuracy, critic DeepSeek so với critic luật: $p = 0{,}016$. Bước sai, bước đúng: tình huống người gán \lbl{REJECT}, \lbl{ACCEPT}.}
+\end{table}}
+\newcommand{\ConsLabeled}{32}
+\newcommand{\TabTestCons}{%
+\begin{table}[htbp]
+\centering
+\caption{Các critic ở cổng ghi, chấm bằng nhãn người trên 32 phép ghi thật}
+\label{tab:testcons}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Critic} & \textbf{\begin{tabular}[c]{@{}c@{}}Cho ghi /\\chặn\end{tabular}} & \textbf{Macro-F1} & \textbf{\begin{tabular}[c]{@{}c@{}}Có căn cứ /\\cho ghi\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Chặn\\nhầm\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Chặn\\đúng\end{tabular}} \\
+\midrule
+Luật & 8 / 24 & 0{,}482 [0{,}28--0{,}67] & 5/8 & 13/18 & 9/10 ; 2/4 \\
+Schema & 8 / 24 & 0{,}482 [0{,}28--0{,}67] & 5/8 & 13/18 & 9/10 ; 2/4 \\
+LLM (DeepSeek) & 9 / 23 & 0{,}648 [0{,}46--0{,}81] & 8/9 & 10/18 & 9/10 ; 4/4 \\
+LLM (GPT) & 7 / 25 & 0{,}574 [0{,}40--0{,}72] & 6/7 & 12/18 & 9/10 ; 4/4 \\
+LLM (Qwen) & 20 / 12 & 0{,}740 [0{,}54--0{,}89] & 15/20 & 3/18 & 7/10 ; 2/4 \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\parbox{0.92\textwidth}{\footnotesize Tỉ lệ phép ghi có căn cứ: khi không có cổng 18/32 (39--72\%); trong số phép ghi critic DeepSeek cho qua 8/9 (56--98\%) (khoảng tin cậy Wilson trong ngoặc). ``Chặn nhầm'': số phép ghi người gán \lbl{SUPPORTED} bị chặn; ``chặn đúng'': \lbl{UNSUPPORTED} ; \lbl{WRONG} bị chặn.}
+\end{table}}
+\newcommand{\AuditAgree}{45}
+\newcommand{\AuditN}{50}
+\newcommand{\AuditCI}{0{,}79--0{,}96}
+\newcommand{\AuditErr}{10\%}
+\newcommand{\TabAudit}{%
+\begin{table}[htbp]
+\centering
+\caption{Bảng kiểm tra 50 mục Re-DocRED: số mục nhãn dựng khớp nhãn người ở mức cổng (cho ghi / chặn)}
+\label{tab:redocred-audit}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{l c}
+\toprule
+\textbf{Ô} & \textbf{Khớp} \\
+\midrule
+Dương (có căn cứ) & 3/8 \\
+Văn bản không nói, dễ & 5/5 \\
+Văn bản không nói, khó & 6/6 \\
+Sai thực thể, dễ & 6/6 \\
+Sai thực thể, khó & 5/5 \\
+Sai chiều, dễ & 5/5 \\
+Sai chiều, khó & 5/5 \\
+Sai quan hệ, dễ & 5/5 \\
+Sai quan hệ, khó & 5/5 \\
+\textbf{Tổng} & \textbf{45/50} (0{,}79--0{,}96) \\
+\bottomrule
+\end{tabular}
+\end{table}}
+\newcommand{\TabRedocredCritics}{%
+\begin{table}[htbp]
+\centering
+\caption{Các critic trên bộ Re-DocRED: nhãn dựng (300 mục) và nhãn người (bảng kiểm tra 50 mục)}
+\label{tab:redocred-critics}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabular}{l c c c c}
+\toprule
+\textbf{Critic} & \textbf{\begin{tabular}[c]{@{}c@{}}Cho qua\\mục đúng\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Chặn\\mục sai\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Macro-F1\\(nhãn dựng)\end{tabular}} & \textbf{\begin{tabular}[c]{@{}c@{}}Khớp người\\(50 mục)\end{tabular}} \\
+\midrule
+Luật & 98/100 & 51/200 & 0{,}484 [0{,}43--0{,}54] & 15/50 \\
+Schema & 98/100 & 64/200 & 0{,}534 [0{,}48--0{,}59] & 18/50 \\
+LLM (DeepSeek) & 42/100 & 197/200 & 0{,}722 [0{,}66--0{,}78] & 49/50 \\
+LLM (GPT) & 39/100 & 196/200 & 0{,}702 [0{,}64--0{,}76] & 49/50 \\
+LLM (Qwen) & 57/100 & 192/200 & 0{,}787 [0{,}73--0{,}84] & 47/50 \\
+\bottomrule
+\end{tabular}
+\end{table}}
