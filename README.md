@@ -2,8 +2,6 @@
 
 **Kiểm chứng hai giai đoạn cho Agentic GraphRAG tự cập nhật: xây dựng benchmark và đánh giá độc lập các critic**
 
-Đồ án IT5024E – Graduation Research 2, Trường Công nghệ Thông tin và Truyền thông, Đại học Bách khoa Hà Nội.
-Sinh viên: Nguyễn Tuấn Dương (20235924). Giảng viên hướng dẫn: TS. Nguyễn Đức Anh.
 
 > *English summary.* A self-updating Agentic GraphRAG agent both walks a shared knowledge graph and writes new edges into it. This project places two gates in front of those actions — a **Traversal gate** before each edge follow and a **Construction gate** before each edge write — and evaluates rule-based, schema-based and LLM critics at each gate offline, on situations recorded from a real agent run over 200 HotpotQA questions. It includes the benchmarks, hand labels, pre-registered predictions and all code. The full report is in [`report/main_en.tex`](report/main_en.tex).
 
