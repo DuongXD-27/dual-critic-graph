@@ -1,0 +1,32 @@
+{"id": "c-000", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence calls him Argentine, not explicitly a citizen of Argentina; citizenship requires inference.", "parse_error": false}
+{"id": "c-001", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions the film but not Free Range Films or any production company relation.", "parse_error": false}
+{"id": "c-003", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Loader and co-owner Roger Michell run Free Range Films, supporting Loader's co-ownership.", "parse_error": false}
+{"id": "c-005", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence states he co-owns and runs Free Range Films, not that he is employed by it.", "parse_error": false}
+{"id": "c-006", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Mike Holmgren was team president leading the Cleveland Browns.", "parse_error": false}
+{"id": "c-007", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states she was a winner on 'You Can Be a Star', a talent competition, so she participated.", "parse_error": false}
+{"id": "c-008", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence says Viglen provides IT products and services, not that it produces them.", "parse_error": false}
+{"id": "c-009", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence says he made appearances in video games, not that he was a cast member in a role.", "parse_error": false}
+{"id": "c-010", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence names Saint Peter's College, not The Collegiate School of St Peter; alias link is not stated.", "parse_error": false}
+{"id": "c-011", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence says Jay Lender was a former writer for SpongeBob, not explicitly its screenwriter.", "parse_error": false}
+{"id": "c-012", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence says Micah Wright was a former writer for SpongeBob, not its screenwriter.", "parse_error": false}
+{"id": "c-013", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence names only Lord Combermere, not Stapleton Cotton; identity link missing.", "parse_error": false}
+{"id": "c-014", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence says he shot above 50–40–90, not that he is a member of that club.", "parse_error": false}
+{"id": "c-015", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Evidence places the species under the genus, but the fact states the genus's parent taxon is the species.", "parse_error": false}
+{"id": "c-016", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence identifies species name but does not explicitly state its parent taxon.", "parse_error": false}
+{"id": "c-020", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states the Tribometer was invented by Musschenbroek, matching creator relation.", "parse_error": false}
+{"id": "c-021", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly calls Against Me! a Gainesville, Florida-based band, linking it to Gainesville.", "parse_error": false}
+{"id": "c-023", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Being drafted by the Bulls does not state he was a member of the team.", "parse_error": false}
+{"id": "c-024", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence says Canobie Lake is in the towns of Salem and Windham, New Hampshire.", "parse_error": false}
+{"id": "c-025", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence identifies a song by Date but does not state it is a notable work he is known for.", "parse_error": false}
+{"id": "c-027", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence only says Boght Corners is in Colonie; it does not mention Albany County.", "parse_error": false}
+{"id": "c-029", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence only states Latham is located in Colonie, not Albany County.", "parse_error": false}
+{"id": "c-030", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence says it was recorded at the venue, not that the venue is its P276 location.", "parse_error": false}
+{"id": "c-031", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence says the play portrays his life, not explicitly that Housman is a character.", "parse_error": false}
+{"id": "c-032", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions both titles but does not state that Omelas is part of The Wind's Twelve Quarters.", "parse_error": false}
+{"id": "c-033", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Tail is a person, not an organization, so invalid for P108 employer.", "parse_error": false}
+{"id": "c-034", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states floor sessions are held in Saint Paul, not that the House itself is located there.", "parse_error": false}
+{"id": "c-037", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence says released for Drive re-release, not present in work.", "parse_error": false}
+{"id": "c-038", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence calls it an American film but does not explicitly state country of origin United States.", "parse_error": false}
+{"id": "c-039", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Hoffmann masterminded the defeat at Tannenberg, showing involvement.", "parse_error": false}
+{"id": "c-041", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states she won first term by upsetting incumbent Joe Heck, establishing she replaced him.", "parse_error": false}
+{"id": "c-042", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Brown University is a private research university.", "parse_error": false}

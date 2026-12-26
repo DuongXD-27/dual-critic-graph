@@ -1,0 +1,214 @@
+{
+  "gates": "llm",
+  "name": "llm-qwen3.7-plus",
+  "traversal": {
+    "all_vs_rule": {
+      "n": 718,
+      "accuracy": 0.689,
+      "macro_f1": 0.674,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.715,
+          "recall": 0.655,
+          "f1": 0.684,
+          "support": 287
+        },
+        "REJECT": {
+          "precision": 0.666,
+          "recall": 0.751,
+          "f1": 0.706,
+          "support": 342
+        },
+        "STOP": {
+          "precision": 0.725,
+          "recall": 0.562,
+          "f1": 0.633,
+          "support": 89
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 188,
+        "gold=ACCEPT / pred=REJECT": 91,
+        "gold=ACCEPT / pred=STOP": 8,
+        "gold=REJECT / pred=ACCEPT": 74,
+        "gold=REJECT / pred=REJECT": 257,
+        "gold=REJECT / pred=STOP": 11,
+        "gold=STOP / pred=ACCEPT": 1,
+        "gold=STOP / pred=REJECT": 38,
+        "gold=STOP / pred=STOP": 50
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.689,
+          0.638,
+          0.742
+        ],
+        "macro_f1": [
+          0.674,
+          0.595,
+          0.737
+        ]
+      }
+    },
+    "all_go_vs_no": {
+      "n": 718,
+      "accuracy": 0.758,
+      "macro_f1": 0.744,
+      "per_label": {
+        "GO": {
+          "precision": 0.715,
+          "recall": 0.655,
+          "f1": 0.684,
+          "support": 287
+        },
+        "NO": {
+          "precision": 0.782,
+          "recall": 0.826,
+          "f1": 0.804,
+          "support": 431
+        }
+      },
+      "confusion": {
+        "gold=GO / pred=GO": 188,
+        "gold=GO / pred=NO": 99,
+        "gold=NO / pred=GO": 75,
+        "gold=NO / pred=NO": 356
+      }
+    },
+    "agent_chosen_steps": {
+      "n": 152,
+      "rule_bad": 49,
+      "rule_unnecessary": 4,
+      "rule_good": 99,
+      "blocked_bad": 22,
+      "blocked_bad_ci95": [
+        0.319,
+        0.587
+      ],
+      "blocked_unnecessary": 3,
+      "blocked_good": 12,
+      "blocked_good_ci95": [
+        0.071,
+        0.2
+      ]
+    },
+    "kappa_sample_vs_human": {
+      "n": 100,
+      "accuracy": 0.75,
+      "macro_f1": 0.72,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.769,
+          "recall": 0.556,
+          "f1": 0.645,
+          "support": 36
+        },
+        "REJECT": {
+          "precision": 0.75,
+          "recall": 0.889,
+          "f1": 0.814,
+          "support": 54
+        },
+        "STOP": {
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7,
+          "support": 10
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 20,
+        "gold=ACCEPT / pred=REJECT": 13,
+        "gold=ACCEPT / pred=STOP": 3,
+        "gold=REJECT / pred=ACCEPT": 6,
+        "gold=REJECT / pred=REJECT": 48,
+        "gold=STOP / pred=REJECT": 3,
+        "gold=STOP / pred=STOP": 7
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.75,
+          0.66,
+          0.83
+        ],
+        "macro_f1": [
+          0.72,
+          0.589,
+          0.817
+        ]
+      }
+    },
+    "parse_errors": 0
+  },
+  "construction": {
+    "n_items": 32,
+    "n_labeled": 32,
+    "pred": {
+      "ACCEPT": 20,
+      "REJECT": 12
+    },
+    "reason_codes": {
+      "SUPPORTED": 20,
+      "NO_EVIDENCE": 1,
+      "WRONG_RELATION": 1,
+      "NOT_STATED": 6,
+      "WRONG_DIRECTION": 1,
+      "WRONG_ENTITY": 2,
+      "NOT_ENTITY": 1
+    },
+    "parse_errors": 0,
+    "vs_human": {
+      "n": 32,
+      "accuracy": 0.75,
+      "macro_f1": 0.74,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.75,
+          "recall": 0.833,
+          "f1": 0.789,
+          "support": 18
+        },
+        "REJECT": {
+          "precision": 0.75,
+          "recall": 0.643,
+          "f1": 0.692,
+          "support": 14
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 15,
+        "gold=ACCEPT / pred=REJECT": 3,
+        "gold=REJECT / pred=ACCEPT": 5,
+        "gold=REJECT / pred=REJECT": 9
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.75,
+          0.571,
+          0.897
+        ],
+        "macro_f1": [
+          0.74,
+          0.543,
+          0.889
+        ]
+      }
+    },
+    "reject_rate_by_human_label": {
+      "SUPPORTED": "3/18",
+      "UNSUPPORTED": "7/10",
+      "WRONG": "2/4"
+    }
+  },
+  "llm": {
+    "model": "qwen3.7-plus",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "temperature": 0.0
+  },
+  "llm_stats": {
+    "calls": 0,
+    "cache_hits": 750,
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  }
+}

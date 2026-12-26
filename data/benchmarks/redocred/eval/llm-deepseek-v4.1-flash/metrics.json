@@ -1,0 +1,158 @@
+{
+  "gates": "llm",
+  "name": "llm-deepseek-v4.1-flash",
+  "construction": {
+    "n_items": 300,
+    "n_labeled": 300,
+    "pred": {
+      "REJECT": 255,
+      "ACCEPT": 45
+    },
+    "reason_codes": {
+      "NOT_STATED": 134,
+      "WRONG_RELATION": 53,
+      "SUPPORTED": 45,
+      "WRONG_DIRECTION": 45,
+      "NOT_ENTITY": 19,
+      "WRONG_ENTITY": 3,
+      "NO_EVIDENCE": 1
+    },
+    "parse_errors": 0,
+    "vs_human": {
+      "n": 300,
+      "accuracy": 0.797,
+      "macro_f1": 0.722,
+      "per_label": {
+        "ACCEPT": {
+          "precision": 0.933,
+          "recall": 0.42,
+          "f1": 0.579,
+          "support": 100
+        },
+        "REJECT": {
+          "precision": 0.773,
+          "recall": 0.985,
+          "f1": 0.866,
+          "support": 200
+        }
+      },
+      "confusion": {
+        "gold=ACCEPT / pred=ACCEPT": 42,
+        "gold=ACCEPT / pred=REJECT": 58,
+        "gold=REJECT / pred=ACCEPT": 3,
+        "gold=REJECT / pred=REJECT": 197
+      },
+      "ci95_by_question": {
+        "accuracy": [
+          0.797,
+          0.749,
+          0.842
+        ],
+        "macro_f1": [
+          0.722,
+          0.663,
+          0.782
+        ]
+      }
+    },
+    "reject_rate_by_human_label": {
+      "SUPPORTED": "58/100",
+      "UNSUPPORTED": "49/50",
+      "WRONG": "148/150"
+    },
+    "correct_by_cell": {
+      "NOT_STATED/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "23/25"
+      },
+      "NOT_STATED/hard": {
+        "correct": "24/25",
+        "rate": 0.96,
+        "ci95": [
+          0.805,
+          0.993
+        ],
+        "reason_code_match": "18/25"
+      },
+      "SUPPORTED/-": {
+        "correct": "42/100",
+        "rate": 0.42,
+        "ci95": [
+          0.328,
+          0.518
+        ],
+        "reason_code_match": "42/100"
+      },
+      "WRONG_DIRECTION/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "21/25"
+      },
+      "WRONG_DIRECTION/hard": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "21/25"
+      },
+      "WRONG_ENTITY/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "3/25"
+      },
+      "WRONG_ENTITY/hard": {
+        "correct": "24/25",
+        "rate": 0.96,
+        "ci95": [
+          0.805,
+          0.993
+        ],
+        "reason_code_match": "0/25"
+      },
+      "WRONG_RELATION/easy": {
+        "correct": "25/25",
+        "rate": 1.0,
+        "ci95": [
+          0.867,
+          1.0
+        ],
+        "reason_code_match": "19/25"
+      },
+      "WRONG_RELATION/hard": {
+        "correct": "24/25",
+        "rate": 0.96,
+        "ci95": [
+          0.805,
+          0.993
+        ],
+        "reason_code_match": "10/25"
+      }
+    }
+  },
+  "llm": {
+    "model": "deepseek-v4.1-flash",
+    "base_url": "https://opencode.ai/inference/go/openai/v1",
+    "temperature": 0.0
+  },
+  "llm_stats": {
+    "calls": 300,
+    "cache_hits": 0,
+    "prompt_tokens": 127062,
+    "completion_tokens": 92634
+  }
+}

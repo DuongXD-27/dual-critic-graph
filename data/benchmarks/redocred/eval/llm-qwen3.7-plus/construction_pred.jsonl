@@ -1,0 +1,300 @@
+{"id": "x-000", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions military service but does not explicitly state the Second World War.", "parse_error": false}
+{"id": "x-001", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "The tail is a date, not a sports team, making it an invalid value for this relation.", "parse_error": false}
+{"id": "x-002", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states the lake is in Hubei and divided between Wuhan and Ezhou, requiring inference.", "parse_error": false}
+{"id": "x-003", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states \"Jonas (1957)\", indicating its publication or release year.", "parse_error": false}
+{"id": "x-004", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state that Mugabe is the head of government of Zimbabwe.", "parse_error": false}
+{"id": "x-005", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P194 maps a country to its legislature.", "parse_error": false}
+{"id": "x-006", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions the album and artist but does not state it is a notable work.", "parse_error": false}
+{"id": "x-007", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence states he was the ruler of Scotland, not his country of citizenship.", "parse_error": false}
+{"id": "x-008", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states that Estêvão Gomes was born in Porto.", "parse_error": false}
+{"id": "x-009", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states \"Havana, Cuba\", confirming Havana is located in the country of Cuba.", "parse_error": false}
+{"id": "x-010", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "The tail 'South Korean' is a nationality adjective, not a valid country entity.", "parse_error": false}
+{"id": "x-011", "pred": "REJECT", "reason_code": "NO_EVIDENCE", "reason": "The evidence does not mention Dmitry Medvedev or the head of state of Russia.", "parse_error": false}
+{"id": "x-012", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links the church and Venice by location, not by publisher.", "parse_error": false}
+{"id": "x-013", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states New Haven County is part of the United States, not the other way around.", "parse_error": false}
+{"id": "x-014", "pred": "REJECT", "reason_code": "NO_EVIDENCE", "reason": "The evidence discusses the cover art, not the publication date.", "parse_error": false}
+{"id": "x-015", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states Shotley Bridge is in England, not Germany.", "parse_error": false}
+{"id": "x-016", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Mega Man Zero is a series in the Mega Man franchise.", "parse_error": false}
+{"id": "x-017", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states Alain Jessua directed the film, not that he was the screenwriter.", "parse_error": false}
+{"id": "x-018", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Johnson served in the Navy during World War II, confirming his participation.", "parse_error": false}
+{"id": "x-019", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states the capital is Uyo, not Cross River State.", "parse_error": false}
+{"id": "x-020", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state the inception date of Gwarn Music or mention the year 1991.", "parse_error": false}
+{"id": "x-021", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence links Lilla Essingen to Essingen Islands, not to the Essingeleden motorway.", "parse_error": false}
+{"id": "x-022", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links Bob Ney to Republicans by political affiliation, not by religion.", "parse_error": false}
+{"id": "x-023", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence states Chris Buck is the director, not the narrative location.", "parse_error": false}
+{"id": "x-024", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Fatima Jinnah is the younger sister of Muhammad Ali Jinnah.", "parse_error": false}
+{"id": "x-025", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions his education but does not state his country of citizenship.", "parse_error": false}
+{"id": "x-026", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence supports the railways being in India, but the head and tail are swapped.", "parse_error": false}
+{"id": "x-027", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states that Millet died on January 14, 1891.", "parse_error": false}
+{"id": "x-028", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Esperanza Base is located in Antarctica, so Antarctica has part Esperanza Base, not vice versa.", "parse_error": false}
+{"id": "x-029", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Ceaușescu and Romania but does not state his jurisdiction or apply P1001.", "parse_error": false}
+{"id": "x-030", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links the entities by location, not screenwriter.", "parse_error": false}
+{"id": "x-031", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence is about Lavaca Bay; Matagorda Bay's country requires inference.", "parse_error": false}
+{"id": "x-032", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state Narendra Modi's place of birth.", "parse_error": false}
+{"id": "x-033", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state that Epic Records is located in the United Kingdom.", "parse_error": false}
+{"id": "x-034", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Emirati is an adjective, and Dalma is an island, not a body of water.", "parse_error": false}
+{"id": "x-035", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly places Gollaprolu mandal within India.", "parse_error": false}
+{"id": "x-036", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly identifies Hong Kong as an administrative division of the P.R.C.", "parse_error": false}
+{"id": "x-037", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence discusses sales rankings, not the chronological order of the book series.", "parse_error": false}
+{"id": "x-038", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states he exhibited in The Hague, not that he was born there.", "parse_error": false}
+{"id": "x-039", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states \"Brooklyn, New York\", indicating Brooklyn is located in New York.", "parse_error": false}
+{"id": "x-040", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Arnhem is in the Netherlands, but the head and tail are swapped.", "parse_error": false}
+{"id": "x-041", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not mention I-496 or its relation to Lyndon Township.", "parse_error": false}
+{"id": "x-042", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence implies it but does not explicitly state Andy is part of Arcadia.", "parse_error": false}
+{"id": "x-043", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links Jade and Mortal Kombat as character and series, not by genre.", "parse_error": false}
+{"id": "x-044", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links Andover and Hampshire by location, not by a performer relation.", "parse_error": false}
+{"id": "x-045", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly refers to Tom DeLay as a senior Republican.", "parse_error": false}
+{"id": "x-046", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; the person should be the head and the war the tail.", "parse_error": false}
+{"id": "x-047", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states the stadium is in the United States and located in Oregon, confirming Oregon is in the US.", "parse_error": false}
+{"id": "x-048", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Magnitogorsk is in Russia, not the other way around.", "parse_error": false}
+{"id": "x-049", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Rare Replay is a 2015 compilation, indicating its publication date.", "parse_error": false}
+{"id": "x-050", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; the character should be the head and the work the tail.", "parse_error": false}
+{"id": "x-051", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence is about Bill Frist, not a watercourse named Frist.", "parse_error": false}
+{"id": "x-052", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Sea to Sky Country is of British Columbia.", "parse_error": false}
+{"id": "x-053", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions negotiations and an agreement, but does not explicitly state Rhodesia was dissolved.", "parse_error": false}
+{"id": "x-054", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Vladimir is in Russia, not that Russia is in Vladimir.", "parse_error": false}
+{"id": "x-055", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states 'Stupify' is one of Disturbed's singles, directly implying Disturbed is the performer.", "parse_error": false}
+{"id": "x-056", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly identifies the painting as being by Nicolas Poussin, confirming him as its creator.", "parse_error": false}
+{"id": "x-057", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; Nevada is located in the United States, not vice versa.", "parse_error": false}
+{"id": "x-058", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states the date is his death date, not an award received.", "parse_error": false}
+{"id": "x-059", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence provides a location string but does not explicitly state administrative containment.", "parse_error": false}
+{"id": "x-060", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P17 should be from the place to the country.", "parse_error": false}
+{"id": "x-061", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Sidney Cornwallis Peel but does not state his father or mention Arthur Peel.", "parse_error": false}
+{"id": "x-062", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Evidence states Mars is part of the Solar System, so head and tail are swapped.", "parse_error": false}
+{"id": "x-063", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence states Gallo represented Santiago del Estero, not that he was born there.", "parse_error": false}
+{"id": "x-064", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence implies Midtown Manhattan is in New York City, not the reverse.", "parse_error": false}
+{"id": "x-065", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Mullingar but does not mention Kilbeggan or its country.", "parse_error": false}
+{"id": "x-066", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Evidence shows the Ethiopian Empire was replaced by Ethiopia, not vice versa.", "parse_error": false}
+{"id": "x-067", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence links the club to Italy and Bologna to Emilia-Romagna, requiring inference to link the region to Italy.", "parse_error": false}
+{"id": "x-068", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Tail 'Kerensky' is a person, not a date value for P576.", "parse_error": false}
+{"id": "x-069", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence indicates 1887 is the birth year, not the date of death.", "parse_error": false}
+{"id": "x-070", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions his work in Vienna, but does not state he was born there.", "parse_error": false}
+{"id": "x-071", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions Elmore James's accompaniment, not Robert Johnson as the composer.", "parse_error": false}
+{"id": "x-072", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states the song was uploaded to their site, not that it is a notable work.", "parse_error": false}
+{"id": "x-073", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P674 requires the work as head and the character as tail.", "parse_error": false}
+{"id": "x-074", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Bernard Purdie is a member of the group Masters of Groove.", "parse_error": false}
+{"id": "x-075", "pred": "REJECT", "reason_code": "NO_EVIDENCE", "reason": "The evidence mentions the United States but does not mention Idaho.", "parse_error": false}
+{"id": "x-076", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions both entities but requires inference to establish the performer relation.", "parse_error": false}
+{"id": "x-077", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states the performers are David Bowie and Bing Crosby, not Terry Wogan.", "parse_error": false}
+{"id": "x-078", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states the Columbia River Gorge is located in the U.S. state of Oregon.", "parse_error": false}
+{"id": "x-079", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states Crosby recorded the song, but does not explicitly state it is a notable work.", "parse_error": false}
+{"id": "x-080", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states he is British, requiring extra inference to conclude his citizenship is the UK.", "parse_error": false}
+{"id": "x-081", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Dmitry Medvedev and the US, but does not state his citizenship.", "parse_error": false}
+{"id": "x-082", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states the inception date was 3 May 2012, not 3 September 2013.", "parse_error": false}
+{"id": "x-083", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; the organization should be the head and the country the tail.", "parse_error": false}
+{"id": "x-084", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Guyenne and France but does not explicitly state that Guyenne is in France.", "parse_error": false}
+{"id": "x-085", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links the locations geographically, not as cast members.", "parse_error": false}
+{"id": "x-086", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "P131 is for administrative units like states; for countries like the U.S., P17 should be used.", "parse_error": false}
+{"id": "x-087", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Evidence states Venezuela contains Bolívar, not the other way around.", "parse_error": false}
+{"id": "x-088", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Asia and India but does not explicitly state India is in Asia.", "parse_error": false}
+{"id": "x-089", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "The tail 'South Korean' is a nationality adjective, not a valid country entity.", "parse_error": false}
+{"id": "x-090", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Uganda is a country, which requires P17, not P131.", "parse_error": false}
+{"id": "x-091", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence links 1902 to the Durham Tobacconists, not the movie Bull Durham.", "parse_error": false}
+{"id": "x-092", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence implies nationality or origin, not jurisdiction; P1001 is for laws/organizations.", "parse_error": false}
+{"id": "x-093", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Evidence states the park is in Nairobi, so Nairobi contains the park, making the direction swapped.", "parse_error": false}
+{"id": "x-094", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence indicates publication year, not end time.", "parse_error": false}
+{"id": "x-095", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions the song and its director, but not the performer.", "parse_error": false}
+{"id": "x-096", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the date of death of Francisco Asenjo Barbieri as 19 February 1894.", "parse_error": false}
+{"id": "x-097", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the movie Makeup Man was created or released in 2011.", "parse_error": false}
+{"id": "x-098", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions Washington County but does not mention Oregon or their relationship.", "parse_error": false}
+{"id": "x-099", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states the network is FX, not Paramount Network.", "parse_error": false}
+{"id": "x-100", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Sea to Sky Country is a region, not a sovereign country, making it an invalid value for P17.", "parse_error": false}
+{"id": "x-101", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "\"2006\" is a year, not a company, so it is not a valid value for this relation.", "parse_error": false}
+{"id": "x-102", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Battle of Sio is part of World War II, supporting the inverse relation.", "parse_error": false}
+{"id": "x-103", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The head and tail are swapped; the person should be the head and the date the tail.", "parse_error": false}
+{"id": "x-104", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the fact by referring to 'Baltimore County, Maryland'.", "parse_error": false}
+{"id": "x-105", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Evidence states Pine Hill is in Camden County, not the reverse.", "parse_error": false}
+{"id": "x-106", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The head and tail are swapped; P159 links organization to place.", "parse_error": false}
+{"id": "x-107", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states he was involved in the recording side, not explicitly a member.", "parse_error": false}
+{"id": "x-108", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Texas is in the United States, not that Texas contains the United States.", "parse_error": false}
+{"id": "x-109", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Ash Brannon directed Surf's Up, making it his notable work.", "parse_error": false}
+{"id": "x-110", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Definition specifies P17 for country, not P131.", "parse_error": false}
+{"id": "x-111", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Taiwan but does not state it is in Asia.", "parse_error": false}
+{"id": "x-112", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states the park is in the Andes and Chubut, not that the Andes is in Chubut.", "parse_error": false}
+{"id": "x-113", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Essingen Islands has part Stora Essingen, not the reverse.", "parse_error": false}
+{"id": "x-114", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Macau but does not state its country is China.", "parse_error": false}
+{"id": "x-115", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence states the Volcanoes won Northwest League championships, confirming their league.", "parse_error": false}
+{"id": "x-116", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Ernst-Ludwig Schwandner was born on 2 June 1938.", "parse_error": false}
+{"id": "x-117", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states CFB Kingston is located in Kingston, Ontario.", "parse_error": false}
+{"id": "x-118", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P17 requires the place as head and the country as tail.", "parse_error": false}
+{"id": "x-119", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not explicitly state Charles IV's country of citizenship is Bohemia.", "parse_error": false}
+{"id": "x-120", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Ireland and Westmeath but does not explicitly state their administrative containment relation.", "parse_error": false}
+{"id": "x-121", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence indicates 1987 is the publication year, not the end time.", "parse_error": false}
+{"id": "x-122", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence lists other actors but does not mention David Lean.", "parse_error": false}
+{"id": "x-123", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links Vancouver to Canada, but the correct relation for a country is P17, not P131.", "parse_error": false}
+{"id": "x-124", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Pierre Seghers was born in Paris.", "parse_error": false}
+{"id": "x-125", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links Ghent and United Netherlands by location, not membership.", "parse_error": false}
+{"id": "x-126", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not mention Oregon or state PGC's location in it.", "parse_error": false}
+{"id": "x-127", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links him to Jena as his place of death, not as a conflict.", "parse_error": false}
+{"id": "x-128", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states he was Bulgaria's leader, but does not explicitly state his citizenship.", "parse_error": false}
+{"id": "x-129", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Nusach Ari but does not state any date of birth.", "parse_error": false}
+{"id": "x-130", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state that Robert Mugabe applies to jurisdiction Zimbabwe.", "parse_error": false}
+{"id": "x-131", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links Chauncey Sparks to the Democratic party politically, not as a religion.", "parse_error": false}
+{"id": "x-132", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P710 expects the event as head and participant as tail.", "parse_error": false}
+{"id": "x-133", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence is about the village Laytongku, not the S'gaw Karen language or people.", "parse_error": false}
+{"id": "x-134", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Lilla Essingen is one of the two islands comprising the Essingen Islands.", "parse_error": false}
+{"id": "x-135", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states the publication date is 2002, not 1995.", "parse_error": false}
+{"id": "x-136", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Russian Empire is a country, not a valid point in time value for P585.", "parse_error": false}
+{"id": "x-137", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states first chart appearance, not publication date; requires extra inference.", "parse_error": false}
+{"id": "x-138", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links the album and year by publication date, not sports team membership.", "parse_error": false}
+{"id": "x-139", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state that Dare is the creator of Dead Ringers.", "parse_error": false}
+{"id": "x-140", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links them via treatment by a government, not political party membership.", "parse_error": false}
+{"id": "x-141", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states South Carolina is in the United States, not that it contains it.", "parse_error": false}
+{"id": "x-142", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Wilhelm Lanzky-Otto died on April 13, 1991.", "parse_error": false}
+{"id": "x-143", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states his date of birth is 13 August 1978, not March 2013.", "parse_error": false}
+{"id": "x-144", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Faith Wilding was born in 1943, but the head and tail are swapped.", "parse_error": false}
+{"id": "x-145", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly links Steam to Gabriel as his single, indicating he is the performer.", "parse_error": false}
+{"id": "x-146", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states the release year was 2002, not September 19-20, 2001.", "parse_error": false}
+{"id": "x-147", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions both entities but does not state the administrative containment relation.", "parse_error": false}
+{"id": "x-148", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P569 expects person as head and date as tail.", "parse_error": false}
+{"id": "x-149", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Germany is a country, not a valid value for the genre relation.", "parse_error": false}
+{"id": "x-150", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Evidence states Zamoyski Palace is located by Nowy Świat Street, meaning the head and tail are swapped.", "parse_error": false}
+{"id": "x-151", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state that Fatima Jinnah was the head of state of Pakistan.", "parse_error": false}
+{"id": "x-152", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states he was born at Statfold, not Lord's.", "parse_error": false}
+{"id": "x-153", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions both entities but does not explicitly state the battle was part of the war.", "parse_error": false}
+{"id": "x-154", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Tail 'Columbia Gorge waterfalls' is not a country, making it an invalid value for P17.", "parse_error": false}
+{"id": "x-155", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; the club should be the head and the country the tail.", "parse_error": false}
+{"id": "x-156", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states he exhibited in The Hague, not that he died there.", "parse_error": false}
+{"id": "x-157", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Spain is a country, not a language, so it is not a valid value for P1412.", "parse_error": false}
+{"id": "x-158", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Lycoming County is in Pennsylvania, indicating it is part of it.", "parse_error": false}
+{"id": "x-159", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "ABBA is a band, not a country, so it is not a valid value for P17.", "parse_error": false}
+{"id": "x-160", "pred": "REJECT", "reason_code": "NO_EVIDENCE", "reason": "The evidence does not mention Nigel Patrick or the cast of the film.", "parse_error": false}
+{"id": "x-161", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the album was released on Columbia Records.", "parse_error": false}
+{"id": "x-162", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "P131 is for administrative units; P17 should be used for countries.", "parse_error": false}
+{"id": "x-163", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Ludwig van Beethoven was born in 1770.", "parse_error": false}
+{"id": "x-164", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states Bowie recorded the song, but does not explicitly state it is a notable work.", "parse_error": false}
+{"id": "x-165", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Edsilia Rombley is a person, not a date, making it an invalid value for P585.", "parse_error": false}
+{"id": "x-166", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Caraballo Mountains and Aurora are not countries, making them invalid values for P17.", "parse_error": false}
+{"id": "x-167", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly identifies Ethan Allen as a Revolutionary War soldier, confirming his participation.", "parse_error": false}
+{"id": "x-168", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions both entities but requires extra inference to establish the part-whole relationship.", "parse_error": false}
+{"id": "x-169", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state that the U.S. is located in the Census Bureau.", "parse_error": false}
+{"id": "x-170", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states \"Sterkfontein (South Africa)\", indicating the country.", "parse_error": false}
+{"id": "x-171", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states his date of birth was 19 May 1903, not 1946.", "parse_error": false}
+{"id": "x-172", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Tobin Rote was quarterback for the 1957 Lions.", "parse_error": false}
+{"id": "x-173", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Fyodor Aleksandrovich Otsep was born in Moscow.", "parse_error": false}
+{"id": "x-174", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions location but does not explicitly state administrative containment.", "parse_error": false}
+{"id": "x-175", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Consort Wu's death but does not explicitly state she was Xuanzong's spouse.", "parse_error": false}
+{"id": "x-176", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence discusses Trump's immigration policy, not his jurisdiction or authority over the U.S.", "parse_error": false}
+{"id": "x-177", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not mention the tail entity 'The Church of Hot Addiction'.", "parse_error": false}
+{"id": "x-178", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "The tail 'Ecuadorian' is an adjective, not a valid location entity for P159.", "parse_error": false}
+{"id": "x-179", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states Moore's birthplace, but does not mention his date of birth.", "parse_error": false}
+{"id": "x-180", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states Manila is in the Philippines, not Argentina.", "parse_error": false}
+{"id": "x-181", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Buddy Cage is part of New Riders, not the other way around.", "parse_error": false}
+{"id": "x-182", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "For a country, the relation should be P17, not P131.", "parse_error": false}
+{"id": "x-183", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Nowy Świat Street is in Warsaw, Poland.", "parse_error": false}
+{"id": "x-184", "pred": "REJECT", "reason_code": "NO_EVIDENCE", "reason": "The evidence does not mention Masten or its relation to Lycoming County.", "parse_error": false}
+{"id": "x-185", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence lists them as separate spin-off shows, not as part of the same series.", "parse_error": false}
+{"id": "x-186", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Maryland is in the United States, not the other way around.", "parse_error": false}
+{"id": "x-187", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Pierre Le Gros the Elder but does not mention Camillo Rusconi.", "parse_error": false}
+{"id": "x-188", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states the person received the award, but the proposed fact swaps the head and tail.", "parse_error": false}
+{"id": "x-189", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links to Canada, but as a country it requires P17, not P131.", "parse_error": false}
+{"id": "x-190", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states 'Connecticut, United States', confirming Connecticut is located in the United States.", "parse_error": false}
+{"id": "x-191", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states North Yorkshire is located in England by stating 'North Yorkshire, England'.", "parse_error": false}
+{"id": "x-192", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states Fluminense FC is a team in Brazil, not its location of formation.", "parse_error": false}
+{"id": "x-193", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Evidence states Brussels is in Belgium, but the head and tail are swapped.", "parse_error": false}
+{"id": "x-194", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the Bronx is a borough of New York City.", "parse_error": false}
+{"id": "x-195", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states he composed zarzuela, not that it applies to a jurisdiction.", "parse_error": false}
+{"id": "x-196", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states it is known in Japan, but does not state its country of origin.", "parse_error": false}
+{"id": "x-197", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states his birth year as 1583, not the Middle Ages.", "parse_error": false}
+{"id": "x-198", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links them as an alias or name, not as a position held.", "parse_error": false}
+{"id": "x-199", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states the location is Freiburg, Germany, not Hungary.", "parse_error": false}
+{"id": "x-200", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Oliver Twist is a classic novel by Charles Dickens, supporting notable work.", "parse_error": false}
+{"id": "x-201", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states French Guiana is an overseas department of France, supporting the P131 relation.", "parse_error": false}
+{"id": "x-202", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states Lough Owel is in Ireland and north of Mullingar, but does not explicitly state Mullingar's country.", "parse_error": false}
+{"id": "x-203", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states 1996 is the date of death, not the date of birth.", "parse_error": false}
+{"id": "x-204", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The relation P27 goes from person to country, but the head and tail are swapped.", "parse_error": false}
+{"id": "x-205", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence mentions Consort Wu's death but does not explicitly state she was Xuanzong's spouse.", "parse_error": false}
+{"id": "x-206", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Bad Astronaut was founded in 2000, matching the head, relation, and tail.", "parse_error": false}
+{"id": "x-207", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states the cricket ground is in the parish, not vice versa.", "parse_error": false}
+{"id": "x-208", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence shows they are first cousins, not siblings.", "parse_error": false}
+{"id": "x-209", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence discusses a film and marriage, not song lyrics.", "parse_error": false}
+{"id": "x-210", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links Ålgård and Norway by location, not platform.", "parse_error": false}
+{"id": "x-211", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not explicitly state that Illinois is located in the U.S.", "parse_error": false}
+{"id": "x-212", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the headquarters are in Selzach, Switzerland, confirming the country relation.", "parse_error": false}
+{"id": "x-213", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence states Lewis County is in Tennessee, confirming Tennessee contains it.", "parse_error": false}
+{"id": "x-214", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Lansing is the capital of Michigan, but the head and tail are swapped.", "parse_error": false}
+{"id": "x-215", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Havana is a city, not a country, so it is not a valid value for P27.", "parse_error": false}
+{"id": "x-216", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Tambon Mae Chan is in Thailand, not the other way around.", "parse_error": false}
+{"id": "x-217", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence explicitly states Oliver & Company was produced by Walt Disney Feature Animation.", "parse_error": false}
+{"id": "x-218", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions both entities but does not state that Leopold Bloom resides in Dublin.", "parse_error": false}
+{"id": "x-219", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the publication date of Thoovanathumbikal is 1987.", "parse_error": false}
+{"id": "x-220", "pred": "REJECT", "reason_code": "NO_EVIDENCE", "reason": "The evidence does not mention France Telecom or the ownership of OBS India.", "parse_error": false}
+{"id": "x-221", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Jazz på svenska is a recording by Jan Johansson.", "parse_error": false}
+{"id": "x-222", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states 2 August 1978 is his date of death, not date of birth.", "parse_error": false}
+{"id": "x-223", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence links Os Amigos to the song, not the contest, as their notable work.", "parse_error": false}
+{"id": "x-224", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links Lincoln and the US via his presidency, not his place of death.", "parse_error": false}
+{"id": "x-225", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Japan and Makoto Kamiya but does not state his citizenship.", "parse_error": false}
+{"id": "x-226", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not mention Nigeria or the country where UNIUYO is located.", "parse_error": false}
+{"id": "x-227", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Steam is a single by Gabriel, supporting it as his notable work.", "parse_error": false}
+{"id": "x-228", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Moevs served in the United States Army Air Forces.", "parse_error": false}
+{"id": "x-229", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P570 should be person to date of death.", "parse_error": false}
+{"id": "x-230", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links the game to Macintosh as a platform, not as a part of it.", "parse_error": false}
+{"id": "x-231", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states Shotley Bridge is in County Durham, not Solingen.", "parse_error": false}
+{"id": "x-232", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states Guangdong and Guangxi are in China, but not Macau.", "parse_error": false}
+{"id": "x-233", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Grants, Colorado, but does not mention the U.S. or Colorado's location within it.", "parse_error": false}
+{"id": "x-234", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions both entities but does not state that Taipei is contained in Vietnam.", "parse_error": false}
+{"id": "x-235", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states both were released as singles, not that one is a part of the other.", "parse_error": false}
+{"id": "x-236", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not explicitly state that Kanchanaburi Province is located in Thailand.", "parse_error": false}
+{"id": "x-237", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states John F. Kennedy is the United States President, matching the head of state relation.", "parse_error": false}
+{"id": "x-238", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state that Ultimate Mortal Kombat 3 was educated at Kitana.", "parse_error": false}
+{"id": "x-239", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The proposed fact swaps the head and tail for the notable work relation.", "parse_error": false}
+{"id": "x-240", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links Peshawar to Pakistan as a country (P17), not an administrative unit.", "parse_error": false}
+{"id": "x-241", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states it was an entry to a 2016 contest, requiring inference for the exact publication date.", "parse_error": false}
+{"id": "x-242", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Oakland County is in Michigan, not that it contains Michigan.", "parse_error": false}
+{"id": "x-243", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The head and tail are swapped; the organization should be the head and the country the tail.", "parse_error": false}
+{"id": "x-244", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence does not explicitly state the country is India, requiring inference from the adjective 'Indian'.", "parse_error": false}
+{"id": "x-245", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence only mentions his teachers, not his military branch.", "parse_error": false}
+{"id": "x-246", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Pierre Le Gros but does not state who his father is.", "parse_error": false}
+{"id": "x-247", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states Warner defines political Islam, not that his religion is Islam.", "parse_error": false}
+{"id": "x-248", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P17 maps an organization to its country, not vice versa.", "parse_error": false}
+{"id": "x-249", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence states he was elected from Massachusetts, not born there.", "parse_error": false}
+{"id": "x-250", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions his birth date but not his place of birth.", "parse_error": false}
+{"id": "x-251", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Hunan is in China, but does not explicitly state it is an administrative entity.", "parse_error": false}
+{"id": "x-252", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "P50 requires the written work as head and author as tail, but they are swapped here.", "parse_error": false}
+{"id": "x-253", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states JPod is Coupland's 2006 novel, confirming it as his work.", "parse_error": false}
+{"id": "x-254", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P569 should be person to date of birth.", "parse_error": false}
+{"id": "x-255", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Woodlawn is located in the United States.", "parse_error": false}
+{"id": "x-256", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence discusses WHTV's network affiliations, not its location.", "parse_error": false}
+{"id": "x-257", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the Ministry of Interior and Administration is in Poland.", "parse_error": false}
+{"id": "x-258", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the museum is located in Paris.", "parse_error": false}
+{"id": "x-259", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states the band is American, not located in the UK.", "parse_error": false}
+{"id": "x-260", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Trump and the U.S. but does not state he is the head of government.", "parse_error": false}
+{"id": "x-261", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links Demy as the creator of the film, not as a participant.", "parse_error": false}
+{"id": "x-262", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states John Anderson Moore's birth date as January 12, 1910.", "parse_error": false}
+{"id": "x-263", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states West Bengal is in India, not the other way around.", "parse_error": false}
+{"id": "x-264", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence links Peshawar and Pakistan by country, not ethnic group.", "parse_error": false}
+{"id": "x-265", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links the museum and the highway by location, not by country.", "parse_error": false}
+{"id": "x-266", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states the flagpole is in Tajikistan, not the other way around.", "parse_error": false}
+{"id": "x-267", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions his death at age two, but does not state his date of birth.", "parse_error": false}
+{"id": "x-268", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence lists the singles but does not state their sequence or order.", "parse_error": false}
+{"id": "x-269", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the site is on the River Thames in Woolwich, supporting the relation.", "parse_error": false}
+{"id": "x-270", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "The tail 'South Korean' is a nationality adjective, not a valid country entity.", "parse_error": false}
+{"id": "x-271", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "Evidence states Caraballo Mountains are located in Aurora and Nueva Vizcaya.", "parse_error": false}
+{"id": "x-272", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Fatima Jinnah and Pakistan, but does not state her place of death.", "parse_error": false}
+{"id": "x-273", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence states the show is Pokémon-related, not that it has Pokémon as a part.", "parse_error": false}
+{"id": "x-274", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not mention Brazil or Temer's citizenship.", "parse_error": false}
+{"id": "x-275", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence states Microserfs was published by HarperCollins, not born there.", "parse_error": false}
+{"id": "x-276", "pred": "REJECT", "reason_code": "NOT_ENTITY", "reason": "Cajun is an adjective or culture, not an administrative territorial entity.", "parse_error": false}
+{"id": "x-277", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence does not state that Mitchell is located in Route 66.", "parse_error": false}
+{"id": "x-278", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence requires inference to connect Durban and South Africa, rather than explicitly stating the relation.", "parse_error": false}
+{"id": "x-279", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "Evidence states Brussels is located in Belgium, not that Belgium claims it.", "parse_error": false}
+{"id": "x-280", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence is about Dust My Broom, not the proposed tail entity.", "parse_error": false}
+{"id": "x-281", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Kane County is in Illinois, not the other way around.", "parse_error": false}
+{"id": "x-282", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; Ontario is in Canada, not vice versa.", "parse_error": false}
+{"id": "x-283", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Le Dep is a 2015 film, indicating its publication date.", "parse_error": false}
+{"id": "x-284", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states Guangdong is in China, not Hong Kong.", "parse_error": false}
+{"id": "x-285", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Susan Sarandon starred in the movie Bull Durham, confirming the cast member relation.", "parse_error": false}
+{"id": "x-286", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states that Miami is in the United States.", "parse_error": false}
+{"id": "x-287", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P674 requires the work as head and character as tail.", "parse_error": false}
+{"id": "x-288", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states the fact with the correct head, relation, tail, and direction.", "parse_error": false}
+{"id": "x-289", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; P20 maps a person to their place of death.", "parse_error": false}
+{"id": "x-290", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "Evidence states Rockingham is near Princeton, New Jersey, not New York City.", "parse_error": false}
+{"id": "x-291", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly states Platit was founded in 1992.", "parse_error": false}
+{"id": "x-292", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The evidence states Claiborne County is in Mississippi, not the other way around.", "parse_error": false}
+{"id": "x-293", "pred": "ACCEPT", "reason_code": "SUPPORTED", "reason": "The evidence explicitly mentions 'Humboldt University Berlin', indicating its location in Berlin.", "parse_error": false}
+{"id": "x-294", "pred": "REJECT", "reason_code": "NOT_STATED", "reason": "The evidence mentions Joey Cape in the band but does not state he founded it.", "parse_error": false}
+{"id": "x-295", "pred": "REJECT", "reason_code": "WRONG_RELATION", "reason": "The evidence links the gallery to New Zealand by location, not as a notable work.", "parse_error": false}
+{"id": "x-296", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; the person should be the head and the date the tail.", "parse_error": false}
+{"id": "x-297", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "The proposed fact swaps head and tail; P264 maps musician/album to record label, not vice versa.", "parse_error": false}
+{"id": "x-298", "pred": "REJECT", "reason_code": "WRONG_DIRECTION", "reason": "Head and tail are swapped; the location should be the tail, not the head.", "parse_error": false}
+{"id": "x-299", "pred": "REJECT", "reason_code": "WRONG_ENTITY", "reason": "The evidence states the country is Brazil, not Germany.", "parse_error": false}

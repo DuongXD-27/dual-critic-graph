@@ -1,0 +1,1906 @@
+{
+  "t-5a77300155-0-e2218": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5abf63f155-0-e37": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a78ce5d55-2-e3920": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a8efb5a55-2-e404": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a8595a855-0-e156": {
+    "q_follow": 1.0,
+    "q_stop": 0.25,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae2e61455-0-e8390": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a8595a855-1-e159": {
+    "q_follow": 1.0,
+    "q_stop": 0.25,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5adcca7f55-1-e3840": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7fb79855-0-e171": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ab47cd755-0-e333": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab2af1655-2-e9492": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8efb5a55-2-e390": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a8f7a1355-0-e588": {
+    "q_follow": 0.75,
+    "q_stop": 0.25,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a77e9c055-2-e9534": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a8f7a1355-1-e589": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abdc74755-0-e499": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae554ce55-0-e685": {
+    "q_follow": 1.0,
+    "q_stop": 0.5,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7e96f655-4-e5745": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab8b02d55-0-e11495": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7f75e955-0-e864": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8bd49d55-4-e6751": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5ae7036955-2-e10104": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a77afcd55-1-e4217": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a72936555-2-e3710": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae61e7555-0-e845": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abce85755-0-e6310": {
+    "q_follow": 0.0,
+    "q_stop": 0.75,
+    "advantage": -0.75,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5ac0b18355-0-e940": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8e0a0055-0-e940": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae7e8f555-0-e1099": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae1367055-0-e1192": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5adf4b3355-0-e1346": {
+    "q_follow": 1.0,
+    "q_stop": 0.5,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab67d2055-2-e1644": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae0613d55-0-e1706": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae6233c55-3-e1769": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5ae5d00855-0-e1845": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae4843455-0-e7955": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a78d16455-1-e1438": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a81a2e255-1-e5604": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5a8ba3ff55-0-e1903": {
+    "q_follow": 0.75,
+    "q_stop": 0.0,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7f40de55-0-e4620": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5a7e96f655-0-e5733": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5a8ba3ff55-1-e1903": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a8efb5a55-0-e390": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8ba3ff55-2-e1903": {
+    "q_follow": 1.0,
+    "q_stop": 0.75,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a89007355-2-e3546": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5abce85755-2-e6211": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a80a65455-3-e6955": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a84cb2555-3-e4945": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5adc5b8755-0-e1941": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7319e755-0-e2066": {
+    "q_follow": 0.5,
+    "q_stop": 0.0,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7d617755-0-e2136": {
+    "q_follow": 0.25,
+    "q_stop": 1.0,
+    "advantage": -0.75,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ab2b74055-1-e6801": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a84ee4c55-1-e5009": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab295eb55-1-e1634": {
+    "q_follow": 0.5,
+    "q_stop": 0.0,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abd74c955-0-e3792": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a77300155-0-e2223": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a77300155-2-e2185": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7b443c55-4-e6206": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a84574455-0-e2432": {
+    "q_follow": 1.0,
+    "q_stop": 0.25,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7d617755-0-e2130": {
+    "q_follow": 0.75,
+    "q_stop": 1.0,
+    "advantage": -0.25,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a84574455-2-e2423": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ac41b9e55-2-e11527": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a777fd655-1-e7844": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a75b7bd55-0-e2785": {
+    "q_follow": 0.75,
+    "q_stop": 1.0,
+    "advantage": -0.25,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5add433b55-0-e2899": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5add433b55-1-e2901": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7137dc55-2-e2934": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7137dc55-3-e2389": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a89f68f55-0-e2268": {
+    "q_follow": 0.75,
+    "q_stop": 0.0,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7137dc55-4-e2439": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ac54f8d55-0-e2998": {
+    "q_follow": 1.0,
+    "q_stop": 0.5,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a81a2e255-0-e5596": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7b48b155-1-e7616": {
+    "q_follow": 0.5,
+    "q_stop": 0.75,
+    "advantage": -0.25,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5a82e25555-0-e3027": {
+    "q_follow": 0.5,
+    "q_stop": 0.0,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7137dc55-0-e2952": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a82e25555-2-e3041": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a729fe555-2-e11529": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a84995d55-0-e3291": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a806e0155-0-e3465": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5a77919d55-1-e11024": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a89007355-2-e3537": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a89007355-3-e3527": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a72936555-0-e3695": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab809bb55-2-e4045": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ac2583b55-0-e2479": {
+    "q_follow": 0.0,
+    "q_stop": 0.5,
+    "advantage": -0.5,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a72936555-1-e3711": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5ac2612655-0-e3758": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8fb3af55-1-e10951": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7d7deb55-2-e4264": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abd74c955-0-e3794": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5adcca7f55-0-e3885": {
+    "q_follow": 1.0,
+    "q_stop": 0.5,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae5be4755-0-e10100": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5adcca7f55-1-e3897": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ae7036955-0-e10116": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a78ce5d55-0-e3969": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae1b53b55-1-e106": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a78ce5d55-1-e3922": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a875b7555-1-e10215": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a86f2fb55-2-e1283": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7cd8da55-0-e7021": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a78ce5d55-2-e3921": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ab809bb55-0-e4040": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5a8bd49d55-2-e6749": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5ab809bb55-2-e4105": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ae2ad6b55-0-e4109": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7b606055-0-e9813": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7d7deb55-0-e4370": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ac1954555-1-e9110": {
+    "q_follow": 1.0,
+    "q_stop": 0.75,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7d7deb55-1-e4220": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae8164d55-0-e4491": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a71495955-0-e4567": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae40b2b55-1-e1004": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5adf379555-3-e5821": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7bb52355-1-e10458": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ac3c08a55-1-e7331": {
+    "q_follow": 0.25,
+    "q_stop": 0.0,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7f40de55-1-e4620": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ade02d055-4-e10631": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7b591155-1-e5217": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7b443c55-0-e6222": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ac3c08a55-3-e7332": {
+    "q_follow": 0.5,
+    "q_stop": 0.0,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae0006755-1-e9906": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a80b9df55-0-e5990": {
+    "q_follow": 1.0,
+    "q_stop": 0.75,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5a77c09555-0-e4387": {
+    "q_follow": 0.25,
+    "q_stop": 0.0,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae1367055-0-e1191": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7b591155-3-e5212": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a80a65455-1-e6950": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae73c0655-1-e8553": {
+    "q_follow": 0.75,
+    "q_stop": 1.0,
+    "advantage": -0.25,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a84cb2555-0-e4901": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a84cb2555-2-e4941": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7baae255-0-e5095": {
+    "q_follow": 1.0,
+    "q_stop": 0.75,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ac2612655-1-e3695": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae40b2b55-0-e991": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae6233c55-1-e1798": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae1b53b55-1-e72": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a78b3f755-0-e7486": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7d70d455-1-e7282": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abdb7ff55-0-e5164": {
+    "q_follow": 1.0,
+    "q_stop": 0.25,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7b606055-1-e9829": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abd0ac455-2-e9438": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abdb7ff55-1-e11531": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab5d9af55-0-e5317": {
+    "q_follow": 0.75,
+    "q_stop": 0.0,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab5d9af55-1-e5312": {
+    "q_follow": 0.375,
+    "q_stop": 0.0,
+    "advantage": 0.375,
+    "label": "ACCEPT",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5a8ba3ff55-1-e974": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7b591155-0-e5164": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7b591155-1-e5167": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7b591155-2-e5218": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae48aff55-0-e9943": {
+    "q_follow": 1.0,
+    "q_stop": 0.5,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7137dc55-4-e2388": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a77932755-2-e6155": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a75552155-0-e76": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5aba549f55-2-e9204": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ab430f655-0-e5394": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5adde24755-0-e5464": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a89007355-3-e3566": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7642f755-1-e8266": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5adcca7f55-2-e3894": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a78ed6855-0-e5498": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a81a2e255-0-e5601": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7e96f655-2-e5746": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7e96f655-3-e5745": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5adf379555-2-e5822": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abe765a55-0-e764": {
+    "q_follow": 0.5,
+    "q_stop": 0.0,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8c9e7c55-0-e5936": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab2b6fb55-0-e6127": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab2b6fb55-1-e6154": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8a833855-0-e6206": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab3c18b55-0-e7454": {
+    "q_follow": 0.5,
+    "q_stop": 0.0,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a77300155-3-e2257": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5adc5b8755-1-e1938": {
+    "q_follow": 0.25,
+    "q_stop": 0.0,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7b443c55-0-e6231": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7b443c55-3-e6207": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae73c0655-0-e8554": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a843cf355-1-e2702": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a78ce5d55-3-e3921": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a72ba1a55-1-e8553": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ac1756355-0-e6315": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae73eca55-0-e6462": {
+    "q_follow": 1.0,
+    "q_stop": 0.25,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abce85755-1-e6213": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7fb79855-0-e170": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a8ef1e355-0-e6572": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae5f9b355-0-e6610": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8bd49d55-3-e6750": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a75b7bd55-2-e2769": {
+    "q_follow": 0.75,
+    "q_stop": 0.5,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8485fa55-0-e6982": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8485fa55-1-e7012": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a843cf355-0-e2849": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a80a65455-0-e6950": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ac1954555-0-e9110": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7cd8da55-1-e7127": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ac3a0db55-0-e7259": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ac3a0db55-2-e7257": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a77932755-1-e10004": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 8,
+    "k_stop": 8
+  },
+  "t-5adf4b3355-1-e1293": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5adc8c5455-1-e2561": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab2a1f355-1-e7540": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a777fd655-3-e7844": {
+    "q_follow": 1.0,
+    "q_stop": 0.5,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae4843455-1-e7902": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae2e61455-0-e8393": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ae73c0655-1-e8544": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a7631cd55-0-e8808": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a72ba1a55-1-e8544": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ac471a555-0-e8927": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ac471a555-2-e8939": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5aba549f55-0-e8870": {
+    "q_follow": 1.0,
+    "q_stop": 0.75,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5aba549f55-1-e9007": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5aba549f55-2-e9004": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a89e20a55-0-e9007": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8a0cb755-0-e9360": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab2af1655-0-e9374": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab2af1655-1-e9483": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab2af1655-3-e9375": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab2af1655-4-e9392": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abd0ac455-0-e9439": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5abd0ac455-1-e9437": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a77e9c055-1-e9543": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a77e9c055-2-e9544": {
+    "q_follow": 0.0,
+    "q_stop": 0.0,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5adcf20f55-3-e9782": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a77b65355-2-e9843": {
+    "q_follow": 0.25,
+    "q_stop": 0.25,
+    "advantage": 0.0,
+    "label": "REJECT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a77b65355-4-e9841": {
+    "q_follow": 0.25,
+    "q_stop": 0.0,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae0006755-0-e9906": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae48aff55-0-e9928": {
+    "q_follow": 1.0,
+    "q_stop": 0.5,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5a77932755-0-e10018": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae5be4755-0-e10087": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ae7036955-0-e10113": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 8
+  },
+  "t-5ae7036955-1-e10117": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a875b7555-0-e10215": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a875b7555-2-e11541": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae22b8d55-0-e10556": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ade02d055-0-e10620": {
+    "q_follow": 0.75,
+    "q_stop": 0.0,
+    "advantage": 0.75,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ade02d055-2-e11544": {
+    "q_follow": 1.0,
+    "q_stop": 0.0,
+    "advantage": 1.0,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ade02d055-3-e10631": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab73b2e55-0-e10556": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae82c3d55-0-e10745": {
+    "q_follow": 0.75,
+    "q_stop": 0.75,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a7bb52355-0-e10456": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ae54eea55-0-e10891": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5a8fb3af55-2-e10968": {
+    "q_follow": 1.0,
+    "q_stop": 1.0,
+    "advantage": 0.0,
+    "label": "STOP",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab808b855-0-e11345": {
+    "q_follow": 0.25,
+    "q_stop": 0.0,
+    "advantage": 0.25,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  },
+  "t-5ab808b855-2-e11348": {
+    "q_follow": 0.5,
+    "q_stop": 0.0,
+    "advantage": 0.5,
+    "label": "ACCEPT",
+    "k_follow": 4,
+    "k_stop": 4
+  }
+}

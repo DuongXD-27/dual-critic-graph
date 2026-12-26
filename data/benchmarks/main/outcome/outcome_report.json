@@ -1,0 +1,83 @@
+{
+  "rule_version": "outcome-rule-2026-12",
+  "rollouts": 2016,
+  "errors": {},
+  "items_labeled": 238,
+  "outcome_labels": {
+    "STOP": 156,
+    "REJECT": 32,
+    "ACCEPT": 50
+  },
+  "rule_vs_outcome": {
+    "n": 238,
+    "observed": 0.256,
+    "kappa": 0.062,
+    "gwet_ac1": -0.111,
+    "pabak": -0.116,
+    "specific_agreement": {
+      "ACCEPT": 0.309,
+      "REJECT": 0.292,
+      "STOP": 0.175
+    }
+  },
+  "rule_vs_outcome_kappa_ci95_by_question": [
+    0.062,
+    0.01,
+    0.119
+  ],
+  "rule_vs_outcome_go_vs_no": {
+    "n": 238,
+    "observed": 0.492,
+    "kappa": 0.012,
+    "gwet_ac1": 0.05,
+    "pabak": -0.017,
+    "specific_agreement": {
+      "GO": 0.309,
+      "NO": 0.598
+    }
+  },
+  "critics": {
+    "llm-deepseek-v4.1-flash": {
+      "n": 238,
+      "vs_outcome": {
+        "n": 238,
+        "observed": 0.193,
+        "kappa": -0.005,
+        "gwet_ac1": -0.206,
+        "pabak": -0.21,
+        "specific_agreement": {
+          "ACCEPT": 0.27,
+          "REJECT": 0.212,
+          "STOP": 0.096
+        }
+      },
+      "blocked_harmful": "3/110",
+      "passed_harmful": "4/128",
+      "harmful_blocked_rate_ci95": [
+        0.158,
+        0.75
+      ]
+    },
+    "rule": {
+      "n": 238,
+      "vs_outcome": {
+        "n": 238,
+        "observed": 0.172,
+        "kappa": 0.018,
+        "gwet_ac1": -0.229,
+        "pabak": -0.242,
+        "specific_agreement": {
+          "ACCEPT": 0.3,
+          "REJECT": 0.23,
+          "STOP": 0.0
+        }
+      },
+      "blocked_harmful": "6/168",
+      "passed_harmful": "1/70",
+      "harmful_blocked_rate_ci95": [
+        0.487,
+        0.974
+      ]
+    }
+  }
+}
