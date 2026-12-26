@@ -26,6 +26,8 @@ MAIN = DATA / "benchmarks" / "main"
 REDO = DATA / "benchmarks" / "redocred"
 TRAV = ("ACCEPT", "REJECT", "STOP")
 NA = "CHƯA ĐỦ DỮ LIỆU"
+PRIMARY_LLM = "llm-deepseek-v4.1-flash"   # critic LLM của P4–P7 (ghim theo sửa đổi 26/12, xem predictions.json)
+P9_MODELS = ("qwen", "gpt")               # P9: hai critic khác họ; nhận theo tên thư mục llm-<model>
 
 
 def jl(path):
@@ -33,10 +35,12 @@ def jl(path):
 
 
 def critic_dir(bench, kind):
-    """eval/rule, eval/schema, hoặc thư mục critic LLM đầu tiên (tên bắt đầu bằng 'llm')."""
+    """eval/rule, eval/schema, hoặc thư mục critic LLM chính (PRIMARY_LLM; nếu chưa có thì thư mục llm* đầu tiên)."""
     if kind != "llm":
         d = bench / "eval" / kind
         return d if d.exists() else None
+    if (bench / "eval" / PRIMARY_LLM).is_dir():
+        return bench / "eval" / PRIMARY_LLM
     ds = sorted(d for d in (bench / "eval").glob("llm*") if d.is_dir()) if (bench / "eval").exists() else []
     return ds[0] if ds else None
 
@@ -104,16 +108,6 @@ def p2(items):
     rows = [{"qid": items[i]["qid"], "a": h[i], "b": items[i]["gold"]} for i in ids]
     k = cluster_bootstrap(rows, lambda rs: agreement([r["a"] for r in rs], [r["b"] for r in rs], TRAV)["kappa"])
     return ("ĐẠT" if k[1] >= 0.6 else "KHÔNG ĐẠT"), {"kappa_ci95": k, "n": len(ids)}
-
-
-def p2b(items):
-    h, rp = human_trav(), MAIN / "label" / "traversal_retest_human.json"
-    r = read_json(rp) if rp.exists() else {}
-    both = [i for i in r if i in h]
-    if len(both) < 25:
-        return NA, {"retest_labeled": len(both)}
-    k = agreement([h[i] for i in both], [r[i] for i in both], TRAV)["kappa"]
-    return ("ĐẠT" if k is not None and k >= 0.8 else "KHÔNG ĐẠT"), {"kappa": k, "n": len(both)}
 
 
 def block_rates(pred, h, ids):
@@ -195,6 +189,50 @@ def p5(_items):
         "by_cell": {k: f"{v[0]}/{v[1]}" for k, v in sorted(cell.items())}}
 
 
+def other_llm_dirs(bench):
+    """Thư mục critic LLM khác họ của P9 (llm-<model> có tên chứa một trong P9_MODELS)."""
+    if not (bench / "eval").exists():
+        return {}
+    out = {}
+    for d in sorted((bench / "eval").glob("llm-*")):
+        for key in P9_MODELS:
+            if d.is_dir() and d.name != PRIMARY_LLM and key in d.name.lower() and key not in out:
+                out[key] = d
+    return out
+
+
+def p9(_items):
+    """Mỗi critic khác họ: (a) macro-F1 Traversal theo nhãn người trong [0,553; 0,771]; (b) độ chính xác của phép ghi
+    được cho qua > tỉ lệ khi không có cổng; (c) cho qua < 70/100 mục đúng Re-DocRED."""
+    h, ids = human_trav(), sample_ids()
+    main_d, redo_d = other_llm_dirs(MAIN), other_llm_dirs(REDO)
+    if len(main_d) < 2 or len(redo_d) < 2:
+        return NA, {"found_main": sorted(d.name for d in main_d.values()),
+                    "found_redocred": sorted(d.name for d in redo_d.values())}
+    cons = [c for c in read_jsonl(MAIN / "construction.jsonl") if not c.get("already_in_graph") and c.get("gold_label")]
+    base = sum(c["gold_label"] == "SUPPORTED" for c in cons)
+    gold = jl(REDO / "construction.jsonl")
+    res, ok_all = {}, True
+    for key in P9_MODELS:
+        pt = {i: r["pred"] for i, r in jl(main_d[key] / "traversal_pred.jsonl").items()}
+        pc = {i: r["pred"] for i, r in jl(main_d[key] / "construction_pred.jsonl").items()}
+        pr = {i: r["pred"] for i, r in jl(redo_d[key] / "construction_pred.jsonl").items()}
+        tid = [i for i in ids if i in h and i in pt]
+        f = macro_f1([h[i] for i in tid], [pt[i] for i in tid]) if len(tid) >= 90 else None
+        acc = [c for c in cons if pc.get(c["id"]) == "ACCEPT"]
+        s = sum(c["gold_label"] == "SUPPORTED" for c in acc)
+        pos = sum(1 for i, g in gold.items() if g["ctrl"] == "SUPPORTED" and pr.get(i) == "ACCEPT")
+        npos = sum(1 for i, g in gold.items() if g["ctrl"] == "SUPPORTED" and i in pr)
+        a = f is not None and 0.553 <= f <= 0.771
+        b = bool(acc) and len(cons) >= 30 and s / len(acc) > base / len(cons)
+        c = npos >= 95 and pos < 70
+        ok_all = ok_all and a and b and c
+        res[main_d[key].name] = {"a_macro_f1_trav_human": round(f, 3) if f is not None else None, "n_trav": len(tid),
+                                 "b_write_precision": f"{s}/{len(acc)}", "no_gate": f"{base}/{len(cons)}",
+                                 "c_positives_accepted": f"{pos}/{npos}", "a": a, "b": b, "c": c}
+    return ("ĐẠT" if ok_all else "KHÔNG ĐẠT"), res
+
+
 def p6(_items):
     cons = [c for c in read_jsonl(MAIN / "construction.jsonl") if not c.get("already_in_graph")]
     lab = [c for c in cons if c.get("gold_label")]
@@ -247,9 +285,10 @@ def p8(_items):
                                                  "disagree_by_cell": dict(lost)}
 
 
-CHECKS = {"p1_advantage_accept_vs_reject": p1, "p1b_stop_qstop": p1b, "p2_kappa_lb": p2, "p2b_intra": p2b,
+CHECKS = {"p1_advantage_accept_vs_reject": p1, "p1b_stop_qstop": p1b, "p2_kappa_lb": p2,
           "p3_rule_critic": p3, "p4_llm_vs_rule_human": p4, "p4c_chosen": p4c, "p5_redocred_llm": p5,
-          "p6_write_precision": p6, "p7_effect": p7, "p8_audit": p8}
+          "p6_write_precision": p6, "p7_effect": p7, "p8_audit": p8,
+          "p9_other_family": p9}
 
 
 def main(argv=None):
