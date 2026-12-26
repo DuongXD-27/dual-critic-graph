@@ -127,6 +127,19 @@ class LLM:
                 self._last_call = time.time()
             try:
                 return self.client.chat.completions.create(**kwargs)
+            except openai.BadRequestError as e:
+                # Lỗi phía nhà cung cấp khi model sinh JSON hỏng giữa chừng (vd. Qwen: "Model output became abnormal
+                # ... response_format"). Đây là lỗi của LẦN SINH, không phải của request: thử lại vài lần; nếu vẫn hỏng
+                # thì báo LLMBadOutput để critic xử lý như phản hồi hỏng (đóng khi lỗi), không làm dừng cả lượt chạy.
+                msg = str(getattr(e, "message", e))
+                # Cũng gồm lọc nội dung của nhà cung cấp (vd. Qwen: "data_inspection_failed ... inappropriate content").
+                if not any(k in msg for k in ("abnormal", "response_format", "Please retry", "data_inspection_failed",
+                                              "inappropriate content")):
+                    raise
+                if attempt >= 2:
+                    raise LLMBadOutput(msg) from None
+                print(f"  [llm] nhà cung cấp hủy lần sinh ({msg[:60]}...), thử lại ({attempt + 1}/3)")
+                time.sleep(2)
             except (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError) as e:
                 if attempt == max_tries - 1:
                     detail = getattr(e, "message", str(e))
@@ -138,6 +151,10 @@ class LLM:
                 print(f"  [llm] {type(e).__name__}, thử lại sau {delay:.0f}s")
                 time.sleep(delay)
                 delay *= 2
+
+
+class LLMBadOutput(RuntimeError):
+    """Nhà cung cấp hủy lần sinh vì đầu ra JSON hỏng, đã thử lại mà vẫn hỏng."""
 
 
 class LLMUnavailable(SystemExit):

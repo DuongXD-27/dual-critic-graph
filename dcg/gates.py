@@ -179,11 +179,14 @@ class LLMGates:
         self.llm, self.rels = llm, rels
 
     def _ask(self, system, user, field, allowed, session):
-        from .llm import parse_json
+        from .llm import LLMBadOutput, parse_json
 
         msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
         for _ in range(2):
-            r = self.llm.chat(msgs, json_mode=True, session_id=session)
+            try:
+                r = self.llm.chat(msgs, json_mode=True, session_id=session)
+            except LLMBadOutput as e:  # nhà cung cấp hủy lần sinh (JSON hỏng / lọc nội dung): phản hồi hỏng, đóng khi lỗi
+                return None, f"parse_error: provider ({str(e)[:80]})", True
             try:
                 p = parse_json(r["content"])
                 val = str(p.get(field, "")).strip().upper()
